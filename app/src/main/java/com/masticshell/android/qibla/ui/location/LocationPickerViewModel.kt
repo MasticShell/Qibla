@@ -198,6 +198,5 @@ constructor(
 
     override fun onCleared() {
         geoRepository.clearSearchCache()
-        super.onCleared()
     }
 }

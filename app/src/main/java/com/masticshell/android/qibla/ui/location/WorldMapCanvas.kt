@@ -100,7 +100,7 @@ fun WorldMapCanvas(
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
     val semanticColors = LocalQiblaSemanticColors.current
-    val textMeasurer = rememberTextMeasurer()
+    val textMeasurer = rememberTextMeasurer(cacheSize = 160)
 
     // Normalized Web Mercator center in [0..1] × [0..1] (initially centered near Europe/Middle East/Africa)
     var centerNx by remember { mutableFloatStateOf(lonToNx(selectedLon ?: 20.0)) }

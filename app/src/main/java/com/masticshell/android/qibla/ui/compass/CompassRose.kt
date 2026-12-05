@@ -95,11 +95,12 @@ fun CompassRose(
                             fontSize = (metrics.canvasSize * 0.052f).toSp(),
                             color = drawData.onSurfaceColor,
                         ),
-                    kaabaStyle = TextStyle(fontSize = (metrics.canvasSize * 0.064f).toSp()),
+                    kaabaStyle = TextStyle(fontSize = (metrics.canvasSize * 0.054f).toSp()),
                 )
 
-            drawFixedOverlay(metrics, styles, drawData)
+            drawCenterText(metrics, styles, drawData)
             drawRotatingRose(metrics, styles, drawData)
+            drawHeadingIndicator(metrics, drawData)
         }
     }
 }
@@ -110,7 +111,7 @@ private fun rememberCompassDrawData(
     qiblaDialAzimuth: Azimuth?,
     isQiblaAligned: Boolean,
 ): CompassDrawData {
-    val textMeasurer = rememberTextMeasurer()
+    val textMeasurer = rememberTextMeasurer(cacheSize = 32)
     val primaryColor = MaterialTheme.colorScheme.primary
     val errorColor = MaterialTheme.colorScheme.error
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
@@ -147,15 +148,6 @@ private fun rememberCompassDrawData(
         description = description,
         stateDescription = stateDescription,
     )
-}
-
-private fun DrawScope.drawFixedOverlay(
-    metrics: CompassMetrics,
-    styles: CompassStyles,
-    drawData: CompassDrawData,
-) {
-    drawHeadingIndicator(metrics, drawData)
-    drawCenterText(metrics, styles, drawData)
 }
 
 private fun DrawScope.drawHeadingIndicator(metrics: CompassMetrics, drawData: CompassDrawData) {
@@ -298,7 +290,7 @@ private fun DrawScope.drawQiblaMarker(
     val tx = metrics.center.x + metrics.qiblaRadius * sinAngle
     val ty = metrics.center.y - metrics.qiblaRadius * cosAngle
     val measuredKaaba = drawData.textMeasurer.measure(text = KAABA_EMOJI, style = styles.kaabaStyle)
-    val haloRadius = maxOf(measuredKaaba.size.width, measuredKaaba.size.height) * 0.62f
+    val haloRadius = maxOf(measuredKaaba.size.width, measuredKaaba.size.height) * 0.50f
 
     withTransform({
         translate(tx, ty)

@@ -76,12 +76,17 @@ object GpsDriftDetector {
             }
         val angleTriggered = qiblaDelta >= DRIFT_ANGLE_DEGREES
         val angleReliable = angularUncertaintyDeg < MAX_ANGULAR_UNCERTAINTY_DEGREES
+        val kaabaZoneTransition =
+            savedQibla.isAtKaaba != candidateQibla.isAtKaaba &&
+                distanceMeters >= QiblaCalculator.AT_KAABA_RADIUS_METERS * 2.0
 
         return when {
-            (distanceTriggered && distanceReliable) || (angleTriggered && angleReliable) ->
+            (distanceTriggered && distanceReliable) ||
+                (angleTriggered && angleReliable) ||
+                (kaabaZoneTransition && distanceReliable) ->
                 DriftEvaluation.Discordant(distanceKm = distanceKm, qiblaDeltaDegrees = qiblaDelta)
 
-            distanceTriggered || angleTriggered -> DriftEvaluation.Inconclusive
+            distanceTriggered || angleTriggered || kaabaZoneTransition -> DriftEvaluation.Inconclusive
 
             else -> DriftEvaluation.Matching
         }

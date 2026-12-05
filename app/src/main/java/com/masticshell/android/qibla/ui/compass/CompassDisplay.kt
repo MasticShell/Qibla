@@ -78,11 +78,12 @@ fun CompassDisplay(
         frozenQiblaAzimuth = directionalQibla?.dialAzimuth
     }
 
-    var regimeSettling by remember { mutableStateOf(false) }
+    // Derive synchronously during composition so there is zero 1-frame window for a spurious haptic pulse.
+    var settledRegime by remember { mutableStateOf(reading.regime) }
+    val regimeSettling = reading.regime != settledRegime
     LaunchedEffect(reading.regime) {
-        regimeSettling = true
         delay(REGIME_CROSSFADE_MILLIS.milliseconds)
-        regimeSettling = false
+        settledRegime = reading.regime
     }
 
     val hapticsActive =

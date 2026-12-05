@@ -63,6 +63,7 @@ fun MainContent(
     compassViewModel: ICompassViewModel = ComposeCompassViewModel(),
     locationPickerViewModel: LocationPickerViewModel? = null,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    onCancelGpsRequest: () -> Unit = {},
     onRefreshGps: () -> Unit = {},
     onRequestGpsFromPicker: (onApplied: () -> Unit) -> Unit = {},
     onRequestPreciseGps: () -> Unit = {},
@@ -121,24 +122,31 @@ fun MainContent(
                     savedLocation = savedLocation,
                     gpsLoading = gpsLoading,
                     onRequestGps = {
-                        onRequestGpsFromPicker { navController.popBackStack() }
+                        onRequestGpsFromPicker {
+                            if (navController.currentDestination?.route == "location") navController.popBackStack()
+                        }
                     },
                     onCitySelected = { city ->
+                        onCancelGpsRequest()
                         compassViewModel.selectCity(city)
                         navController.popBackStack()
                     },
                     onMapPointConfirmed = { lat, lon ->
+                        onCancelGpsRequest()
                         compassViewModel.selectMapPoint(lat, lon)
                         navController.popBackStack()
                     },
                     onManualCoordinatesConfirmed = { lat, lon ->
+                        onCancelGpsRequest()
                         compassViewModel.selectManualCoordinates(lat, lon)
                         navController.popBackStack()
                     },
                     onClearLocation = {
+                        onCancelGpsRequest()
                         compassViewModel.clearSavedLocation()
                         navController.popBackStack()
                     },
+                    snackbarHostState = snackbarHostState,
                     onBackClick = { navController.popBackStack() },
                 )
             }

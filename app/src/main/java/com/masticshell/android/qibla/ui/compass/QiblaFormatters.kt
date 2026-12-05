@@ -19,6 +19,7 @@
 package com.masticshell.android.qibla.ui.compass
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import com.masticshell.android.qibla.R
 import com.masticshell.android.qibla.data.SavedLocation
@@ -53,7 +54,7 @@ fun formatCoordinates(latitude: Double, longitude: Double): String =
 
 @Composable
 fun formatQiblaDistance(distanceMeters: Double): String {
-    val locale = Locale.getDefault()
+    val locale = LocalLocale.current.platformLocale
     return when {
         distanceMeters < 1_000.0 -> {
             val formatted = NumberFormat.getIntegerInstance(locale).format(distanceMeters.roundToInt())
@@ -74,8 +75,10 @@ fun formatQiblaDistance(distanceMeters: Double): String {
     }
 }
 
+@Composable
 fun localizedCountryName(countryCode: String?): String? {
     if (countryCode.isNullOrBlank()) return null
-    val display = Locale.Builder().setRegion(countryCode).build().getDisplayCountry(Locale.getDefault())
+    val locale = LocalLocale.current.platformLocale
+    val display = Locale.Builder().setRegion(countryCode).build().getDisplayCountry(locale)
     return display.takeIf { it.isNotBlank() } ?: countryCode
 }

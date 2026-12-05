@@ -25,6 +25,7 @@ import com.masticshell.android.qibla.data.ReverseGeocodeResult
 import dagger.hilt.android.qualifiers.ApplicationContext
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -70,6 +71,7 @@ constructor(
     @Volatile private var coreDb: CityDatabase? = null
     @Volatile private var aliasIndex: CityAliasIndex? = null
     @Volatile private var worldMap: WorldMapDatabase? = null
+    private val searchCacheGeneration = AtomicInteger(0)
 
     private suspend fun ensureCore(): CityDatabase {
         coreDb?.let {
@@ -89,13 +91,17 @@ constructor(
         aliasIndex?.let {
             return it
         }
+        val generation = searchCacheGeneration.get()
         return aliasMutex.withLock {
             aliasIndex?.let {
                 return it
             }
-            withContext(Dispatchers.IO) {
-                context.assets.open(ASSET_CITIES_ALIASES).use(CityDatabase::loadAliases).also { aliasIndex = it }
-            }
+            val loaded =
+                withContext(Dispatchers.IO) {
+                    context.assets.open(ASSET_CITIES_ALIASES).use(CityDatabase::loadAliases)
+                }
+            if (searchCacheGeneration.get() == generation) aliasIndex = loaded
+            loaded
         }
     }
 
@@ -157,6 +163,7 @@ constructor(
     }
 
     override fun clearSearchCache() {
+        searchCacheGeneration.incrementAndGet()
         aliasIndex = null
         coreDb?.clearNormalizedNameCache()
     }

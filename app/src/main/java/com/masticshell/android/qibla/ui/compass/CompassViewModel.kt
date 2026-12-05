@@ -27,6 +27,7 @@ import com.masticshell.android.qibla.data.CompassRegime
 import com.masticshell.android.qibla.data.GpsCandidateFix
 import com.masticshell.android.qibla.data.GpsCheckState
 import com.masticshell.android.qibla.data.LocationSource
+import com.masticshell.android.qibla.data.QiblaInfo
 import com.masticshell.android.qibla.data.QiblaReading
 import com.masticshell.android.qibla.data.SavedLocation
 import com.masticshell.android.qibla.data.SensorAccuracy
@@ -44,6 +45,7 @@ import jakarta.inject.Inject
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -174,26 +176,40 @@ internal constructor(
     private val locationLoadedFlow = MutableStateFlow(false)
     private val gpsCheckStateFlow = MutableStateFlow<GpsCheckState>(GpsCheckState.Idle)
     private val gpsRefreshInProgressFlow = MutableStateFlow(false)
+    private var locationWriteJob: Job? = null
+    private var locationWriteSeq = 0
+
+    // Declination/Qibla are derived once per location (or true-north) change, not per sensor event.
+    private val locationDerivedFlow: StateFlow<LocationDerived?> =
+        savedLocationFlow
+            .map { loc ->
+                loc?.let {
+                    LocationDerived(
+                        info = QiblaCalculator.calculate(it.latitude, it.longitude),
+                        declination = declinationProvider(it.latitude, it.longitude, clockMillis()),
+                    )
+                }
+            }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     private val compassReadingFlow: StateFlow<CompassReading> =
-        combine(deviceRotationFlow, trueNorthFlow, savedLocationFlow, sightingModeFlow, ::RotationInput)
+        combine(deviceRotationFlow, trueNorthFlow, locationDerivedFlow, sightingModeFlow, ::RotationInput)
             .scan(CompassReading.INITIAL) { previous, input ->
                 val rotationMatrix = input.rotationMatrix ?: return@scan previous
-                val declination =
-                    if (input.trueNorth && input.location != null) {
-                        declinationProvider(input.location.latitude, input.location.longitude, clockMillis())
-                    } else {
-                        0f
-                    }
+                val declination = if (input.trueNorth) input.location?.declination ?: 0f else 0f
                 CompassReadingCalculator.next(previous, rotationMatrix, declination, input.sightingModeEnabled)
             }
             .stateIn(viewModelScope, SharingStarted.Eagerly, CompassReading.INITIAL)
 
     private val qiblaReadingFlow: StateFlow<QiblaReading?> =
-        combine(compassReadingFlow, savedLocationFlow, trueNorthFlow) { reading, loc, trueNorth ->
-                if (loc == null) return@combine null
-                val info = QiblaCalculator.calculate(loc.latitude, loc.longitude)
-                val declination = declinationProvider(loc.latitude, loc.longitude, clockMillis())
+        combine(compassReadingFlow, savedLocationFlow, locationDerivedFlow, trueNorthFlow) {
+                reading,
+                loc,
+                derived,
+                trueNorth ->
+                if (loc == null || derived == null) return@combine null
+                val info = derived.info
+                val declination = derived.declination
                 val dialAzimuth = QiblaCalculator.dialAzimuth(info.trueAzimuth, declination, trueNorth)
                 val activeBearing =
                     if (reading.regime == CompassRegime.SIGHTING) reading.sightingBearing else reading.azimuth
@@ -203,7 +219,10 @@ internal constructor(
                     } else {
                         QiblaCalculator.signedDelta(activeBearing.degrees - dialAzimuth.degrees)
                     }
-                val isAligned = !info.isAtKaaba && abs(delta) <= QiblaCalculator.ALIGNMENT_ENTER_DEGREES
+                val isAligned =
+                    !info.isAtKaaba &&
+                        reading.regime != CompassRegime.HINT &&
+                        abs(delta) <= QiblaCalculator.ALIGNMENT_ENTER_DEGREES
                 val isNearMeccaApprox =
                     !info.isAtKaaba &&
                         info.distanceMeters < QiblaCalculator.NEAR_MECCA_WARNING_METERS &&
@@ -518,9 +537,14 @@ internal constructor(
 
     fun stopGpsRefreshIndicator() {
         gpsRefreshInProgressFlow.value = false
+        if (gpsCheckStateFlow.value == GpsCheckState.Loading) {
+            gpsCheckStateFlow.value = GpsCheckState.Idle
+        }
     }
 
     override fun clearSavedLocation() {
+        locationWriteJob?.cancel()
+        locationWriteSeq++
         savedLocationFlow.value = null
         gpsCheckStateFlow.value = GpsCheckState.Idle
         gpsRefreshInProgressFlow.value = false
@@ -542,8 +566,11 @@ internal constructor(
         nextCheckState: GpsCheckState,
     ) {
         val isPrecise = SavedLocation.computeIsPreciseGps(source, fineGranted, accuracyMeters)
-        viewModelScope.launch {
+        locationWriteJob?.cancel()
+        val seq = ++locationWriteSeq
+        locationWriteJob = viewModelScope.launch {
             val geo = geoRepository.reverseGeocode(latitude, longitude)
+            if (seq != locationWriteSeq) return@launch
             val saved =
                 SavedLocation(
                     latitude = latitude,
@@ -562,6 +589,8 @@ internal constructor(
     }
 
     private fun persistLocationImmediately(saved: SavedLocation, nextCheckState: GpsCheckState) {
+        locationWriteJob?.cancel()
+        locationWriteSeq++
         savedLocationFlow.value = saved
         gpsCheckStateFlow.value = nextCheckState
         gpsRefreshInProgressFlow.value = false
@@ -571,10 +600,12 @@ internal constructor(
     }
 }
 
+private class LocationDerived(val info: QiblaInfo, val declination: Float)
+
 private class RotationInput(
     val rotationMatrix: FloatArray?,
     val trueNorth: Boolean,
-    val location: SavedLocation?,
+    val location: LocationDerived?,
     val sightingModeEnabled: Boolean,
 )
 

@@ -77,7 +77,6 @@ fun CompassStrip(
     qiblaDialAzimuth: Azimuth? = null,
     isQiblaAligned: Boolean = false,
 ) {
-    val textMeasurer = rememberTextMeasurer()
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     val primaryColor = MaterialTheme.colorScheme.primary
     val errorColor = MaterialTheme.colorScheme.error
@@ -111,8 +110,9 @@ fun CompassStrip(
             fontWeight = FontWeight.SemiBold,
         )
 
-    // Degrees always increase clockwise; the ruler must not mirror in right-to-left locales.
+    // Degrees always increase clockwise; the ruler and edge badges must stay LTR in right-to-left locales.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        val textMeasurer = rememberTextMeasurer(cacheSize = 32)
         Column(
             modifier =
                 modifier.semantics {
@@ -279,7 +279,12 @@ private fun DrawScope.drawQiblaOnStrip(data: CompassStripDrawData) {
         )
     } else {
         val label = if (delta < 0f) "◀ $KAABA_EMOJI" else "$KAABA_EMOJI ▶"
-        val measured = data.textMeasurer.measure(label, data.edgeIndicatorStyle)
+        val measured =
+            data.textMeasurer.measure(
+                text = label,
+                style = data.edgeIndicatorStyle,
+                layoutDirection = LayoutDirection.Ltr,
+            )
         val padH = 10.dp.toPx()
         val padV = 4.dp.toPx()
         val pillW = measured.size.width + padH * 2f

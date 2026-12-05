@@ -21,11 +21,9 @@
 
 <full-backup-content>
 
+    <!-- Strict allow-list: only UI preferences are backed up; location.preferences_pb stays strictly on-device. -->
     <include
             domain="file"
-            path="datastore/." />
-    <exclude
-            domain="file"
-            path="datastore/location.preferences_pb" />
+            path="datastore/settings.preferences_pb" />
 
 </full-backup-content>

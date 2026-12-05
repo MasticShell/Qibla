@@ -103,6 +103,7 @@ class MainActivity : ComponentActivity() {
     private var locationListener: LocationListener? = null
     private var locationTimeoutJob: Job? = null
     private var pendingPermissionMode: GpsRequestMode? = null
+    private var activeRequestMode: GpsRequestMode? = null
     private var onExplicitGpsAppliedCallback: (() -> Unit)? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -114,6 +115,7 @@ class MainActivity : ComponentActivity() {
                 compassViewModel = compassViewModel,
                 locationPickerViewModel = locationPickerViewModel,
                 snackbarHostState = snackbarHostState,
+                onCancelGpsRequest = ::cancelPendingGpsRequest,
                 onRefreshGps = ::handleRefreshPillClick,
                 onRequestGpsFromPicker = { onSuccess ->
                     onExplicitGpsAppliedCallback = onSuccess
@@ -259,6 +261,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun startSilentDriftCheck() {
+        if (activeRequestMode != null) return
         if (!hasAnyLocationPermission()) return
         val lm = locationManager ?: return
         if (!LocationManagerCompat.isLocationEnabled(lm)) return
@@ -365,12 +368,15 @@ class MainActivity : ComponentActivity() {
 
         stopLocationUpdates()
 
-        val fineGranted = isGranted(ACCESS_FINE_LOCATION)
-        val coarseGranted = isGranted(ACCESS_COARSE_LOCATION)
-        if (!fineGranted && !coarseGranted) {
+        if (
+            ContextCompat.checkSelfPermission(this, ACCESS_COARSE_LOCATION) != PERMISSION_GRANTED &&
+                ContextCompat.checkSelfPermission(this, ACCESS_FINE_LOCATION) != PERMISSION_GRANTED
+        ) {
             handleGpsFailure(mode)
             return
         }
+        val fineGranted = isGranted(ACCESS_FINE_LOCATION)
+        val coarseGranted = isGranted(ACCESS_COARSE_LOCATION)
 
         if (!LocationManagerCompat.isLocationEnabled(lm)) {
             handleGpsFailure(mode)
@@ -390,6 +396,7 @@ class MainActivity : ComponentActivity() {
         }
 
         val isExplicit = mode == GpsRequestMode.EXPLICIT_APPLY || mode == GpsRequestMode.EXPLICIT_PRECISE_APPLY
+        activeRequestMode = mode
         compassViewModel.setGpsLoading(explicit = isExplicit || mode == GpsRequestMode.INITIAL_AUTO)
 
         var appliedAnyFix = false
@@ -514,12 +521,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun cancelPendingGpsRequest() {
+        onExplicitGpsAppliedCallback = null
+        stopLocationUpdates()
+    }
+
     private fun showGpsErrorSnackbar() {
         val message = getString(R.string.location_gps_failed)
-        lifecycleScope.launch { snackbarHostState.showSnackbar(message) }
+        lifecycleScope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(message)
+        }
     }
 
     private fun stopLocationUpdates() {
+        activeRequestMode = null
         locationTimeoutJob?.cancel()
         locationTimeoutJob = null
         locationListener?.let { locationManager?.removeUpdates(it) }
