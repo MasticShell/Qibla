@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2022 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -25,33 +26,33 @@
         android:viewportHeight="108">
 
     <group
-            android:scaleX="0.135"
-            android:scaleY="0.135">
+            android:pivotX="54"
+            android:pivotY="54"
+            android:scaleX="0.86"
+            android:scaleY="0.86"
+            android:translateY="-0.8">
 
-        <path
-                android:fillColor="#000000"
-                android:pathData="M400,150 L360,360 L360,390 L400,175 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M400,150 L440,360 L400,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M650,400 L440,360 L410,360 L625,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M650,400 L440,440 L400,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M400,650 L440,440 L440,410 L400,625 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M400,650 L360,440 L400,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M150,400 L360,440 L390,440 L175,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M150,400 L360,360 L400,400 Z" />
+    <!-- Roof diamond -->
+    <path
+            android:fillColor="#000000"
+            android:pathData="M54,29 L78,41 L54,53 L30,41 Z" />
+
+    <!-- Upper walls above Hizam band cut-out -->
+    <path
+            android:fillColor="#000000"
+            android:pathData="M30,42.8 L53,54.3 L53,57.4 L30,45.9 Z" />
+    <path
+            android:fillColor="#000000"
+            android:pathData="M55,54.3 L78,42.8 L78,45.9 L55,57.4 Z" />
+
+    <!-- Lower walls below Hizam band cut-out (with Bab al-Kaaba cut-out on right wall) -->
+    <path
+            android:fillColor="#000000"
+            android:pathData="M30,52.0 L53,63.5 L53,79.0 L30,67.5 Z" />
+    <path
+            android:fillColor="#000000"
+            android:fillType="evenOdd"
+            android:pathData="M55,63.5 L78,52.0 L78,67.5 L55,79.0 Z M60.8,62.3 L67.6,58.9 L67.6,69.7 L60.8,73.1 Z" />
 
     </group>
 

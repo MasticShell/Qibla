@@ -1,55 +1,41 @@
-<div align="center">
+# Qibla
 
-<img src="fastlane/metadata/android/en-US/images/icon.png" alt="Icon" height="100"/>
+A lightweight, **100% offline**, 100% free and open-source Qibla finder and compass for Android, built with Kotlin, Jetpack Compose, and Material 3 Expressive.
 
-# Compass
-
-### A simple and clean compass for Android
-
-This project aims to provide a clean and reliable compass for Android.
-
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-alt="Get it on F-Droid"
-height="80">](https://f-droid.org/packages/com.bobek.compass/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-alt="Get it on Google Play"
-height="80">](https://play.google.com/store/apps/details?id=com.bobek.compass)
-[<img src="https://i.ibb.co/q0mdc4Z/get-it-on-github.png"
-alt="Get it on GitHub"
-height="80">](https://github.com/Kr0oked/Compass/releases/latest)
-
-</div>
+Forked from [Compass](https://github.com/Kr0oked/Compass) (v2.3.1) by Philipp Bobek.
 
 ## Features
 
-* Can point to magnetic north as well as true north
-* Switches to a sighting compass when held upright, for aiming at distant landmarks
-* Shows exact degrees and cardinal direction
-* Displays sensor status
-* Haptic feedback
-* Light and dark theme
-* No advertisements
-* No trackers
-* No unnecessary permissions
+- **100% offline — zero `INTERNET` permission**
+- **Three offline ways to set your location:**
+  - **GPS** (automatic on first launch; supports both approximate and precise Android permissions)
+  - **Multilingual city search** across ~237,000 GeoNames `cities500` settlements and 50+ languages (case- and diacritic-insensitive)
+  - **Interactive offline vector world map** (Natural Earth 1:50m boundaries + progressive city markers and geodesic arc to Mecca)
+  - Collapsed **manual latitude/longitude** input for advanced users
+- **Non-destructive GPS verification:** displays your saved city name prominently and turns orange with a refresh button if the current GPS fix differs by ≥ 10 km or ≥ 1° Qibla bearing — never silently overwrites your chosen city
+- **Two compass visualizations:**
+  - Flat rotating compass rose with a radially oriented Kaaba (`🕋`) indicator
+  - Upright linear sighting strip with off-screen directional edge indicators (`◀ 🕋` / `🕋 ▶`)
+- **Exact true-north math:** automatic magnetic declination compensation via Android's `GeomagneticField` whenever any location is set (even from city/map), plus exact Qibla azimuth and distance readout
+- **Alignment feedback:** green highlight and a single soft haptic pulse when aligned within ±2° of the Kaaba
+- **Near-Mecca accuracy warning:** notifies users within 50 km of Mecca when approximate location reduces precision
+- **Privacy first:** saved coordinates live in an isolated DataStore excluded from Android cloud backup and device transfer; no ads, no trackers, no proprietary SDKs
+- **43 languages** with full RTL support (including Arabic, Persian, Urdu, and Pashto)
 
-## Screenshots
+## Building & Reproducing Offline Data
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Screenshot Light theme" height="500"/>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Screenshot Dark theme" height="500"/>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Screenshot Sighting mode" height="500"/>
+Offline geographic data lives in `app/src/main/assets/` and can be regenerated with `tools/GeoDataGenerator.java` (see [tools/README.md](tools/README.md) for upstream URLs, SHA-256 checksums, and instructions).
 
-## Contributing
+```bash
+./gradlew test spotlessCheck lint assembleRelease
+```
 
-This is a hobby project maintained solo in my free time.
-I don't accept pull requests or merge requests.
-I'd rather spend the limited time I have working on the app itself than reviewing and integrating outside code changes.
+## License & Attributions
 
-If you find a bug or have an idea, feel free to [open an issue](https://github.com/Kr0oked/Compass/issues).
-I read all of them and appreciate the feedback, but I can't promise that any given issue will be worked on.
+- **Qibla** is licensed under the [GNU GPLv3](LICENSE).
+  - Copyright (C) 2026 [MasticShell](https://github.com/MasticShell)
+  - Fork of [Compass](https://github.com/Kr0oked/Compass), Copyright (C) 2021–2026 Philipp Bobek
+- **City & region data:** [GeoNames](https://www.geonames.org/) (`cities500`, `admin1CodesASCII`), licensed under CC BY 4.0.
+- **World map boundaries:** [Natural Earth](https://www.naturalearthdata.com/) (1:50m Admin 0 Countries), Public Domain.
+- **Icons:** Material Symbols, licensed under Apache 2.0.
 
-Translations are handled by me with AI assistance and maintained directly in the repository.
-
-## License
-
-This project is licensed under the GNU GPL v3.
-See the [LICENSE](LICENSE) file for the full license text.

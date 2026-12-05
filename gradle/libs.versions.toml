@@ -20,7 +20,6 @@ navigationKtx = "2.10.2"
 ossLicensesParser = "1.2.0"
 ossLicensesPlugin = "0.13.0"
 rules = "1.7.0"
-screengrab = "2.1.1"
 spotless = "8.12.0"
 
 [libraries]
@@ -53,7 +52,6 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 oss-licenses-parser = { group = "de.philipp-bobek", name = "oss-licenses-parser", version.ref = "ossLicensesParser" }
 oss-licenses-plugin = { group = "com.google.android.gms", name = "oss-licenses-plugin", version.ref = "ossLicensesPlugin" }
-screengrab = { group = "tools.fastlane", name = "screengrab", version.ref = "screengrab" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

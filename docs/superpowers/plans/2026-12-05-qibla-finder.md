@@ -112,9 +112,9 @@
 
 **Interfaces:**
 - Produces exact binary formats:
-  - `QBLC` v1 (`cities_core.bin.gz`): `"QBLC"` (4B), `u8` version=1, `u32` count, `u16` countryCount + `2B` ASCII each, `u16` admin1Count + (`u8` len + UTF-8), then `count` records sorted by `population` desc: `s24` `latE4`, `s24` `lonE4`, `u16` `countryIdx`, `u16` `admin1Idx`, `u32` `population`, `u8` `nameLen` + UTF-8 `name`.
-  - `QBLA` v1 (`cities_aliases.bin.gz`): `"QBLA"` (4B), `u8` version=1, `u32` count, then `count` records: `u16` `byteLen` + UTF-8 `\0`-separated normalized deduplicated aliases (excluding URLs, pure numeric tokens, and 3-char ALL-CAPS IATA codes).
-  - `QBLM` v1 (`world_map_50m.bin.gz`): `"QBLM"` (4B), `u8` version=1, `u32` ringCount, then `ringCount` records: `s32` `minLonE3`, `s32` `minLatE3`, `s32` `maxLonE3`, `s32` `maxLatE3`, `u32` `vertexCount`, `s32` `firstLonE3`, `s32` `firstLatE3`, followed by `(vertexCount - 1)` pairs of zigzag-varint `(dLonE3, dLatE3)`.
+- `QBLC` v1 (`cities_core.bin.gz`): `"QBLC"` (4B), `u8` version=1, `u32` count, `u16` countryCount + `2B` ASCII each, `u16` admin1Count + (`u8` len + UTF-8), then `count` records sorted by `population` desc: `s24` `latE4`, `s24` `lonE4`, `u16` `countryIdx`, `u16` `admin1Idx`, `u32` `population`, `u8` `nameLen` + UTF-8 `name`.
+- `QBLA` v1 (`cities_aliases.bin.gz`): `"QBLA"` (4B), `u8` version=1, `u32` count, then `count` records: `u16` `byteLen` + UTF-8 `\0`-separated normalized deduplicated aliases (excluding URLs, pure numeric tokens, and 3-char ALL-CAPS IATA codes).
+- `QBLM` v1 (`world_map_50m.bin.gz`): `"QBLM"` (4B), `u8` version=1, `u32` ringCount, then `ringCount` records: `s32` `minLonE3`, `s32` `minLatE3`, `s32` `maxLonE3`, `s32` `maxLatE3`, `u32` `vertexCount`, `s32` `firstLonE3`, `s32` `firstLatE3`, followed by `(vertexCount - 1)` pairs of zigzag-varint `(dLonE3, dLatE3)`.
 
 - [ ] **Step 1:** Download `admin1CodesASCII.txt` from `https://download.geonames.org/export/dump/admin1CodesASCII.txt` into scratch data directory alongside `cities500.zip` and `ne_50m.geojson`.
 - [ ] **Step 2:** Implement `tools/GeoDataGenerator.java` (pure JDK 21) including exact selective Unicode normalization (matching `TextNormalizer.kt` in Task 4 — preserving Devanagari/Tamil/abugida vowel *matras*, stripping Latin/Greek/Cyrillic combining marks and Arabic/Persian/Urdu harakat + tatweel, unifying Arabic letters, Latin ligatures, punctuation → space) and full GeoJSON `Polygon` / `MultiPolygon` ring extraction.
@@ -261,3 +261,4 @@
 - [ ] **Step 4:** Render Compose `@Preview` PNGs via `android-cli` (`compose-preview`) for `CompassRose`, `CompassStrip`, `CompassScreen` (empty, ok, discordant orange, aligned green, compact landscape, RTL), `SettingsScreen`, and `LocationPickerScreen`; visually inspect with `read_file` and fix any visual spacing/overlap defects.
 - [ ] **Step 5:** Dispatch fresh independent code-review subagent checking the completed branch against `docs/superpowers/specs/2026-12-05-qibla-finder-design.md` and the `Review Focus` list; fix any genuine issues found and re-run affected checks.
 - [ ] **Step 6:** Copy verified signed release APK to `<out-of-repo-dir>/Qibla-v1.0.0-release.apk`, confirm `git status` is clean (no keystore, no secrets, no raw dumps), and report exact paths, APK size, verification evidence, and keystore backup instructions to the user. Wait for user testing before creating `MasticShell/Qibla` on GitHub and pushing `v1.0.0`.
+

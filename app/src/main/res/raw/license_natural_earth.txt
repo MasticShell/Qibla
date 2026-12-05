@@ -1,0 +1,18 @@
+Natural Earth Vector Data (1:50m Cultural Vectors - Admin 0 Countries)
+https://www.naturalearthdata.com/
+GeoJSON mirror: https://github.com/nvkelso/natural-earth-vector
+
+Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+
+License: Public Domain (CC0 / Terms of Use)
+https://www.naturalearthdata.com/about/terms-of-use/
+
+All versions of Natural Earth raster + vector map data found on this website
+are in the public domain. You may use the maps in any manner, including
+modifying the content and design, electronic dissemination, and offset
+printing. No permission is needed to use Natural Earth. Crediting the authors
+is unnecessary, though appreciated.
+
+Changes made: Country boundary polygons from ne_50m_admin_0_countries.geojson
+were quantized to 0.001 degrees (~110 m), delta-encoded with zigzag varints,
+and gzip-compressed by tools/GeoDataGenerator.java.

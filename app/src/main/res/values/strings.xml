@@ -19,6 +19,7 @@
   -->
 
 <resources>
+    <string name="app_name" translatable="false">Qibla</string>
     <string name="compass">Compass</string>
     <string name="navigate_back">Navigate back</string>
     <string name="sensor_status">Sensor status</string>

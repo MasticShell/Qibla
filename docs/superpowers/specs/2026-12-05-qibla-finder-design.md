@@ -62,11 +62,11 @@ L'utilisateur doit pouvoir :
 
 ## 4. Approches étudiées
 
-| Approche | Modes inclus | APK release estimé | Compromis |
-| :--- | :--- | :---: | :--- |
-| **1. Ultra-minimaliste** | GPS + recherche ville (sans carte) | ~7 – 11,8 Mo | Zéro carte visuelle. |
-| **2. Hybride vectorielle *(choisie)*** | **GPS + recherche `cities500` (50+ langues) + carte vectorielle Natural Earth 50m dans un `Canvas` Compose** | **~12,0 Mo** | **Les 3 modes**, 100 % hors ligne, 0 dépendance native, thème clair/sombre natif. Contours côtes/pays + villes (sans rues ni relief). |
-| **3. Vraie carte OSM** (MapLibre + PMTiles) | GPS + recherche + tuiles OSM | 50 Mo à > 500 Mo | Incompatible avec une app légère 100 % hors ligne (ou impose des téléchargements en ligne). |
+| Approche                                    | Modes inclus                                                                                                 | APK release estimé | Compromis                                                                                                                             |
+|:--------------------------------------------|:-------------------------------------------------------------------------------------------------------------|:------------------:|:--------------------------------------------------------------------------------------------------------------------------------------|
+| **1. Ultra-minimaliste**                    | GPS + recherche ville (sans carte)                                                                           |    ~7 – 11,8 Mo    | Zéro carte visuelle.                                                                                                                  |
+| **2. Hybride vectorielle *(choisie)***      | **GPS + recherche `cities500` (50+ langues) + carte vectorielle Natural Earth 50m dans un `Canvas` Compose** |    **~12,0 Mo**    | **Les 3 modes**, 100 % hors ligne, 0 dépendance native, thème clair/sombre natif. Contours côtes/pays + villes (sans rues ni relief). |
+| **3. Vraie carte OSM** (MapLibre + PMTiles) | GPS + recherche + tuiles OSM                                                                                 |  50 Mo à > 500 Mo  | Incompatible avec une app légère 100 % hors ligne (ou impose des téléchargements en ligne).                                           |
 
 **Décision retenue (utilisateur) :** **Approche 2** avec **`cities500`** (237 637 localités, 923 003 variantes multilingues dédupliquées) + `admin1` (~50 Ko) + **Natural Earth 50m fidélité complète** (0,001° ≈ 110 m, 0,24 Mo compressé).
 
@@ -221,15 +221,15 @@ Module `QiblaCalculator` (Kotlin pur dans `util/`, testable sur JVM) :
 
 Stocké dans un **second fichier DataStore dédié** (`location.preferences_pb`), distinct des préférences d'interface (`settings.preferences_pb`), et **explicitement exclu** de `<cloud-backup>` (Google Drive) et `<device-transfer>` dans `backup_rules.xml` et `data_extraction_rules.xml`, afin qu'aucune coordonnée GPS ne quitte l'appareil.
 
-| Champ | Type | Rôle |
-| :--- | :--- | :--- |
-| `latitude` / `longitude` | `Double` | Coordonnées actives (source unique pour Qibla **et** déclinaison) |
-| `cityName` | `String?` | Nom de la ville sélectionnée ou géocodée (`null` si plein océan) |
-| `countryCode` | `String?` | Code ISO-3166 2 lettres (`FR`, `MA`, `SA`…) |
-| `offsetKm` | `Int?` | Distance arrondie à `cityName` si `> 3 km` et `≤ 100 km`, sinon `null` |
-| `source` | `enum` | `GPS`, `CITY`, `MAP`, `MANUAL` |
-| `accuracyMeters` | `Float?` | Précision horizontale `Location.accuracy` reportée par Android (si `source == GPS`), sinon `null` |
-| `isPreciseGps` | `Boolean` | `true` uniquement si `source == GPS`, `ACCESS_FINE_LOCATION` accordée, **et** précision mesurée `≤ 200 m` (évite les faux négatifs d'un fix cellulaire/Wi-Fi imprécis) |
+| Champ                    | Type      | Rôle                                                                                                                                                                   |
+|:-------------------------|:----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `latitude` / `longitude` | `Double`  | Coordonnées actives (source unique pour Qibla **et** déclinaison)                                                                                                      |
+| `cityName`               | `String?` | Nom de la ville sélectionnée ou géocodée (`null` si plein océan)                                                                                                       |
+| `countryCode`            | `String?` | Code ISO-3166 2 lettres (`FR`, `MA`, `SA`…)                                                                                                                            |
+| `offsetKm`               | `Int?`    | Distance arrondie à `cityName` si `> 3 km` et `≤ 100 km`, sinon `null`                                                                                                 |
+| `source`                 | `enum`    | `GPS`, `CITY`, `MAP`, `MANUAL`                                                                                                                                         |
+| `accuracyMeters`         | `Float?`  | Précision horizontale `Location.accuracy` reportée par Android (si `source == GPS`), sinon `null`                                                                      |
+| `isPreciseGps`           | `Boolean` | `true` uniquement si `source == GPS`, `ACCESS_FINE_LOCATION` accordée, **et** précision mesurée `≤ 200 m` (évite les faux négatifs d'un fix cellulaire/Wi-Fi imprécis) |
 
 Sauvegarde **immédiate** (pas de debounce d'1 s qui risquerait de perdre une sélection avant fermeture). L'action « Effacer la position » supprime toutes ces clés atomiquement.
 
@@ -245,7 +245,6 @@ Sauvegarde **immédiate** (pas de debounce d'1 s qui risquerait de perdre une s�
    - Pendant le fix (timeout **15 s**), la pilule haute affiche un spinner discret mais reste cliquable pour ouvrir le sélecteur sans attendre.
    - Si accordé : le fix reçu devient la `SavedLocation` (`source = GPS`, `accuracyMeters`, `isPreciseGps`), géocodée localement.
    - Si refusé / localisation désactivée / timeout : reste sans position (pas de `🕋`), bouton `[📍 Définir ma position pour trouver la Qibla]` visible ; la boussole fonctionne sur le nord magnétique (dans *Paramètres*, l'option `Nord géographique`, activée par défaut, affiche son état indisponible en **orange**).
-
 2. **Lancements & reprises suivants (`savedLocation != null`) :**
    - **Jamais d'écrasement automatique** de la position sauvegardée (qu'elle vienne du GPS, d'une ville, de la carte ou de coordonnées manuelles).
    - **Vérification silencieuse uniquement** : si la permission GPS est déjà accordée **et** la localisation système est activée, un fix ponctuel est demandé (timeout 15 s) pour comparer avec `savedLocation`.
@@ -258,16 +257,13 @@ Sauvegarde **immédiate** (pas de debounce d'1 s qui risquerait de perdre une s�
      - **Discordant :** pilule **orange** + icône **`↻`** à côté (`DISCORDANT`, conserve le `gpsLocation` prêt à être appliqué).
      - **Échec de la vérification silencieuse** (mode avion, pas de signal en intérieur, fix trop imprécis pour conclure) : la pilule reste **normale** (`IDLE`, pas de fausse alerte).
      - **GPS désactivé ou permission non accordée :** aucune popup ; la pilule reste **normale** (`IDLE`).
-
 3. **Actualisation explicite (tap sur `[↻]` ou bouton « Utiliser mon GPS ») :**
    - Si un fix discordant vient d'être capté (`< 60 s`) et fiable, `[↻]` l'applique instantanément après géocodage inverse ; sinon `[↻]` lance un nouveau fix (l'icône `↻` tourne en continu pendant le chargement, timeout 15 s).
    - En cas d'échec d'une demande explicite (permission refusée, localisation désactivée, aucun fournisseur, timeout) : si une position est déjà enregistrée, la pilule passe en **orange** (`ERROR`) avec `[↻]` et un message explicatif discret (snackbar/dialogue).
-
 4. **Avertissement de proximité (`< 50 km` de La Mecque) :**
    - Affiché lorsque `savedLocation != null && distanceMeters < 50_000 && !isAtKaaba && !savedLocation.isPreciseGps`.
    - Bandeau / puce discret **orange** expliquant qu'à moins de 50 km de La Mecque, une position approximative réduit la précision de la Qibla.
    - Action directe intégrée : si `ACCESS_FINE_LOCATION` n'est pas accordée, propose d'activer la localisation précise (demande la permission ou ouvre les paramètres système si refusée définitivement) ; sinon propose d'actualiser via le GPS.
-
 5. **« Nord géographique » + pastille info `ⓘ` (déplacé dans *Paramètres*) *(décidé par l'utilisateur)* :**
    - **Retiré de l'écran principal** pour garder une interface Qibla ultra-épurée (plus de `TrueNorthToggleButton` ni de `LocationSection` en bas de `CompassScreen`).
    - **Dans *Paramètres → Boussole* :** interrupteur `Nord géographique` **activé par défaut (`trueNorth = true`)** accompagné d'une **petite pastille `ⓘ` cliquable** (ouvre un court dialogue explicatif Material 3).
@@ -284,10 +280,10 @@ Sauvegarde **immédiate** (pas de debounce d'1 s qui risquerait de perdre une s�
 
 Le thème Material 3 / Material You dynamique (graine `#008577` émeraude) est conservé, complété par deux familles de couleurs sémantiques **indépendantes du fond d'écran** (contrastes WCAG AA en clair et en sombre) :
 
-| Rôle | Clair (accent / fond / texte sur fond) | Sombre (accent / fond / texte sur fond) |
-| :--- | :--- | :--- |
-| **Alignement Qibla (vert)** | `#1B873F` / `#D4F5DF` / `#00210B` | `#56E082` / `#005222` / `#D4F5DF` |
-| **Alerte / Discordance (orange)** | `#B25E00` / `#FFE5C2` / `#381B00` | `#FFB74D` / `#663400` / `#FFE5C2` |
+| Rôle                              | Clair (accent / fond / texte sur fond) | Sombre (accent / fond / texte sur fond) |
+|:----------------------------------|:---------------------------------------|:----------------------------------------|
+| **Alignement Qibla (vert)**       | `#1B873F` / `#D4F5DF` / `#00210B`      | `#56E082` / `#005222` / `#D4F5DF`       |
+| **Alerte / Discordance (orange)** | `#B25E00` / `#FFE5C2` / `#381B00`      | `#FFB74D` / `#663400` / `#FFE5C2`       |
 
 ### Écran principal (`CompassScreen`)
 
@@ -416,3 +412,4 @@ Route Navigation Compose `"location"` (mêmes transitions Material 3 Expressive 
 - Chemins vectoriels exacts (`pathData`) de l'icône adaptative Kaaba (ajustés via previews).
 - Durées/courbes fines d'animation (rotation de `[↻]`, transition de couleur vert/orange, arc géodésique sur la carte) alignées sur `MaterialTheme.motionScheme`.
 - Détails mineurs de `contentDescription` d'accessibilité.
+

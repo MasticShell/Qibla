@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2021 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -25,33 +26,95 @@
         android:viewportHeight="108">
 
     <group
-            android:scaleX="0.135"
-            android:scaleY="0.135">
+            android:pivotX="54"
+            android:pivotY="54"
+            android:scaleX="0.86"
+            android:scaleY="0.86"
+            android:translateY="-0.8">
 
-        <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M400,150 L360,360 L400,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M400,150 L440,360 L400,400 Z" />
-        <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M650,400 L440,360 L400,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M650,400 L440,440 L400,400 Z" />
-        <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M400,650 L440,440 L400,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M400,650 L360,440 L400,400 Z" />
-        <path
-                android:fillColor="#FFFFFF"
-                android:pathData="M150,400 L360,440 L400,400 Z" />
-        <path
-                android:fillColor="#000000"
-                android:pathData="M150,400 L360,360 L400,400 Z" />
+    <!-- Soft isometric shadow under the Kaaba -->
+    <path
+            android:fillColor="#4800241F"
+            android:pathData="M27,68.5 L54,82 L81,68.5 L54,55 Z" />
+
+    <!-- Subtle marble Shadharwan base plinth -->
+    <path
+            android:fillColor="#D9E2DF"
+            android:pathData="M29,67 L54,79.5 L79,67 L79,69 L54,81.5 L29,69 Z" />
+
+    <!-- Kaaba roof (top isometric face) -->
+    <path
+            android:fillColor="#31363A"
+            android:pathData="M54,29 L78,41 L54,53 L30,41 Z" />
+
+    <!-- Inner roof parapet recess -->
+    <path
+            android:fillColor="#222629"
+            android:pathData="M54,32.5 L71,41 L54,49.5 L37,41 Z" />
+
+    <!-- Subtle golden Mizab al-Rahmah (rain spout on north-west side) -->
+    <path
+            android:fillColor="#E8B931"
+            android:pathData="M43.5,35.7 L40.2,34.1 L39.1,35.4 L42.4,37.0 Z" />
+
+    <!-- Left wall (Kiswa dark cloth, slightly lit) -->
+    <path
+            android:fillColor="#1C2023"
+            android:pathData="M30,41 L54,53 L54,79 L30,67 Z" />
+
+    <!-- Right wall (Kiswa deeper shade for crisp Material 3D depth) -->
+    <path
+            android:fillColor="#121517"
+            android:pathData="M54,53 L78,41 L78,67 L54,79 Z" />
+
+    <!-- Kiswa golden Hizam band (left face) -->
+    <path
+            android:fillColor="#F0C441"
+            android:pathData="M30,47.0 L54,59.0 L54,63.2 L30,51.2 Z" />
+
+    <!-- Kiswa golden Hizam band (right face) -->
+    <path
+            android:fillColor="#D4A424"
+            android:pathData="M54,59.0 L78,47.0 L78,51.2 L54,63.2 Z" />
+
+    <!-- Geometric calligraphic panel accents on left Hizam -->
+    <path
+            android:fillColor="#9A7310"
+            android:pathData="M33,49.7 L39.5,52.95 L39.5,54.6 L33,51.35 Z" />
+    <path
+            android:fillColor="#9A7310"
+            android:pathData="M42.5,54.45 L51,58.7 L51,60.35 L42.5,56.1 Z" />
+
+    <!-- Geometric calligraphic panel accents on right Hizam -->
+    <path
+            android:fillColor="#7E5C0A"
+            android:pathData="M57,58.7 L65.5,54.45 L65.5,56.1 L57,60.35 Z" />
+    <path
+            android:fillColor="#7E5C0A"
+            android:pathData="M68.5,52.95 L75,49.7 L75,51.35 L68.5,54.6 Z" />
+
+    <!-- Subtle golden top rim highlight line -->
+    <path
+            android:fillColor="#55F5D46A"
+            android:pathData="M30,41 L54,53 L78,41 L78,42.1 L54,54.1 L30,42.1 Z" />
+
+    <!-- Golden Bab al-Kaaba (door on right face) -->
+    <path
+            android:fillColor="#E8B931"
+            android:pathData="M60.5,61.2 L67.5,57.7 L67.5,69.8 L60.5,73.3 Z" />
+
+    <!-- Inner recessed door detail -->
+    <path
+            android:fillColor="#8C670C"
+            android:pathData="M62.0,62.3 L66.0,60.3 L66.0,68.6 L62.0,70.6 Z" />
+
+    <!-- Hajar al-Aswad (silver mount near front corner) -->
+    <path
+            android:fillColor="#CFD8DC"
+            android:pathData="M54,67.3 L55.8,68.2 L55.8,71.2 L54,72.1 L52.2,71.2 L52.2,68.2 Z" />
+    <path
+            android:fillColor="#1C2023"
+            android:pathData="M54,68.4 L55.0,68.9 L55.0,70.5 L54,71.0 L53.0,70.5 L53.0,68.9 Z" />
 
     </group>
 
