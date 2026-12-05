@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Kompas</string>
+    <string name="navigate_back">Natrag</string>
+    <string name="sensor_status">Status senzora</string>
+    <string name="lock_screen_rotation">Zaključaj rotaciju zaslona</string>
+    <string name="compass_rose_image_description">Ruža kompasa</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Nišanski kompas</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Držite telefon vodoravno</string>
+    <string name="cardinal_direction_north">Sjever</string>
+    <string name="cardinal_direction_north_northeast">Sjever-sjeveroistok</string>
+    <string name="cardinal_direction_northeast">Sjeveroistok</string>
+    <string name="cardinal_direction_east_northeast">Istok-sjeveroistok</string>
+    <string name="cardinal_direction_east">Istok</string>
+    <string name="cardinal_direction_east_southeast">Istok-jugoistok</string>
+    <string name="cardinal_direction_southeast">Jugoistok</string>
+    <string name="cardinal_direction_south_southeast">Jug-jugoistok</string>
+    <string name="cardinal_direction_south">Jug</string>
+    <string name="cardinal_direction_south_southwest">Jug-jugozapad</string>
+    <string name="cardinal_direction_southwest">Jugozapad</string>
+    <string name="cardinal_direction_west_southwest">Zapad-jugozapad</string>
+    <string name="cardinal_direction_west">Zapad</string>
+    <string name="cardinal_direction_west_northwest">Zapad-sjeverozapad</string>
+    <string name="cardinal_direction_northwest">Sjeverozapad</string>
+    <string name="cardinal_direction_north_northwest">Sjever-sjeverozapad</string>
+    <string name="cardinal_direction_north_abbreviation">S</string>
+    <string name="cardinal_direction_east_abbreviation">I</string>
+    <string name="cardinal_direction_south_abbreviation">J</string>
+    <string name="cardinal_direction_west_abbreviation">Z</string>
+    <string name="sensor_accuracy_unknown">Nepoznato</string>
+    <string name="sensor_accuracy_no_contact">Senzor nije dostupan</string>
+    <string name="sensor_accuracy_unreliable">Nepouzdano</string>
+    <string name="sensor_accuracy_low">Niska točnost</string>
+    <string name="sensor_accuracy_medium">Srednja točnost</string>
+    <string name="sensor_accuracy_high">Visoka točnost</string>
+    <string name="sensor_error_message">Senzor nije dostupan</string>
+    <string name="sensor_calibration_text">Možete pokušati poboljšati točnost senzora u bilo kojem trenutku okretanjem uređaja u obliku osmice.</string>
+    <string name="location_loading">Čeka se ažuriranje lokacije</string>
+    <string name="location_error_message">Lokacija nije dostupna</string>
+    <string name="location_not_present">Lokacija nije mogla biti određena. Povratak na magnetski sjever.</string>
+    <string name="location_reload">Ponovno učitaj lokaciju</string>
+    <string name="access_location_permission_rationale_title">Potrebno je dopuštenje za pristup vašoj lokaciji</string>
+    <string name="access_location_permission_rationale_message">Za pokazivanje pravog sjevera ova aplikacija mora odrediti magnetsku deklinaciju na temelju vaše trenutne lokacije.</string>
+    <string name="access_location_permission_denied">Nedostaje dopuštenje za pristup lokaciji. Povratak na magnetski sjever.</string>
+    <string name="settings">Postavke</string>
+    <string name="true_north">Pravi sjever</string>
+    <string name="true_north_summary">Ispravlja magnetsku deklinaciju pomoću vaše lokacije.</string>
+    <string name="haptic_feedback">Vibracije</string>
+    <string name="haptic_feedback_summary">Kompas vibrira kada se smjer promijeni.</string>
+    <string name="sighting_mode">Način ciljanja</string>
+    <string name="sighting_mode_summary">Prebacuje se na traku za ciljanje kada se telefon drži uspravno.</string>
+    <string name="sensor_status_warnings">Upozorenja o točnosti senzora</string>
+    <string name="sensor_status_warnings_summary">Automatski prikazuje upozorenje kada točnost senzora padne.</string>
+    <string name="magnetic_field_strength">Jakost magnetskog polja</string>
+    <string name="magnetic_field_strength_summary">Prikazuje jakost magnetskog polja u mikroteslama (µT) na zaslonu kompasa.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Magnetsko polje: %1$s</string>
+    <string name="magnetic_field_expected">Očekivano ovdje: %1$s</string>
+    <string name="display">Zaslon</string>
+    <string name="night_mode">Tema</string>
+    <string name="night_mode_follow_system">Prati sustav</string>
+    <string name="night_mode_no">Svijetla</string>
+    <string name="night_mode_yes">Tamna</string>
+    <string name="about">O aplikaciji</string>
+    <string name="author">Autor</string>
+    <string name="license">Licenca</string>
+    <string name="third_party_licenses">Licence trećih strana</string>
+    <string name="third_party_licenses_summary">Licence open-source biblioteka korištenih u ovoj aplikaciji.</string>
+    <string name="source_code">Izvorni kod</string>
+    <string name="version">Verzija</string>
+    <string name="error_message">Dogodila se greška.\nPoruka: %1$s\nPojedinosti: %2$s</string>
+    <string name="error">Greška</string>
+    <string name="ok">U redu</string>
+    <string name="no_thanks">Ne, hvala</string>
+</resources>

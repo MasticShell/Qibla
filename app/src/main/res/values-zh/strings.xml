@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">指南针</string>
+    <string name="navigate_back">返回</string>
+    <string name="sensor_status">传感器状态</string>
+    <string name="lock_screen_rotation">锁定屏幕旋转</string>
+    <string name="compass_rose_image_description">罗盘玫瑰</string>
+    <string name="compass_rose_state_description">%1$s，%2$s</string>
+    <string name="compass_strip_image_description">瞄准罗盘</string>
+    <string name="compass_strip_state_description">%1$s，%2$s</string>
+    <string name="compass_hold_level">请将手机保持水平</string>
+    <string name="cardinal_direction_north">北</string>
+    <string name="cardinal_direction_north_northeast">北北东</string>
+    <string name="cardinal_direction_northeast">东北</string>
+    <string name="cardinal_direction_east_northeast">东北东</string>
+    <string name="cardinal_direction_east">东</string>
+    <string name="cardinal_direction_east_southeast">东南东</string>
+    <string name="cardinal_direction_southeast">东南</string>
+    <string name="cardinal_direction_south_southeast">南南东</string>
+    <string name="cardinal_direction_south">南</string>
+    <string name="cardinal_direction_south_southwest">南南西</string>
+    <string name="cardinal_direction_southwest">西南</string>
+    <string name="cardinal_direction_west_southwest">西南西</string>
+    <string name="cardinal_direction_west">西</string>
+    <string name="cardinal_direction_west_northwest">西北西</string>
+    <string name="cardinal_direction_northwest">西北</string>
+    <string name="cardinal_direction_north_northwest">北北西</string>
+    <string name="cardinal_direction_north_abbreviation">北</string>
+    <string name="cardinal_direction_east_abbreviation">东</string>
+    <string name="cardinal_direction_south_abbreviation">南</string>
+    <string name="cardinal_direction_west_abbreviation">西</string>
+    <string name="sensor_accuracy_unknown">未知</string>
+    <string name="sensor_accuracy_no_contact">无信号</string>
+    <string name="sensor_accuracy_unreliable">不可靠</string>
+    <string name="sensor_accuracy_low">低精度</string>
+    <string name="sensor_accuracy_medium">中等精度</string>
+    <string name="sensor_accuracy_high">高精度</string>
+    <string name="sensor_error_message">传感器不可用</string>
+    <string name="sensor_calibration_text">将设备沿“8”字形转动可以提高传感器精度。</string>
+    <string name="location_loading">正在等待位置信息…</string>
+    <string name="location_error_message">位置信息不可用</string>
+    <string name="location_not_present">位置信息不可用，将显示磁北。</string>
+    <string name="location_reload">重新加载位置信息</string>
+    <string name="access_location_permission_rationale_title">需要位置权限</string>
+    <string name="access_location_permission_rationale_message">为了指向正北，本应用需要使用您的位置来计算磁偏角。</string>
+    <string name="access_location_permission_denied">位置权限被拒绝，将显示磁北。</string>
+    <string name="settings">设置</string>
+    <string name="true_north">正北</string>
+    <string name="true_north_summary">使用您的位置修正磁偏角。</string>
+    <string name="haptic_feedback">触觉反馈</string>
+    <string name="haptic_feedback_summary">方向改变时震动。</string>
+    <string name="sighting_mode">瞄准模式</string>
+    <string name="sighting_mode_summary">手机直立时会切换为瞄准条。</string>
+    <string name="sensor_status_warnings">传感器精度警告</string>
+    <string name="sensor_status_warnings_summary">传感器精度下降时会自动显示警告。</string>
+    <string name="magnetic_field_strength">磁场强度</string>
+    <string name="magnetic_field_strength_summary">在指南针界面上以微特斯拉（µT）为单位显示磁场强度。</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">磁场：%1$s</string>
+    <string name="magnetic_field_expected">此处预期：%1$s</string>
+    <string name="display">显示</string>
+    <string name="night_mode">主题</string>
+    <string name="night_mode_follow_system">跟随系统</string>
+    <string name="night_mode_no">浅色</string>
+    <string name="night_mode_yes">深色</string>
+    <string name="about">关于</string>
+    <string name="author">作者</string>
+    <string name="license">许可证</string>
+    <string name="third_party_licenses">第三方许可证</string>
+    <string name="third_party_licenses_summary">本应用使用的开源库许可证。</string>
+    <string name="source_code">源代码</string>
+    <string name="version">版本</string>
+    <string name="error_message">发生错误。\n消息：%1$s\n详情：%2$s</string>
+    <string name="error">错误</string>
+    <string name="ok">确定</string>
+    <string name="no_thanks">不，谢谢</string>
+</resources>

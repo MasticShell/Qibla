@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Компас</string>
+    <string name="navigate_back">Назад</string>
+    <string name="sensor_status">Стан датчика</string>
+    <string name="lock_screen_rotation">Заблокувати поворот екрана</string>
+    <string name="compass_rose_image_description">Роза компаса</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Візирний компас</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Тримайте телефон горизонтально</string>
+    <string name="cardinal_direction_north">Північ</string>
+    <string name="cardinal_direction_north_northeast">Північно-північний схід</string>
+    <string name="cardinal_direction_northeast">Північний схід</string>
+    <string name="cardinal_direction_east_northeast">Східно-північний схід</string>
+    <string name="cardinal_direction_east">Схід</string>
+    <string name="cardinal_direction_east_southeast">Східно-південний схід</string>
+    <string name="cardinal_direction_southeast">Південний схід</string>
+    <string name="cardinal_direction_south_southeast">Південно-південний схід</string>
+    <string name="cardinal_direction_south">Південь</string>
+    <string name="cardinal_direction_south_southwest">Південно-південний захід</string>
+    <string name="cardinal_direction_southwest">Південний захід</string>
+    <string name="cardinal_direction_west_southwest">Західно-південний захід</string>
+    <string name="cardinal_direction_west">Захід</string>
+    <string name="cardinal_direction_west_northwest">Західно-північний захід</string>
+    <string name="cardinal_direction_northwest">Північний захід</string>
+    <string name="cardinal_direction_north_northwest">Північно-північний захід</string>
+    <string name="cardinal_direction_north_abbreviation">Пн</string>
+    <string name="cardinal_direction_east_abbreviation">Сх</string>
+    <string name="cardinal_direction_south_abbreviation">Пд</string>
+    <string name="cardinal_direction_west_abbreviation">Зх</string>
+    <string name="sensor_accuracy_unknown">Невідомо</string>
+    <string name="sensor_accuracy_no_contact">Немає контакту</string>
+    <string name="sensor_accuracy_unreliable">Ненадійно</string>
+    <string name="sensor_accuracy_low">Низька точність</string>
+    <string name="sensor_accuracy_medium">Середня точність</string>
+    <string name="sensor_accuracy_high">Висока точність</string>
+    <string name="sensor_error_message">Датчик недоступний</string>
+    <string name="sensor_calibration_text">Обертайте пристрій у формі вісімки, щоб покращити точність датчика.</string>
+    <string name="location_loading">Очікування місцезнаходження…</string>
+    <string name="location_error_message">Місцезнаходження недоступне</string>
+    <string name="location_not_present">Місцезнаходження недоступне. Показано магнітну північ.</string>
+    <string name="location_reload">Оновити місцезнаходження</string>
+    <string name="access_location_permission_rationale_title">Потрібен доступ до місцезнаходження</string>
+    <string name="access_location_permission_rationale_message">Щоб показувати справжню північ, цій програмі потрібне ваше місцезнаходження для обчислення магнітного схилення.</string>
+    <string name="access_location_permission_denied">Немає дозволу на доступ до місцезнаходження. Показано магнітну північ.</string>
+    <string name="settings">Налаштування</string>
+    <string name="true_north">Справжня північ</string>
+    <string name="true_north_summary">Виправляє магнітне схилення за допомогою вашого місцезнаходження.</string>
+    <string name="haptic_feedback">Тактильний відгук</string>
+    <string name="haptic_feedback_summary">Вібрація під час зміни напрямку.</string>
+    <string name="sighting_mode">Режим прицілювання</string>
+    <string name="sighting_mode_summary">Перемикається на смугу прицілювання, коли телефон тримають вертикально.</string>
+    <string name="sensor_status_warnings">Попередження про точність датчика</string>
+    <string name="sensor_status_warnings_summary">Автоматично показує попередження, коли точність датчика знижується.</string>
+    <string name="magnetic_field_strength">Напруженість магнітного поля</string>
+    <string name="magnetic_field_strength_summary">Показує напруженість магнітного поля в мікротеслах (мкТл) на екрані компаса.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0мкТл</string>
+    <string name="magnetic_field_measured">Магнітне поле: %1$s</string>
+    <string name="magnetic_field_expected">Очікується тут: %1$s</string>
+    <string name="display">Дисплей</string>
+    <string name="night_mode">Тема</string>
+    <string name="night_mode_follow_system">Як у системі</string>
+    <string name="night_mode_no">Світла</string>
+    <string name="night_mode_yes">Темна</string>
+    <string name="about">Про програму</string>
+    <string name="author">Автор</string>
+    <string name="license">Ліцензія</string>
+    <string name="third_party_licenses">Ліцензії сторонніх бібліотек</string>
+    <string name="third_party_licenses_summary">Ліцензії бібліотек з відкритим кодом, які використовуються в цій програмі.</string>
+    <string name="source_code">Вихідний код</string>
+    <string name="version">Версія</string>
+    <string name="error_message">Сталася помилка.\nПовідомлення: %1$s\nДеталі: %2$s</string>
+    <string name="error">Помилка</string>
+    <string name="ok">ОК</string>
+    <string name="no_thanks">Ні, дякую</string>
+</resources>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Iránytű</string>
+    <string name="navigate_back">Vissza</string>
+    <string name="sensor_status">Érzékelő állapota</string>
+    <string name="lock_screen_rotation">Automatikus elforgatás zárolása</string>
+    <string name="compass_rose_image_description">Iránytű rózsa</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Irányzó iránytű</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Tartsa a telefont vízszintesen</string>
+    <string name="cardinal_direction_north">Észak</string>
+    <string name="cardinal_direction_north_northeast">Észak-északkelet</string>
+    <string name="cardinal_direction_northeast">Északkelet</string>
+    <string name="cardinal_direction_east_northeast">Kelet-északkelet</string>
+    <string name="cardinal_direction_east">Kelet</string>
+    <string name="cardinal_direction_east_southeast">Kelet-délkelet</string>
+    <string name="cardinal_direction_southeast">Délkelet</string>
+    <string name="cardinal_direction_south_southeast">Dél-délkelet</string>
+    <string name="cardinal_direction_south">Dél</string>
+    <string name="cardinal_direction_south_southwest">Dél-délnyugat</string>
+    <string name="cardinal_direction_southwest">Délnyugat</string>
+    <string name="cardinal_direction_west_southwest">Nyugat-délnyugat</string>
+    <string name="cardinal_direction_west">Nyugat</string>
+    <string name="cardinal_direction_west_northwest">Nyugat-északnyugat</string>
+    <string name="cardinal_direction_northwest">Északnyugat</string>
+    <string name="cardinal_direction_north_northwest">Észak-északnyugat</string>
+    <string name="cardinal_direction_north_abbreviation">É</string>
+    <string name="cardinal_direction_east_abbreviation">K</string>
+    <string name="cardinal_direction_south_abbreviation">D</string>
+    <string name="cardinal_direction_west_abbreviation">Ny</string>
+    <string name="sensor_accuracy_unknown">Ismeretlen</string>
+    <string name="sensor_accuracy_no_contact">Az érzékelő nem elérhető</string>
+    <string name="sensor_accuracy_unreliable">Az érzékelő értékei megbízhatatlanok</string>
+    <string name="sensor_accuracy_low">Alacsony pontosság</string>
+    <string name="sensor_accuracy_medium">Átlagos pontosság</string>
+    <string name="sensor_accuracy_high">Nagy pontosság</string>
+    <string name="sensor_error_message">Az érzékelő nem elérhető</string>
+    <string name="sensor_calibration_text">Az érzékelő pontosságát bármikor megpróbálhatja javítani a készülék 8-as alakban történő forgatásával.</string>
+    <string name="location_loading">Várakozás a helyadatok frissítésére</string>
+    <string name="location_error_message">A helyadatok nem elérhetőek</string>
+    <string name="location_not_present">A tartózkodási helyet nem lehetett meghatározni. A mágneses észak használata.</string>
+    <string name="location_reload">Tartózkodási hely frissítése</string>
+    <string name="access_location_permission_rationale_title">Engedélyre van szükség a tartózkodási helyéhez való hozzáféréshez</string>
+    <string name="access_location_permission_rationale_message">A valódi északra való igazításhoz ennek az alkalmazásnak meg kell határoznia a mágneses deklinációt az aktuális helyzete alapján.</string>
+    <string name="access_location_permission_denied">Hiányzik a tartózkodási hely eléréséhez szükséges engedély. A mágneses észak használata.</string>
+    <string name="settings">Beállítások</string>
+    <string name="true_north">Valódi észak</string>
+    <string name="true_north_summary">Korrigálja a mágneses deklinációt a tartózkodási helye alapján.</string>
+    <string name="haptic_feedback">Haptikus visszajelzés</string>
+    <string name="haptic_feedback_summary">Az iránytű rezeg, amikor az irány megváltozik.</string>
+    <string name="sighting_mode">Célzó mód</string>
+    <string name="sighting_mode_summary">Álló helyzetben tartott telefon esetén célzócsíkra vált.</string>
+    <string name="sensor_status_warnings">Érzékelő pontosságára vonatkozó figyelmeztetések</string>
+    <string name="sensor_status_warnings_summary">Automatikusan figyelmeztetést jelenít meg, ha az érzékelő pontossága csökken.</string>
+    <string name="magnetic_field_strength">Mágneses térerősség</string>
+    <string name="magnetic_field_strength_summary">Megjeleníti a mágneses tér erősségét mikroteslában (µT) az iránytű képernyőjén.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Mágneses tér: %1$s</string>
+    <string name="magnetic_field_expected">Várható itt: %1$s</string>
+    <string name="display">Megjelenés</string>
+    <string name="night_mode">Téma</string>
+    <string name="night_mode_follow_system">Rendszer követése</string>
+    <string name="night_mode_no">Világos</string>
+    <string name="night_mode_yes">Sötét</string>
+    <string name="about">Névjegy</string>
+    <string name="author">Fejlesztő</string>
+    <string name="license">Licenc</string>
+    <string name="third_party_licenses">Harmadik féltől származó licencek</string>
+    <string name="third_party_licenses_summary">Az alkalmazásban használt nyílt forráskódú könyvtárak licencei.</string>
+    <string name="source_code">Forráskód</string>
+    <string name="version">Verzió</string>
+    <string name="error_message">Hiba történt.\nÜzenet: %1$s\nRészletek: %2$s</string>
+    <string name="error">Hiba</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">Nem, köszönöm</string>
+</resources>

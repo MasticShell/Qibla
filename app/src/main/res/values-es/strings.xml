@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Brújula</string>
+    <string name="navigate_back">Atrás</string>
+    <string name="sensor_status">Estado del sensor</string>
+    <string name="lock_screen_rotation">Bloquear la rotación de la pantalla</string>
+    <string name="compass_rose_image_description">Rosa de los vientos</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Brújula de mira</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Mantén el teléfono nivelado</string>
+    <string name="cardinal_direction_north">Norte</string>
+    <string name="cardinal_direction_north_northeast">Nornoreste</string>
+    <string name="cardinal_direction_northeast">Noreste</string>
+    <string name="cardinal_direction_east_northeast">Estenoreste</string>
+    <string name="cardinal_direction_east">Este</string>
+    <string name="cardinal_direction_east_southeast">Estesureste</string>
+    <string name="cardinal_direction_southeast">Sureste</string>
+    <string name="cardinal_direction_south_southeast">Sursureste</string>
+    <string name="cardinal_direction_south">Sur</string>
+    <string name="cardinal_direction_south_southwest">Sursuroeste</string>
+    <string name="cardinal_direction_southwest">Suroeste</string>
+    <string name="cardinal_direction_west_southwest">Oestesuroeste</string>
+    <string name="cardinal_direction_west">Oeste</string>
+    <string name="cardinal_direction_west_northwest">Oestenoroeste</string>
+    <string name="cardinal_direction_northwest">Noroeste</string>
+    <string name="cardinal_direction_north_northwest">Nornoroeste</string>
+    <string name="cardinal_direction_north_abbreviation">N</string>
+    <string name="cardinal_direction_east_abbreviation">E</string>
+    <string name="cardinal_direction_south_abbreviation">S</string>
+    <string name="cardinal_direction_west_abbreviation">O</string>
+    <string name="sensor_accuracy_unknown">Desconocido</string>
+    <string name="sensor_accuracy_no_contact">Sin contacto</string>
+    <string name="sensor_accuracy_unreliable">Poco fiable</string>
+    <string name="sensor_accuracy_low">Precisión baja</string>
+    <string name="sensor_accuracy_medium">Precisión media</string>
+    <string name="sensor_accuracy_high">Precisión alta</string>
+    <string name="sensor_error_message">Sensor no disponible</string>
+    <string name="sensor_calibration_text">Gira el dispositivo trazando un ocho para mejorar la precisión del sensor.</string>
+    <string name="location_loading">Esperando la ubicación…</string>
+    <string name="location_error_message">Ubicación no disponible</string>
+    <string name="location_not_present">Ubicación no disponible. Se mostrará el norte magnético.</string>
+    <string name="location_reload">Recargar ubicación</string>
+    <string name="access_location_permission_rationale_title">Se necesita acceso a la ubicación</string>
+    <string name="access_location_permission_rationale_message">Para apuntar al norte verdadero, esta app necesita tu ubicación para calcular la declinación magnética.</string>
+    <string name="access_location_permission_denied">Permiso de ubicación denegado. Se mostrará el norte magnético.</string>
+    <string name="settings">Ajustes</string>
+    <string name="true_north">Norte verdadero</string>
+    <string name="true_north_summary">Corrige la declinación magnética usando tu ubicación.</string>
+    <string name="haptic_feedback">Vibración háptica</string>
+    <string name="haptic_feedback_summary">Vibra cuando cambia la dirección.</string>
+    <string name="sighting_mode">Modo de puntería</string>
+    <string name="sighting_mode_summary">Cambia a una franja de puntería cuando el teléfono se sostiene en vertical.</string>
+    <string name="sensor_status_warnings">Avisos de precisión del sensor</string>
+    <string name="sensor_status_warnings_summary">Muestra automáticamente un aviso cuando disminuye la precisión del sensor.</string>
+    <string name="magnetic_field_strength">Intensidad del campo magnético</string>
+    <string name="magnetic_field_strength_summary">Muestra la intensidad del campo magnético en microteslas (µT) en la pantalla de la brújula.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Campo magnético: %1$s</string>
+    <string name="magnetic_field_expected">Esperado aquí: %1$s</string>
+    <string name="display">Pantalla</string>
+    <string name="night_mode">Tema</string>
+    <string name="night_mode_follow_system">Igual que el sistema</string>
+    <string name="night_mode_no">Claro</string>
+    <string name="night_mode_yes">Oscuro</string>
+    <string name="about">Acerca de</string>
+    <string name="author">Autor</string>
+    <string name="license">Licencia</string>
+    <string name="third_party_licenses">Licencias de terceros</string>
+    <string name="third_party_licenses_summary">Licencias de las bibliotecas de código abierto usadas en esta app.</string>
+    <string name="source_code">Código fuente</string>
+    <string name="version">Versión</string>
+    <string name="error_message">Se produjo un error.\nMensaje: %1$s\nDetalles: %2$s</string>
+    <string name="error">Error</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">No, gracias</string>
+</resources>

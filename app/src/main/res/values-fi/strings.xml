@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Kompassi</string>
+    <string name="navigate_back">Takaisin</string>
+    <string name="sensor_status">Anturin tila</string>
+    <string name="lock_screen_rotation">Lukitse näytön kierto</string>
+    <string name="compass_rose_image_description">Kompassiruusu</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Tähtäyskompassi</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Pidä puhelinta vaakatasossa</string>
+    <string name="cardinal_direction_north">Pohjoinen</string>
+    <string name="cardinal_direction_north_northeast">Pohjoiskoillinen</string>
+    <string name="cardinal_direction_northeast">Koillinen</string>
+    <string name="cardinal_direction_east_northeast">Itäkoillinen</string>
+    <string name="cardinal_direction_east">Itä</string>
+    <string name="cardinal_direction_east_southeast">Itäkaakko</string>
+    <string name="cardinal_direction_southeast">Kaakko</string>
+    <string name="cardinal_direction_south_southeast">Eteläkaakko</string>
+    <string name="cardinal_direction_south">Etelä</string>
+    <string name="cardinal_direction_south_southwest">Etelälounas</string>
+    <string name="cardinal_direction_southwest">Lounas</string>
+    <string name="cardinal_direction_west_southwest">Länsilounas</string>
+    <string name="cardinal_direction_west">Länsi</string>
+    <string name="cardinal_direction_west_northwest">Länsiluode</string>
+    <string name="cardinal_direction_northwest">Luode</string>
+    <string name="cardinal_direction_north_northwest">Pohjoisluode</string>
+    <string name="cardinal_direction_north_abbreviation">P</string>
+    <string name="cardinal_direction_east_abbreviation">I</string>
+    <string name="cardinal_direction_south_abbreviation">E</string>
+    <string name="cardinal_direction_west_abbreviation">L</string>
+    <string name="sensor_accuracy_unknown">Tuntematon</string>
+    <string name="sensor_accuracy_no_contact">Ei kontaktia</string>
+    <string name="sensor_accuracy_unreliable">Epäluotettava</string>
+    <string name="sensor_accuracy_low">Matala tarkkuus</string>
+    <string name="sensor_accuracy_medium">Keskitason tarkkuus</string>
+    <string name="sensor_accuracy_high">Korkea tarkkuus</string>
+    <string name="sensor_error_message">Anturia ei ole saatavilla</string>
+    <string name="sensor_calibration_text">Paranna anturin tarkkuutta kiertämällä laitetta kahdeksikon muotoisella liikkeellä.</string>
+    <string name="location_loading">Odotetaan sijaintia…</string>
+    <string name="location_error_message">Sijaintia ei ole saatavilla</string>
+    <string name="location_not_present">Sijainti ei ole saatavilla. Näytetään magneettinen pohjoinen.</string>
+    <string name="location_reload">Lataa sijainti uudelleen</string>
+    <string name="access_location_permission_rationale_title">Sijaintilupa tarvitaan</string>
+    <string name="access_location_permission_rationale_message">Näyttääkseen todellisen pohjoisen suunnan sovellus tarvitsee sijaintisi laskeakseen magneettisen erannon.</string>
+    <string name="access_location_permission_denied">Sijaintilupa evätty. Näytetään magneettinen pohjoinen.</string>
+    <string name="settings">Asetukset</string>
+    <string name="true_north">Maantieteellinen pohjoinen</string>
+    <string name="true_north_summary">Korjaa magneettisen erannon sijaintisi avulla.</string>
+    <string name="haptic_feedback">Haptinen palaute</string>
+    <string name="haptic_feedback_summary">Kompassi värisee, kun suunta muuttuu.</string>
+    <string name="sighting_mode">Tähtäystila</string>
+    <string name="sighting_mode_summary">Vaihtuu tähtäysliuskaan, kun puhelinta pidetään pystyasennossa.</string>
+    <string name="sensor_status_warnings">Anturin tarkkuusvaroitukset</string>
+    <string name="sensor_status_warnings_summary">Näyttää automaattisesti varoituksen, kun anturin tarkkuus heikkenee.</string>
+    <string name="magnetic_field_strength">Magneettikentän voimakkuus</string>
+    <string name="magnetic_field_strength_summary">Näyttää magneettikentän voimakkuuden mikrotesloina (µT) kompassinäkymässä.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Magneettikenttä: %1$s</string>
+    <string name="magnetic_field_expected">Odotettu tässä: %1$s</string>
+    <string name="display">Näyttö</string>
+    <string name="night_mode">Teema</string>
+    <string name="night_mode_follow_system">Järjestelmän mukaan</string>
+    <string name="night_mode_no">Vaalea</string>
+    <string name="night_mode_yes">Tumma</string>
+    <string name="about">Tietoja</string>
+    <string name="author">Tekijä</string>
+    <string name="license">Lisenssi</string>
+    <string name="third_party_licenses">Kolmannen osapuolen lisenssit</string>
+    <string name="third_party_licenses_summary">Mukana olevien avoimen lähdekoodin kirjastojen lisenssit</string>
+    <string name="source_code">Lähdekoodi</string>
+    <string name="version">Versio</string>
+    <string name="error_message">Tapahtui virhe.\nViesti: %1$s\nTiedot: %2$s</string>
+    <string name="error">Virhe</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">Ei kiitos</string>
+</resources>

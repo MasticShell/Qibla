@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Kompas</string>
+    <string name="navigate_back">Terug</string>
+    <string name="sensor_status">Sensorstatus</string>
+    <string name="lock_screen_rotation">Vergrendel schermrotatie</string>
+    <string name="compass_rose_image_description">Kompasroos</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Peilkompas</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Houd uw telefoon horizontaal</string>
+    <string name="cardinal_direction_north">Noorden</string>
+    <string name="cardinal_direction_north_northeast">Noordnoordoosten</string>
+    <string name="cardinal_direction_northeast">Noordoosten</string>
+    <string name="cardinal_direction_east_northeast">Oostnoordoosten</string>
+    <string name="cardinal_direction_east">Oosten</string>
+    <string name="cardinal_direction_east_southeast">Oostzuidoosten</string>
+    <string name="cardinal_direction_southeast">Zuidoosten</string>
+    <string name="cardinal_direction_south_southeast">Zuidzuidoosten</string>
+    <string name="cardinal_direction_south">Zuiden</string>
+    <string name="cardinal_direction_south_southwest">Zuidzuidwesten</string>
+    <string name="cardinal_direction_southwest">Zuidwesten</string>
+    <string name="cardinal_direction_west_southwest">Westzuidwesten</string>
+    <string name="cardinal_direction_west">Westen</string>
+    <string name="cardinal_direction_west_northwest">Westnoordwesten</string>
+    <string name="cardinal_direction_northwest">Noordwesten</string>
+    <string name="cardinal_direction_north_northwest">Noordnoordwesten</string>
+    <string name="cardinal_direction_north_abbreviation">N</string>
+    <string name="cardinal_direction_east_abbreviation">O</string>
+    <string name="cardinal_direction_south_abbreviation">Z</string>
+    <string name="cardinal_direction_west_abbreviation">W</string>
+    <string name="sensor_accuracy_unknown">Onbekend</string>
+    <string name="sensor_accuracy_no_contact">Geen contact</string>
+    <string name="sensor_accuracy_unreliable">Onbetrouwbaar</string>
+    <string name="sensor_accuracy_low">Lage nauwkeurigheid</string>
+    <string name="sensor_accuracy_medium">Gemiddelde nauwkeurigheid</string>
+    <string name="sensor_accuracy_high">Hoge nauwkeurigheid</string>
+    <string name="sensor_error_message">Sensor niet beschikbaar</string>
+    <string name="sensor_calibration_text">Draai uw apparaat in een achtvormige beweging om de sensornauwkeurigheid te verbeteren.</string>
+    <string name="location_loading">Wachten op locatie…</string>
+    <string name="location_error_message">Locatie niet beschikbaar</string>
+    <string name="location_not_present">Locatie niet beschikbaar. Magnetisch noorden wordt in plaats daarvan getoond.</string>
+    <string name="location_reload">Locatie herladen</string>
+    <string name="access_location_permission_rationale_title">Toegang tot locatie nodig</string>
+    <string name="access_location_permission_rationale_message">Om naar het ware noorden te wijzen, heeft deze app uw locatie nodig om de magnetische declinatie te berekenen.</string>
+    <string name="access_location_permission_denied">Locatietoestemming geweigerd. Magnetisch noorden wordt in plaats daarvan getoond.</string>
+    <string name="settings">Instellingen</string>
+    <string name="true_north">Ware noorden</string>
+    <string name="true_north_summary">Corrigeert de magnetische declinatie met behulp van uw locatie.</string>
+    <string name="haptic_feedback">Haptische feedback</string>
+    <string name="haptic_feedback_summary">Trilt wanneer de richting verandert.</string>
+    <string name="sighting_mode">Richtmodus</string>
+    <string name="sighting_mode_summary">Schakelt over naar een richtstrook wanneer de telefoon rechtop wordt gehouden.</string>
+    <string name="sensor_status_warnings">Waarschuwingen voor sensornauwkeurigheid</string>
+    <string name="sensor_status_warnings_summary">Toont automatisch een waarschuwing wanneer de sensornauwkeurigheid afneemt.</string>
+    <string name="magnetic_field_strength">Magnetische veldsterkte</string>
+    <string name="magnetic_field_strength_summary">Toont de sterkte van het magnetisch veld in microtesla (µT) op het kompasscherm.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Magnetisch veld: %1$s</string>
+    <string name="magnetic_field_expected">Verwacht hier: %1$s</string>
+    <string name="display">Weergave</string>
+    <string name="night_mode">Thema</string>
+    <string name="night_mode_follow_system">Volg systeem</string>
+    <string name="night_mode_no">Licht</string>
+    <string name="night_mode_yes">Donker</string>
+    <string name="about">Over</string>
+    <string name="author">Auteur</string>
+    <string name="license">Licentie</string>
+    <string name="third_party_licenses">Licenties van derden</string>
+    <string name="third_party_licenses_summary">Licenties van de opensourcebibliotheken die in deze app worden gebruikt.</string>
+    <string name="source_code">Broncode</string>
+    <string name="version">Versie</string>
+    <string name="error_message">Er is een fout opgetreden.\nBericht: %1$s\nDetails: %2$s</string>
+    <string name="error">Fout</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">Nee bedankt</string>
+</resources>

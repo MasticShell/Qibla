@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Kompas</string>
+    <string name="navigate_back">Tilbage</string>
+    <string name="sensor_status">Sensorstatus</string>
+    <string name="lock_screen_rotation">Lås skærmrotation</string>
+    <string name="compass_rose_image_description">Kompasrose</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Sigtekompas</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Hold telefonen vandret</string>
+    <string name="cardinal_direction_north">Nord</string>
+    <string name="cardinal_direction_north_northeast">Nordnordøst</string>
+    <string name="cardinal_direction_northeast">Nordøst</string>
+    <string name="cardinal_direction_east_northeast">Østnordøst</string>
+    <string name="cardinal_direction_east">Øst</string>
+    <string name="cardinal_direction_east_southeast">Østsydøst</string>
+    <string name="cardinal_direction_southeast">Sydøst</string>
+    <string name="cardinal_direction_south_southeast">Sydsydøst</string>
+    <string name="cardinal_direction_south">Syd</string>
+    <string name="cardinal_direction_south_southwest">Sydsydvest</string>
+    <string name="cardinal_direction_southwest">Sydvest</string>
+    <string name="cardinal_direction_west_southwest">Vestsydvest</string>
+    <string name="cardinal_direction_west">Vest</string>
+    <string name="cardinal_direction_west_northwest">Vestnordvest</string>
+    <string name="cardinal_direction_northwest">Nordvest</string>
+    <string name="cardinal_direction_north_northwest">Nordnordvest</string>
+    <string name="cardinal_direction_north_abbreviation">N</string>
+    <string name="cardinal_direction_east_abbreviation">Ø</string>
+    <string name="cardinal_direction_south_abbreviation">S</string>
+    <string name="cardinal_direction_west_abbreviation">V</string>
+    <string name="sensor_accuracy_unknown">Ukendt</string>
+    <string name="sensor_accuracy_no_contact">Ingen kontakt</string>
+    <string name="sensor_accuracy_unreliable">Upålidelig</string>
+    <string name="sensor_accuracy_low">Lav nøjagtighed</string>
+    <string name="sensor_accuracy_medium">Middel nøjagtighed</string>
+    <string name="sensor_accuracy_high">Høj nøjagtighed</string>
+    <string name="sensor_error_message">Sensor ikke tilgængelig</string>
+    <string name="sensor_calibration_text">Rotér enheden i et ottetalsmønster for at forbedre sensorens nøjagtighed.</string>
+    <string name="location_loading">Venter på lokation…</string>
+    <string name="location_error_message">Lokation ikke tilgængelig</string>
+    <string name="location_not_present">Lokation kunne ikke fastslås. Viser i stedet magnetisk nord.</string>
+    <string name="location_reload">Genindlæs lokation</string>
+    <string name="access_location_permission_rationale_title">Adgang til lokation er påkrævet</string>
+    <string name="access_location_permission_rationale_message">For at pege mod sand nord skal denne app bestemme den magnetiske deklination ud fra din nuværende lokation.</string>
+    <string name="access_location_permission_denied">Lokationstilladelse blev afvist. Viser i stedet magnetisk nord.</string>
+    <string name="settings">Indstillinger</string>
+    <string name="true_north">Sand nord</string>
+    <string name="true_north_summary">Korrigerer den magnetiske deklination ud fra din lokation.</string>
+    <string name="haptic_feedback">Haptisk feedback</string>
+    <string name="haptic_feedback_summary">Kompasset vibrerer, når retningen ændres.</string>
+    <string name="sighting_mode">Sigtetilstand</string>
+    <string name="sighting_mode_summary">Skifter til en sigtestribe, når telefonen holdes lodret.</string>
+    <string name="sensor_status_warnings">Advarsler om sensornøjagtighed</string>
+    <string name="sensor_status_warnings_summary">Viser automatisk en advarsel, når sensornøjagtigheden falder.</string>
+    <string name="magnetic_field_strength">Magnetfeltets styrke</string>
+    <string name="magnetic_field_strength_summary">Viser magnetfeltets styrke i mikrotesla (µT) på kompasskærmen.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Magnetfelt: %1$s</string>
+    <string name="magnetic_field_expected">Forventet her: %1$s</string>
+    <string name="display">Visning</string>
+    <string name="night_mode">Tema</string>
+    <string name="night_mode_follow_system">Følg systemet</string>
+    <string name="night_mode_no">Lyst</string>
+    <string name="night_mode_yes">Mørkt</string>
+    <string name="about">Om</string>
+    <string name="author">Forfatter</string>
+    <string name="license">Licens</string>
+    <string name="third_party_licenses">Tredjepartslicenser</string>
+    <string name="third_party_licenses_summary">Licenser for open source-bibliotekerne, der bruges i denne app.</string>
+    <string name="source_code">Kildekode</string>
+    <string name="version">Version</string>
+    <string name="error_message">Der opstod en fejl.\nBesked: %1$s\nDetaljer: %2$s</string>
+    <string name="error">Fejl</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">Nej tak</string>
+</resources>

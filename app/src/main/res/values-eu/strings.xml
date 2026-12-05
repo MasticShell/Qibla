@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Iparrorratza</string>
+    <string name="navigate_back">Atzera</string>
+    <string name="sensor_status">Sentsorearen egoera</string>
+    <string name="lock_screen_rotation">Blokeatu pantaila-biraketa</string>
+    <string name="compass_rose_image_description">Iparrorratzaren arrosa</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Apuntatzeko iparrorratza</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Eutsi telefonoari horizontal</string>
+    <string name="cardinal_direction_north">Iparra</string>
+    <string name="cardinal_direction_north_northeast">Ipar-ipar-ekialdea</string>
+    <string name="cardinal_direction_northeast">Ipar-ekialdea</string>
+    <string name="cardinal_direction_east_northeast">Eki-ipar-ekialdea</string>
+    <string name="cardinal_direction_east">Ekialdea</string>
+    <string name="cardinal_direction_east_southeast">Eki-hego-ekialdea</string>
+    <string name="cardinal_direction_southeast">Hego-ekialdea</string>
+    <string name="cardinal_direction_south_southeast">Hego-hego-ekialdea</string>
+    <string name="cardinal_direction_south">Hegoa</string>
+    <string name="cardinal_direction_south_southwest">Hego-hego-mendebaldea</string>
+    <string name="cardinal_direction_southwest">Hego-mendebaldea</string>
+    <string name="cardinal_direction_west_southwest">Mendebal-hego-mendebaldea</string>
+    <string name="cardinal_direction_west">Mendebaldea</string>
+    <string name="cardinal_direction_west_northwest">Mendebal-ipar-mendebaldea</string>
+    <string name="cardinal_direction_northwest">Ipar-mendebaldea</string>
+    <string name="cardinal_direction_north_northwest">Ipar-ipar-mendebaldea</string>
+    <string name="cardinal_direction_north_abbreviation">I</string>
+    <string name="cardinal_direction_east_abbreviation">E</string>
+    <string name="cardinal_direction_south_abbreviation">H</string>
+    <string name="cardinal_direction_west_abbreviation">M</string>
+    <string name="sensor_accuracy_unknown">Ezezaguna</string>
+    <string name="sensor_accuracy_no_contact">Kontakturik ez</string>
+    <string name="sensor_accuracy_unreliable">Ez-fidagarria</string>
+    <string name="sensor_accuracy_low">Zehaztasun txikia</string>
+    <string name="sensor_accuracy_medium">Batezbesteko zehaztasuna</string>
+    <string name="sensor_accuracy_high">Zehaztasun handia</string>
+    <string name="sensor_error_message">Sentsorea ez dago erabilgarri</string>
+    <string name="sensor_calibration_text">Biratu gailua 8 itxurako mugimenduan sentsorearen zehaztasuna hobetzeko.</string>
+    <string name="location_loading">Kokapenaren zain…</string>
+    <string name="location_error_message">Kokapena ez dago erabilgarri</string>
+    <string name="location_not_present">Kokapena ez dago erabilgarri. Ipar magnetikoa erakutsiko da.</string>
+    <string name="location_reload">Kargatu berriz kokapena</string>
+    <string name="access_location_permission_rationale_title">Kokapenerako sarbidea behar da</string>
+    <string name="access_location_permission_rationale_message">Benetako iparra erakusteko, aplikazioak zure kokapena behar du deklinazio magnetikoa kalkulatzeko.</string>
+    <string name="access_location_permission_denied">Kokapena atzitzeko baimena falta da. Ipar magnetikoa erabiliko da.</string>
+    <string name="settings">Ezarpenak</string>
+    <string name="true_north">Benetako iparra</string>
+    <string name="true_north_summary">Deklinazio magnetikoa zuzentzen du zure kokapena erabiliz.</string>
+    <string name="haptic_feedback">Abisu haptikoak</string>
+    <string name="haptic_feedback_summary">Iparrorratzak bibratu egingo du norabidea aldatzean.</string>
+    <string name="sighting_mode">Begiztatze modua</string>
+    <string name="sighting_mode_summary">Telefonoa zutik edukitzean, begiztatze-zerrendara aldatzen da.</string>
+    <string name="sensor_status_warnings">Sentsorearen zehaztasunari buruzko abisuak</string>
+    <string name="sensor_status_warnings_summary">Sentsorearen zehaztasuna jaisten denean, abisu bat erakusten du automatikoki.</string>
+    <string name="magnetic_field_strength">Eremu magnetikoaren indarra</string>
+    <string name="magnetic_field_strength_summary">Eremu magnetikoaren indarra mikroteslatan (µT) erakusten du iparrorratzaren pantailan.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Eremu magnetikoa: %1$s</string>
+    <string name="magnetic_field_expected">Hemen espero dena: %1$s</string>
+    <string name="display">Bistaratzea</string>
+    <string name="night_mode">Gaia</string>
+    <string name="night_mode_follow_system">Sistemarena</string>
+    <string name="night_mode_no">Argia</string>
+    <string name="night_mode_yes">Iluna</string>
+    <string name="about">Honi buruz</string>
+    <string name="author">Egilea</string>
+    <string name="license">Lizentzia</string>
+    <string name="third_party_licenses">Hirugarrenen lizentziak</string>
+    <string name="third_party_licenses_summary">Erabilitako software libreko liburutegien lizentziak</string>
+    <string name="source_code">Iturburu-kodea</string>
+    <string name="version">Bertsioa</string>
+    <string name="error_message">Errore bat gertatu da.\nMezua: %1$s\nKodea: %2$s</string>
+    <string name="error">Errorea</string>
+    <string name="ok">Ados</string>
+    <string name="no_thanks">Ez, eskerrik asko</string>
+</resources>

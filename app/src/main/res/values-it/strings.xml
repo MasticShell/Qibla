@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Bussola</string>
+    <string name="navigate_back">Indietro</string>
+    <string name="sensor_status">Stato del sensore</string>
+    <string name="lock_screen_rotation">Blocca la rotazione dello schermo</string>
+    <string name="compass_rose_image_description">Rosa dei venti</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Bussola di rilevamento</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Tieni il telefono in piano</string>
+    <string name="cardinal_direction_north">Nord</string>
+    <string name="cardinal_direction_north_northeast">Nord-Nord-Est</string>
+    <string name="cardinal_direction_northeast">Nord-Est</string>
+    <string name="cardinal_direction_east_northeast">Est-Nord-Est</string>
+    <string name="cardinal_direction_east">Est</string>
+    <string name="cardinal_direction_east_southeast">Est-Sud-Est</string>
+    <string name="cardinal_direction_southeast">Sud-Est</string>
+    <string name="cardinal_direction_south_southeast">Sud-Sud-Est</string>
+    <string name="cardinal_direction_south">Sud</string>
+    <string name="cardinal_direction_south_southwest">Sud-Sud-Ovest</string>
+    <string name="cardinal_direction_southwest">Sud-Ovest</string>
+    <string name="cardinal_direction_west_southwest">Ovest-Sud-Ovest</string>
+    <string name="cardinal_direction_west">Ovest</string>
+    <string name="cardinal_direction_west_northwest">Ovest-Nord-Ovest</string>
+    <string name="cardinal_direction_northwest">Nord-Ovest</string>
+    <string name="cardinal_direction_north_northwest">Nord-Nord-Ovest</string>
+    <string name="cardinal_direction_north_abbreviation">N</string>
+    <string name="cardinal_direction_east_abbreviation">E</string>
+    <string name="cardinal_direction_south_abbreviation">S</string>
+    <string name="cardinal_direction_west_abbreviation">O</string>
+    <string name="sensor_accuracy_unknown">Sconosciuta</string>
+    <string name="sensor_accuracy_no_contact">Nessun contatto</string>
+    <string name="sensor_accuracy_unreliable">Non affidabile</string>
+    <string name="sensor_accuracy_low">Bassa accuratezza</string>
+    <string name="sensor_accuracy_medium">Media accuratezza</string>
+    <string name="sensor_accuracy_high">Alta accuratezza</string>
+    <string name="sensor_error_message">Sensore non disponibile</string>
+    <string name="sensor_calibration_text">Ruota il dispositivo con un movimento a forma di otto per migliorare l\'accuratezza del sensore.</string>
+    <string name="location_loading">In attesa della posizione…</string>
+    <string name="location_error_message">Posizione non disponibile</string>
+    <string name="location_not_present">Posizione non disponibile. Verrà mostrato il nord magnetico.</string>
+    <string name="location_reload">Ricarica posizione</string>
+    <string name="access_location_permission_rationale_title">Accesso alla posizione necessario</string>
+    <string name="access_location_permission_rationale_message">Per puntare al nord geografico, l\'app ha bisogno della tua posizione per calcolare la declinazione magnetica.</string>
+    <string name="access_location_permission_denied">Permesso di posizione negato. Verrà mostrato il nord magnetico.</string>
+    <string name="settings">Impostazioni</string>
+    <string name="true_north">Nord geografico</string>
+    <string name="true_north_summary">Corregge la declinazione magnetica usando la tua posizione.</string>
+    <string name="haptic_feedback">Risposta tattile</string>
+    <string name="haptic_feedback_summary">Vibra quando la direzione cambia.</string>
+    <string name="sighting_mode">Modalità di puntamento</string>
+    <string name="sighting_mode_summary">Passa a una barra di puntamento quando il telefono è tenuto in verticale.</string>
+    <string name="sensor_status_warnings">Avvisi sulla precisione del sensore</string>
+    <string name="sensor_status_warnings_summary">Mostra automaticamente un avviso quando la precisione del sensore diminuisce.</string>
+    <string name="magnetic_field_strength">Intensità del campo magnetico</string>
+    <string name="magnetic_field_strength_summary">Mostra l\'intensità del campo magnetico in microtesla (µT) nella schermata della bussola.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Campo magnetico: %1$s</string>
+    <string name="magnetic_field_expected">Previsto qui: %1$s</string>
+    <string name="display">Visualizzazione</string>
+    <string name="night_mode">Tema</string>
+    <string name="night_mode_follow_system">Sistema</string>
+    <string name="night_mode_no">Chiaro</string>
+    <string name="night_mode_yes">Scuro</string>
+    <string name="about">Informazioni</string>
+    <string name="author">Autore</string>
+    <string name="license">Licenza</string>
+    <string name="third_party_licenses">Licenze di terze parti</string>
+    <string name="third_party_licenses_summary">Licenze delle librerie open source usate in questa app.</string>
+    <string name="source_code">Codice sorgente</string>
+    <string name="version">Versione</string>
+    <string name="error_message">Si è verificato un errore.\nMessaggio: %1$s\nDettagli: %2$s</string>
+    <string name="error">Errore</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">No, grazie</string>
+</resources>

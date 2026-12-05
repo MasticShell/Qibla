@@ -1,0 +1,85 @@
+/*
+ * This file is part of Compass.
+ * Copyright (C) 2024 Philipp Bobek <philipp.bobek@mailbox.org>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Compass is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+import com.diffplug.spotless.kotlin.KtfmtStep.KtfmtFormattingOptions
+import com.diffplug.spotless.kotlin.KtfmtStep.TrailingCommaManagementStrategy
+
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.hilt.android) apply false
+    alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.licensee) apply false
+    alias(libs.plugins.spotless)
+}
+
+spotless {
+    val ktfmtVersion = checkNotNull(libs.ktfmt.get().version)
+    val licenseHeader = rootProject.file("spotless/license-header.txt")
+
+    // Keep in sync with the ktfmt IDE plugin settings in .idea/ktfmt.xml
+    val ktfmtOptions: (KtfmtFormattingOptions) -> Unit = {
+        it.setMaxWidth(120)
+        it.setBlockIndent(4)
+        it.setContinuationIndent(4)
+        it.setTrailingCommaManagementStrategy(TrailingCommaManagementStrategy.COMPLETE)
+    }
+
+    kotlin {
+        target("app/src/**/*.kt")
+        targetExclude("**/build/**")
+        ktfmt(ktfmtVersion).kotlinlangStyle().configure(ktfmtOptions)
+        licenseHeaderFile(licenseHeader)
+    }
+
+    kotlinGradle {
+        target("**/*.gradle.kts")
+        targetExclude("**/build/**")
+        ktfmt(ktfmtVersion).kotlinlangStyle().configure(ktfmtOptions)
+        licenseHeaderFile(licenseHeader, "(plugins|pluginManagement|buildscript|import)")
+    }
+
+    format("misc") {
+        target(
+            "**/.gitignore",
+            ".editorconfig",
+            "**/*.properties",
+            "gradle/*.toml",
+            "app/proguard-rules.pro",
+            "app/src/**/*.xml",
+            ".githooks/*",
+        )
+        // License texts are shown verbatim in the app
+        targetExclude("**/build/**", "app/src/main/res/raw/**", ".idea/**", ".gradle/**", "local.properties", "keystore.properties")
+        trimTrailingWhitespace()
+        leadingTabsToSpaces()
+        endWithNewline()
+    }
+
+    flexmark {
+        target("**/*.md")
+        targetExclude("**/build/**", ".idea/**", ".gradle/**")
+        flexmark()
+    }
+}
+
+buildscript {
+    dependencies {
+        classpath(libs.oss.licenses.plugin)
+    }
+}

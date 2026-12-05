@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Компас</string>
+    <string name="navigate_back">Назад</string>
+    <string name="sensor_status">Статус на сензорот</string>
+    <string name="lock_screen_rotation">Заклучи ротација на екранот</string>
+    <string name="compass_rose_image_description">Роза на ветровите</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Визирен компас</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Држете го телефонот хоризонтално</string>
+    <string name="cardinal_direction_north">Север</string>
+    <string name="cardinal_direction_north_northeast">Север-североисток</string>
+    <string name="cardinal_direction_northeast">Североисток</string>
+    <string name="cardinal_direction_east_northeast">Исток-североисток</string>
+    <string name="cardinal_direction_east">Исток</string>
+    <string name="cardinal_direction_east_southeast">Исток-југоисток</string>
+    <string name="cardinal_direction_southeast">Југоисток</string>
+    <string name="cardinal_direction_south_southeast">Југ-југоисток</string>
+    <string name="cardinal_direction_south">Југ</string>
+    <string name="cardinal_direction_south_southwest">Југ-југозапад</string>
+    <string name="cardinal_direction_southwest">Југозапад</string>
+    <string name="cardinal_direction_west_southwest">Запад-југозапад</string>
+    <string name="cardinal_direction_west">Запад</string>
+    <string name="cardinal_direction_west_northwest">Запад-северозапад</string>
+    <string name="cardinal_direction_northwest">Северозапад</string>
+    <string name="cardinal_direction_north_northwest">Север-северозапад</string>
+    <string name="cardinal_direction_north_abbreviation">С</string>
+    <string name="cardinal_direction_east_abbreviation">И</string>
+    <string name="cardinal_direction_south_abbreviation">Ј</string>
+    <string name="cardinal_direction_west_abbreviation">З</string>
+    <string name="sensor_accuracy_unknown">Непознато</string>
+    <string name="sensor_accuracy_no_contact">Нема контакт</string>
+    <string name="sensor_accuracy_unreliable">Несигурно</string>
+    <string name="sensor_accuracy_low">Слаба точност</string>
+    <string name="sensor_accuracy_medium">Средна точност</string>
+    <string name="sensor_accuracy_high">Висока точност</string>
+    <string name="sensor_error_message">Сензорот не е достапен</string>
+    <string name="sensor_calibration_text">Ротирајте го уредот во облик на осмица за да ја подобрите точноста на сензорот.</string>
+    <string name="location_loading">Се чека локацијата…</string>
+    <string name="location_error_message">Локацијата не е достапна</string>
+    <string name="location_not_present">Локацијата не е достапна. Наместо тоа, се прикажува магнетен север.</string>
+    <string name="location_reload">Повторно вчитајте ја локацијата</string>
+    <string name="access_location_permission_rationale_title">Потребен е пристап до локацијата</string>
+    <string name="access_location_permission_rationale_message">За да покаже вистински север, апликацијава треба вашата локација за да ја пресмета магнетната деклинација.</string>
+    <string name="access_location_permission_denied">Пристапот до локацијата е одбиен. Наместо тоа, се прикажува магнетен север.</string>
+    <string name="settings">Поставки</string>
+    <string name="true_north">Вистински север</string>
+    <string name="true_north_summary">Ја коригира магнетната деклинација користејќи ја вашата локација.</string>
+    <string name="haptic_feedback">Вибрации</string>
+    <string name="haptic_feedback_summary">Компасот вибрира кога правецот се менува.</string>
+    <string name="sighting_mode">Режим на нишанење</string>
+    <string name="sighting_mode_summary">Се префрла на лента за нишанење кога телефонот се држи исправено.</string>
+    <string name="sensor_status_warnings">Предупредувања за точност на сензорот</string>
+    <string name="sensor_status_warnings_summary">Автоматски прикажува предупредување кога точноста на сензорот опаѓа.</string>
+    <string name="magnetic_field_strength">Јачина на магнетното поле</string>
+    <string name="magnetic_field_strength_summary">Ја прикажува јачината на магнетното поле во микротесли (µT) на екранот на компасот.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">Магнетно поле: %1$s</string>
+    <string name="magnetic_field_expected">Очекувано тука: %1$s</string>
+    <string name="display">Приказ</string>
+    <string name="night_mode">Тема</string>
+    <string name="night_mode_follow_system">Систем</string>
+    <string name="night_mode_no">Светла</string>
+    <string name="night_mode_yes">Темна</string>
+    <string name="about">За апликацијата</string>
+    <string name="author">Автор</string>
+    <string name="license">Лиценца</string>
+    <string name="third_party_licenses">Лиценци од трети лица</string>
+    <string name="third_party_licenses_summary">Лиценци на библиотеките со отворен код користени во оваа апликација.</string>
+    <string name="source_code">Изворен код</string>
+    <string name="version">Верзија</string>
+    <string name="error_message">Се случи грешка.\nПорака: %1$s\nДетали: %2$s</string>
+    <string name="error">Грешка</string>
+    <string name="ok">Во ред</string>
+    <string name="no_thanks">Не, благодарам</string>
+</resources>

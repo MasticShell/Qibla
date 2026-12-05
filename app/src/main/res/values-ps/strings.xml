@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">قطب نما</string>
+    <string name="navigate_back">شاته</string>
+    <string name="sensor_status">د سینسور حالت</string>
+    <string name="lock_screen_rotation">د پردې څرخښت بندول</string>
+    <string name="compass_rose_image_description">د قطب نما ګل</string>
+    <string name="compass_rose_state_description">%1$s، %2$s</string>
+    <string name="compass_strip_image_description">د نښه کولو قطب نما</string>
+    <string name="compass_strip_state_description">%1$s، %2$s</string>
+    <string name="compass_hold_level">خپل تلیفون افقي ونیسئ</string>
+    <string name="cardinal_direction_north">شمال</string>
+    <string name="cardinal_direction_north_northeast">شمال شمال ختیځ</string>
+    <string name="cardinal_direction_northeast">شمال ختیځ</string>
+    <string name="cardinal_direction_east_northeast">ختیځ شمال ختیځ</string>
+    <string name="cardinal_direction_east">ختیځ</string>
+    <string name="cardinal_direction_east_southeast">ختیځ جنوب ختیځ</string>
+    <string name="cardinal_direction_southeast">جنوب ختیځ</string>
+    <string name="cardinal_direction_south_southeast">جنوب جنوب ختیځ</string>
+    <string name="cardinal_direction_south">جنوب</string>
+    <string name="cardinal_direction_south_southwest">جنوب جنوب لویدیځ</string>
+    <string name="cardinal_direction_southwest">جنوب لویدیځ</string>
+    <string name="cardinal_direction_west_southwest">لویدیځ جنوب لویدیځ</string>
+    <string name="cardinal_direction_west">لویدیځ</string>
+    <string name="cardinal_direction_west_northwest">لویدیځ شمال لویدیځ</string>
+    <string name="cardinal_direction_northwest">شمال لویدیځ</string>
+    <string name="cardinal_direction_north_northwest">شمال شمال لویدیځ</string>
+    <string name="cardinal_direction_north_abbreviation">ش</string>
+    <string name="cardinal_direction_east_abbreviation">خ</string>
+    <string name="cardinal_direction_south_abbreviation">ج</string>
+    <string name="cardinal_direction_west_abbreviation">ل</string>
+    <string name="sensor_accuracy_unknown">نامعلوم</string>
+    <string name="sensor_accuracy_no_contact">اړیکه نشته</string>
+    <string name="sensor_accuracy_unreliable">غیر باوري</string>
+    <string name="sensor_accuracy_low">ټیټ دقت</string>
+    <string name="sensor_accuracy_medium">منځنی دقت</string>
+    <string name="sensor_accuracy_high">لوړ دقت</string>
+    <string name="sensor_error_message">سینسور شتون نلري</string>
+    <string name="sensor_calibration_text">د سینسور دقت د ښه کولو لپاره خپل وسیله د 8 په شکل وګرځوئ.</string>
+    <string name="location_loading">د موقعیت لپاره انتظار…</string>
+    <string name="location_error_message">موقعیت شتون نلري</string>
+    <string name="location_not_present">موقعیت شتون نلري. پرځای یې مقناطیسي شمال ښودل کیږي.</string>
+    <string name="location_reload">موقعیت بیا پورته کړئ</string>
+    <string name="access_location_permission_rationale_title">د موقعیت لاسرسی ته اړتیا ده</string>
+    <string name="access_location_permission_rationale_message">د ریښتیني شمال ښودلو لپاره، دې اپلیکیشن ته ستاسو موقعیت اړین دی ترڅو مقناطیسي انحراف محاسبه کړي.</string>
+    <string name="access_location_permission_denied">د موقعیت اجازه رد شوه. پرځای یې مقناطیسي شمال ښودل کیږي.</string>
+    <string name="settings">تنظیمات</string>
+    <string name="true_north">ریښتینی شمال</string>
+    <string name="true_north_summary">ستاسو د موقعیت په کارولو سره مقناطیسي انحراف اصلاح کوي.</string>
+    <string name="haptic_feedback">د کمپن بیاغبرګون</string>
+    <string name="haptic_feedback_summary">کله چې لور بدلیږي نو کمپن کوي.</string>
+    <string name="sighting_mode">د نیغولو حالت</string>
+    <string name="sighting_mode_summary">کله چې ټیلیفون په عمودي ډول ساتل کیږي، د نیغولو پټې ته اوړي.</string>
+    <string name="sensor_status_warnings">د سینسور دقت خبرداری</string>
+    <string name="sensor_status_warnings_summary">کله چې د سینسور دقت راټیټ شي، په اوتومات ډول خبرداری ښکاره کوي.</string>
+    <string name="magnetic_field_strength">د مقناطیسي ساحې ځواک</string>
+    <string name="magnetic_field_strength_summary">د کمپاس پر پرده د مقناطیسي ساحې ځواک په مایکروټیسلا (µT) کې ښيي.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">مقناطیسي ساحه: %1$s</string>
+    <string name="magnetic_field_expected">دلته تمه کېږي: %1$s</string>
+    <string name="display">ښودنه</string>
+    <string name="night_mode">طرحه</string>
+    <string name="night_mode_follow_system">د سیسټم پیروي</string>
+    <string name="night_mode_no">رڼا</string>
+    <string name="night_mode_yes">تیاره</string>
+    <string name="about">په اړه</string>
+    <string name="author">لیکوال</string>
+    <string name="license">جواز</string>
+    <string name="third_party_licenses">د دریمې ډلې جوازونه</string>
+    <string name="third_party_licenses_summary">په دې اپ کې کارول شوي خلاص سرچینې کتابتونونو جوازونه.</string>
+    <string name="source_code">سرچینه کوډ</string>
+    <string name="version">نسخه</string>
+    <string name="error_message">یوه تېروتنه رامنځته شوه.\nپیغام: %1$s\nتفصیلات: %2$s</string>
+    <string name="error">تېروتنه</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">نه مننه</string>
+</resources>

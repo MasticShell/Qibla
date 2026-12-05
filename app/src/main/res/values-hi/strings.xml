@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">कंपास</string>
+    <string name="navigate_back">वापस जाएं</string>
+    <string name="sensor_status">सेंसर की स्थिति</string>
+    <string name="lock_screen_rotation">स्क्रीन घुमाव लॉक करें</string>
+    <string name="compass_rose_image_description">कम्पास रोज़</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">निशाना साधने वाला कम्पास</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">फ़ोन को समतल रखें</string>
+    <string name="cardinal_direction_north">उत्तर</string>
+    <string name="cardinal_direction_north_northeast">उत्तर-उत्तर-पूर्व</string>
+    <string name="cardinal_direction_northeast">उत्तर-पूर्व</string>
+    <string name="cardinal_direction_east_northeast">पूर्व-उत्तर-पूर्व</string>
+    <string name="cardinal_direction_east">पूर्व</string>
+    <string name="cardinal_direction_east_southeast">पूर्व-दक्षिण-पूर्व</string>
+    <string name="cardinal_direction_southeast">दक्षिण-पूर्व</string>
+    <string name="cardinal_direction_south_southeast">दक्षिण-दक्षिण-पूर्व</string>
+    <string name="cardinal_direction_south">दक्षिण</string>
+    <string name="cardinal_direction_south_southwest">दक्षिण-दक्षिण-पश्चिम</string>
+    <string name="cardinal_direction_southwest">दक्षिण-पश्चिम</string>
+    <string name="cardinal_direction_west_southwest">पश्चिम-दक्षिण-पश्चिम</string>
+    <string name="cardinal_direction_west">पश्चिम</string>
+    <string name="cardinal_direction_west_northwest">पश्चिम-उत्तर-पश्चिम</string>
+    <string name="cardinal_direction_northwest">उत्तर-पश्चिम</string>
+    <string name="cardinal_direction_north_northwest">उत्तर-उत्तर-पश्चिम</string>
+    <string name="cardinal_direction_north_abbreviation">उ</string>
+    <string name="cardinal_direction_east_abbreviation">पू</string>
+    <string name="cardinal_direction_south_abbreviation">द</string>
+    <string name="cardinal_direction_west_abbreviation">प</string>
+    <string name="sensor_accuracy_unknown">अज्ञात</string>
+    <string name="sensor_accuracy_no_contact">कोई संपर्क नहीं</string>
+    <string name="sensor_accuracy_unreliable">अविश्वसनीय</string>
+    <string name="sensor_accuracy_low">कम सटीकता</string>
+    <string name="sensor_accuracy_medium">मध्यम सटीकता</string>
+    <string name="sensor_accuracy_high">उच्च सटीकता</string>
+    <string name="sensor_error_message">सेंसर उपलब्ध नहीं है</string>
+    <string name="sensor_calibration_text">सेंसर की सटीकता बढ़ाने के लिए अपने डिवाइस को आठ की आकृति में घुमाएँ।</string>
+    <string name="location_loading">स्थान की प्रतीक्षा की जा रही है…</string>
+    <string name="location_error_message">स्थान उपलब्ध नहीं है</string>
+    <string name="location_not_present">स्थान अनुपलब्ध। इसके बजाय चुंबकीय उत्तर दिखाया जा रहा है।</string>
+    <string name="location_reload">स्थान पुनः लोड करें</string>
+    <string name="access_location_permission_rationale_title">स्थान की अनुमति आवश्यक है</string>
+    <string name="access_location_permission_rationale_message">वास्तविक उत्तर दिखाने के लिए, इस ऐप को चुंबकीय झुकाव की गणना करने हेतु आपके स्थान की आवश्यकता है।</string>
+    <string name="access_location_permission_denied">स्थान की अनुमति अस्वीकृत। इसके बजाय चुंबकीय उत्तर दिखाया जा रहा है।</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="true_north">वास्तविक उत्तर</string>
+    <string name="true_north_summary">आपके स्थान का उपयोग करके चुंबकीय झुकाव को सही करता है।</string>
+    <string name="haptic_feedback">स्पर्श प्रतिक्रिया</string>
+    <string name="haptic_feedback_summary">दिशा बदलने पर कंपन होता है।</string>
+    <string name="sighting_mode">साइटिंग मोड</string>
+    <string name="sighting_mode_summary">फ़ोन को सीधा पकड़ने पर साइटिंग स्ट्रिप में बदल जाता है।</string>
+    <string name="sensor_status_warnings">सेंसर सटीकता चेतावनियाँ</string>
+    <string name="sensor_status_warnings_summary">सेंसर सटीकता कम होने पर स्वचालित रूप से चेतावनी दिखाता है।</string>
+    <string name="magnetic_field_strength">चुंबकीय क्षेत्र की तीव्रता</string>
+    <string name="magnetic_field_strength_summary">कंपास स्क्रीन पर चुंबकीय क्षेत्र की तीव्रता माइक्रोटेस्ला (µT) में दिखाता है।</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">चुंबकीय क्षेत्र: %1$s</string>
+    <string name="magnetic_field_expected">यहाँ अपेक्षित: %1$s</string>
+    <string name="display">डिस्प्ले</string>
+    <string name="night_mode">थीम</string>
+    <string name="night_mode_follow_system">सिस्टम के अनुसार</string>
+    <string name="night_mode_no">लाइट</string>
+    <string name="night_mode_yes">डार्क</string>
+    <string name="about">इसके बारे में</string>
+    <string name="author">लेखक</string>
+    <string name="license">लाइसेंस</string>
+    <string name="third_party_licenses">तृतीय-पक्ष लाइसेंस</string>
+    <string name="third_party_licenses_summary">इस ऐप में उपयोग की गई ओपन सोर्स लाइब्रेरी के लाइसेंस।</string>
+    <string name="source_code">सोर्स कोड</string>
+    <string name="version">संस्करण</string>
+    <string name="error_message">एक त्रुटि हुई।\nसंदेश: %1$s\nविवरण: %2$s</string>
+    <string name="error">त्रुटि</string>
+    <string name="ok">ठीक है</string>
+    <string name="no_thanks">नहीं, धन्यवाद</string>
+</resources>

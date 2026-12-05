@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">Компас</string>
+    <string name="navigate_back">Назад</string>
+    <string name="sensor_status">Состояние датчика</string>
+    <string name="lock_screen_rotation">Заблокировать поворот экрана</string>
+    <string name="compass_rose_image_description">Роза компаса</string>
+    <string name="compass_rose_state_description">%1$s, %2$s</string>
+    <string name="compass_strip_image_description">Визирный компас</string>
+    <string name="compass_strip_state_description">%1$s, %2$s</string>
+    <string name="compass_hold_level">Держите телефон горизонтально</string>
+    <string name="cardinal_direction_north">Север</string>
+    <string name="cardinal_direction_north_northeast">Северо-северо-восток</string>
+    <string name="cardinal_direction_northeast">Северо-восток</string>
+    <string name="cardinal_direction_east_northeast">Востоко-северо-восток</string>
+    <string name="cardinal_direction_east">Восток</string>
+    <string name="cardinal_direction_east_southeast">Востоко-юго-восток</string>
+    <string name="cardinal_direction_southeast">Юго-восток</string>
+    <string name="cardinal_direction_south_southeast">Юго-юго-восток</string>
+    <string name="cardinal_direction_south">Юг</string>
+    <string name="cardinal_direction_south_southwest">Юго-юго-запад</string>
+    <string name="cardinal_direction_southwest">Юго-запад</string>
+    <string name="cardinal_direction_west_southwest">Западо-юго-запад</string>
+    <string name="cardinal_direction_west">Запад</string>
+    <string name="cardinal_direction_west_northwest">Западо-северо-запад</string>
+    <string name="cardinal_direction_northwest">Северо-запад</string>
+    <string name="cardinal_direction_north_northwest">Северо-северо-запад</string>
+    <string name="cardinal_direction_north_abbreviation">С</string>
+    <string name="cardinal_direction_east_abbreviation">В</string>
+    <string name="cardinal_direction_south_abbreviation">Ю</string>
+    <string name="cardinal_direction_west_abbreviation">З</string>
+    <string name="sensor_accuracy_unknown">Неизвестно</string>
+    <string name="sensor_accuracy_no_contact">Нет контакта</string>
+    <string name="sensor_accuracy_unreliable">Ненадёжно</string>
+    <string name="sensor_accuracy_low">Низкая точность</string>
+    <string name="sensor_accuracy_medium">Средняя точность</string>
+    <string name="sensor_accuracy_high">Высокая точность</string>
+    <string name="sensor_error_message">Датчик недоступен</string>
+    <string name="sensor_calibration_text">Чтобы повысить точность датчика, покрутите устройство по траектории восьмёрки.</string>
+    <string name="location_loading">Ожидание местоположения…</string>
+    <string name="location_error_message">Местоположение недоступно</string>
+    <string name="location_not_present">Местоположение недоступно. Будет показан магнитный север.</string>
+    <string name="location_reload">Обновить местоположение</string>
+    <string name="access_location_permission_rationale_title">Нужен доступ к местоположению</string>
+    <string name="access_location_permission_rationale_message">Чтобы показывать истинный север, приложению нужно ваше местоположение для расчёта магнитного склонения.</string>
+    <string name="access_location_permission_denied">Доступ к местоположению запрещён. Будет показан магнитный север.</string>
+    <string name="settings">Настройки</string>
+    <string name="true_north">Истинный север</string>
+    <string name="true_north_summary">Учитывает магнитное склонение на основе вашего местоположения.</string>
+    <string name="haptic_feedback">Тактильная обратная связь</string>
+    <string name="haptic_feedback_summary">Вибрация при смене направления.</string>
+    <string name="sighting_mode">Режим прицеливания</string>
+    <string name="sighting_mode_summary">Переключается на полосу прицеливания, когда телефон держат вертикально.</string>
+    <string name="sensor_status_warnings">Предупреждения о точности датчика</string>
+    <string name="sensor_status_warnings_summary">Автоматически показывает предупреждение при снижении точности датчика.</string>
+    <string name="magnetic_field_strength">Напряжённость магнитного поля</string>
+    <string name="magnetic_field_strength_summary">Показывает напряжённость магнитного поля в микротеслах (мкТл) на экране компаса.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0мкТл</string>
+    <string name="magnetic_field_measured">Магнитное поле: %1$s</string>
+    <string name="magnetic_field_expected">Ожидается здесь: %1$s</string>
+    <string name="display">Дисплей</string>
+    <string name="night_mode">Тема</string>
+    <string name="night_mode_follow_system">Как в системе</string>
+    <string name="night_mode_no">Светлая</string>
+    <string name="night_mode_yes">Тёмная</string>
+    <string name="about">О программе</string>
+    <string name="author">Автор</string>
+    <string name="license">Лицензия</string>
+    <string name="third_party_licenses">Лицензии сторонних библиотек</string>
+    <string name="third_party_licenses_summary">Лицензии библиотек с открытым исходным кодом, использованных в этом приложении.</string>
+    <string name="source_code">Исходный код</string>
+    <string name="version">Версия</string>
+    <string name="error_message">Произошла ошибка.\nСообщение: %1$s\nПодробности: %2$s</string>
+    <string name="error">Ошибка</string>
+    <string name="ok">OK</string>
+    <string name="no_thanks">Нет, спасибо</string>
+</resources>

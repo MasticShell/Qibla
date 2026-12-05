@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Compass.
+  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Compass is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">البوصلة</string>
+    <string name="navigate_back">الرجوع للخلف</string>
+    <string name="sensor_status">حالة المستشعر</string>
+    <string name="lock_screen_rotation">قفل دوران الشاشة</string>
+    <string name="compass_rose_image_description">وردة البوصلة</string>
+    <string name="compass_rose_state_description">%1$s، %2$s</string>
+    <string name="compass_strip_image_description">بوصلة التصويب</string>
+    <string name="compass_strip_state_description">%1$s، %2$s</string>
+    <string name="compass_hold_level">أمسك هاتفك بشكل مستوٍ</string>
+    <string name="cardinal_direction_north">شمال</string>
+    <string name="cardinal_direction_north_northeast">شمال شمال شرق</string>
+    <string name="cardinal_direction_northeast">شمال شرق</string>
+    <string name="cardinal_direction_east_northeast">شرق شمال شرق</string>
+    <string name="cardinal_direction_east">شرق</string>
+    <string name="cardinal_direction_east_southeast">شرق جنوب شرق</string>
+    <string name="cardinal_direction_southeast">جنوب شرق</string>
+    <string name="cardinal_direction_south_southeast">جنوب جنوب شرق</string>
+    <string name="cardinal_direction_south">جنوب</string>
+    <string name="cardinal_direction_south_southwest">جنوب جنوب غرب</string>
+    <string name="cardinal_direction_southwest">جنوب غرب</string>
+    <string name="cardinal_direction_west_southwest">غرب جنوب غرب</string>
+    <string name="cardinal_direction_west">غرب</string>
+    <string name="cardinal_direction_west_northwest">غرب شمال غرب</string>
+    <string name="cardinal_direction_northwest">شمال غرب</string>
+    <string name="cardinal_direction_north_northwest">شمال شمال غرب</string>
+    <string name="cardinal_direction_north_abbreviation">ش</string>
+    <string name="cardinal_direction_east_abbreviation">ق</string>
+    <string name="cardinal_direction_south_abbreviation">ج</string>
+    <string name="cardinal_direction_west_abbreviation">غ</string>
+    <string name="sensor_accuracy_unknown">غير معروف</string>
+    <string name="sensor_accuracy_no_contact">لا يوجد اتصال</string>
+    <string name="sensor_accuracy_unreliable">غير موثوق</string>
+    <string name="sensor_accuracy_low">دقة متدنية</string>
+    <string name="sensor_accuracy_medium">دقة متوسطة</string>
+    <string name="sensor_accuracy_high">دقة عالية</string>
+    <string name="sensor_error_message">المستشعر غير متاح</string>
+    <string name="sensor_calibration_text">قم بتدوير جهازك على شكل الرقم 8 لتحسين دقة المستشعر.</string>
+    <string name="location_loading">بانتظار الموقع الجغرافي…</string>
+    <string name="location_error_message">الموقع الجغرافي غير متاح</string>
+    <string name="location_not_present">تعذّر تحديد الموقع الجغرافي. سيتم العودة إلى استخدام الشمال المغناطيسي.</string>
+    <string name="location_reload">إعادة تحميل الموقع الجغرافي</string>
+    <string name="access_location_permission_rationale_title">يلزم الوصول إلى الموقع الجغرافي</string>
+    <string name="access_location_permission_rationale_message">للإشارة إلى الشمال الحقيقي، يحتاج هذا التطبيق إلى تحديد الانحراف المغناطيسي بناءً على موقعك الجغرافي الحالي.</string>
+    <string name="access_location_permission_denied">تم رفض إذن الوصول إلى الموقع الجغرافي. سيتم استخدام الشمال المغناطيسي بدلاً من ذلك.</string>
+    <string name="settings">الإعدادات</string>
+    <string name="true_north">الشمال الحقيقي</string>
+    <string name="true_north_summary">يصحح الانحراف المغناطيسي باستخدام موقعك الجغرافي.</string>
+    <string name="haptic_feedback">ردود الفعل الملموسة</string>
+    <string name="haptic_feedback_summary">يهتز عند تغير الاتجاه.</string>
+    <string name="sighting_mode">وضع التصويب</string>
+    <string name="sighting_mode_summary">يتحول إلى شريط تصويب عند حمل الهاتف بشكل رأسي.</string>
+    <string name="sensor_status_warnings">تحذيرات دقة المستشعر</string>
+    <string name="sensor_status_warnings_summary">يعرض تحذيرًا تلقائيًا عند انخفاض دقة المستشعر.</string>
+    <string name="magnetic_field_strength">شدة المجال المغناطيسي</string>
+    <string name="magnetic_field_strength_summary">يعرض شدة المجال المغناطيسي بالميكروتسلا (µT) على شاشة البوصلة.</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">المجال المغناطيسي: %1$s</string>
+    <string name="magnetic_field_expected">المتوقع هنا: %1$s</string>
+    <string name="display">العرض</string>
+    <string name="night_mode">السمة</string>
+    <string name="night_mode_follow_system">اتبع النظام</string>
+    <string name="night_mode_no">فاتح</string>
+    <string name="night_mode_yes">داكن</string>
+    <string name="about">حول</string>
+    <string name="author">المؤلف</string>
+    <string name="license">الترخيص</string>
+    <string name="third_party_licenses">تراخيص الطرف الثالث</string>
+    <string name="third_party_licenses_summary">تراخيص مكتبات المصدر المفتوح المستخدمة في هذا التطبيق.</string>
+    <string name="source_code">الكود المصدري</string>
+    <string name="version">الإصدار</string>
+    <string name="error_message">حدث خطأ.\nالرسالة: %1$s\nالتفاصيل: %2$s</string>
+    <string name="error">خطأ</string>
+    <string name="ok">موافق</string>
+    <string name="no_thanks">لا شكرًا</string>
+</resources>
