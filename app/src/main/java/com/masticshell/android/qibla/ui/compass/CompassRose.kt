@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -47,18 +48,21 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.masticshell.android.qibla.R
 import com.masticshell.android.qibla.data.Azimuth
 import com.masticshell.android.qibla.ui.TestConstants
+import com.masticshell.android.qibla.ui.theme.AppTheme
+import com.masticshell.android.qibla.ui.theme.LocalQiblaSemanticColors
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
 @Composable
-@Preview(widthDp = 512)
 fun CompassRose(
-    @PreviewParameter(CompassRoseAzimuthProvider::class) azimuth: Azimuth,
+    azimuth: Azimuth,
     modifier: Modifier = Modifier,
+    qiblaDialAzimuth: Azimuth? = null,
+    isQiblaAligned: Boolean = false,
 ) {
-    val drawData = rememberCompassDrawData(azimuth)
+    val drawData = rememberCompassDrawData(azimuth, qiblaDialAzimuth, isQiblaAligned)
 
     Box(modifier = modifier) {
         Canvas(
@@ -77,20 +81,21 @@ fun CompassRose(
                 CompassStyles(
                     cardinalStyle =
                         TextStyle(
-                            fontSize = (metrics.canvasSize * 0.055f).toSp(),
+                            fontSize = (metrics.canvasSize * 0.048f).toSp(),
                             fontWeight = FontWeight.Bold,
                         ),
-                    degreeStyle = TextStyle(fontSize = (metrics.canvasSize * 0.028f).toSp()),
+                    degreeStyle = TextStyle(fontSize = (metrics.canvasSize * 0.025f).toSp()),
                     azimuthStyle =
                         drawData.azimuthTypography.copy(
-                            fontSize = (metrics.canvasSize * 0.115f).toSp(),
-                            color = drawData.onSurfaceColor,
+                            fontSize = (metrics.canvasSize * 0.100f).toSp(),
+                            color = if (drawData.isQiblaAligned) drawData.alignedColor else drawData.onSurfaceColor,
                         ),
                     cardinalDirectionStyle =
                         drawData.cardinalDirectionTypography.copy(
-                            fontSize = (metrics.canvasSize * 0.062f).toSp(),
+                            fontSize = (metrics.canvasSize * 0.052f).toSp(),
                             color = drawData.onSurfaceColor,
                         ),
+                    kaabaStyle = TextStyle(fontSize = (metrics.canvasSize * 0.064f).toSp()),
                 )
 
             drawFixedOverlay(metrics, styles, drawData)
@@ -100,11 +105,16 @@ fun CompassRose(
 }
 
 @Composable
-private fun rememberCompassDrawData(azimuth: Azimuth): CompassDrawData {
+private fun rememberCompassDrawData(
+    azimuth: Azimuth,
+    qiblaDialAzimuth: Azimuth?,
+    isQiblaAligned: Boolean,
+): CompassDrawData {
     val textMeasurer = rememberTextMeasurer()
     val primaryColor = MaterialTheme.colorScheme.primary
     val errorColor = MaterialTheme.colorScheme.error
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
+    val semanticColors = LocalQiblaSemanticColors.current
     val azimuthTypography = MaterialTheme.typography.displaySmall
     val cardinalDirectionTypography = MaterialTheme.typography.titleLarge
     val northAbbreviation = stringResource(R.string.cardinal_direction_north_abbreviation)
@@ -121,7 +131,11 @@ private fun rememberCompassDrawData(azimuth: Azimuth): CompassDrawData {
         primaryColor = primaryColor,
         errorColor = errorColor,
         onSurfaceColor = onSurfaceColor,
+        alignedColor = semanticColors.aligned,
+        alignedContainerColor = semanticColors.alignedContainer,
         azimuthDegrees = azimuth.degrees,
+        qiblaDialDegrees = qiblaDialAzimuth?.degrees,
+        isQiblaAligned = isQiblaAligned && qiblaDialAzimuth != null,
         azimuthTypography = azimuthTypography,
         cardinalDirectionTypography = cardinalDirectionTypography,
         northAbbreviation = northAbbreviation,
@@ -145,9 +159,12 @@ private fun DrawScope.drawFixedOverlay(
 }
 
 private fun DrawScope.drawHeadingIndicator(metrics: CompassMetrics, drawData: CompassDrawData) {
-    val triangleTipY = metrics.center.y - metrics.canvasSize * 0.49f
-    val triangleBaseY = metrics.center.y - metrics.outerRadius * 1.14f - metrics.canvasSize * 0.02f
-    val triangleHalfWidth = metrics.canvasSize * 0.03f
+    val indicatorColor = if (drawData.isQiblaAligned) drawData.alignedColor else drawData.primaryColor
+
+    // Top arrowhead sits just outside the dedicated Kaaba ring so it never overlaps 🕋 when aligned.
+    val triangleTipY = metrics.center.y - metrics.canvasSize * 0.496f
+    val triangleBaseY = metrics.center.y - metrics.canvasSize * 0.474f
+    val triangleHalfWidth = metrics.canvasSize * 0.024f
 
     val indicatorPath =
         Path().apply {
@@ -156,13 +173,21 @@ private fun DrawScope.drawHeadingIndicator(metrics: CompassMetrics, drawData: Co
             lineTo(metrics.center.x + triangleHalfWidth, triangleBaseY)
             close()
         }
-    drawPath(path = indicatorPath, color = drawData.primaryColor)
+    drawPath(path = indicatorPath, color = indicatorColor)
+
+    // Matching index needle on the tick ring for crisp heading reading (unobstructed Kaaba track between them).
+    val lineTopY =
+        if (drawData.qiblaDialDegrees == null) {
+            triangleBaseY
+        } else {
+            metrics.center.y - metrics.outerRadius * 1.18f
+        }
     drawLine(
-        color = drawData.primaryColor,
-        start = Offset(metrics.center.x, triangleBaseY),
-        end = Offset(metrics.center.x, metrics.center.y - metrics.outerRadius),
-        strokeWidth = metrics.canvasSize * 0.017f,
-        cap = StrokeCap.Square,
+        color = indicatorColor,
+        start = Offset(metrics.center.x, lineTopY),
+        end = Offset(metrics.center.x, metrics.center.y - metrics.outerRadius * 0.94f),
+        strokeWidth = metrics.canvasSize * 0.014f,
+        cap = StrokeCap.Round,
     )
 }
 
@@ -194,11 +219,6 @@ private fun DrawScope.drawCenterText(
     )
 }
 
-/**
- * Measures the cardinal direction text, shrinking its font if needed so that its bottom corners stay inside the circle
- * left free by the rotating cardinal abbreviations. Long names in some locales (e.g. Serbian "Север-северозапад") would
- * otherwise overlap the abbreviations.
- */
 private fun measureCardinalDirection(
     metrics: CompassMetrics,
     styles: CompassStyles,
@@ -245,6 +265,62 @@ private fun DrawScope.drawRotatingRose(
         drawTickMarks(metrics, drawData)
         drawDegreeLabels(metrics, styles, drawData)
         drawCardinalAbbreviations(metrics, styles, drawData)
+        drawData.qiblaDialDegrees?.let { qiblaDeg ->
+            drawQiblaMarker(metrics, styles, drawData, qiblaDeg)
+        }
+    }
+}
+
+private fun DrawScope.drawQiblaMarker(
+    metrics: CompassMetrics,
+    styles: CompassStyles,
+    drawData: CompassDrawData,
+    qiblaDegrees: Float,
+) {
+    val angleRadians = qiblaDegrees * PI.toFloat() / 180f
+    val sinAngle = sin(angleRadians)
+    val cosAngle = cos(angleRadians)
+    val accentColor = if (drawData.isQiblaAligned) drawData.alignedColor else drawData.primaryColor
+
+    // Precision radial tick connecting the graduation ring toward the Kaaba icon
+    val tickInner = metrics.outerRadius * 0.96f
+    val tickOuter = metrics.outerRadius * 1.18f
+    drawLine(
+        color = accentColor,
+        start = Offset(metrics.center.x + tickInner * sinAngle, metrics.center.y - tickInner * cosAngle),
+        end = Offset(metrics.center.x + tickOuter * sinAngle, metrics.center.y - tickOuter * cosAngle),
+        strokeWidth = metrics.canvasSize * 0.012f,
+        cap = StrokeCap.Round,
+    )
+
+    // Kaaba emoji placed radially: base points toward circle center, top points outward.
+    // Inside the -azimuthDegrees rotating group, rotating locally by +qiblaDegrees makes it upright at 12 o'clock.
+    val tx = metrics.center.x + metrics.qiblaRadius * sinAngle
+    val ty = metrics.center.y - metrics.qiblaRadius * cosAngle
+    val measuredKaaba = drawData.textMeasurer.measure(text = KAABA_EMOJI, style = styles.kaabaStyle)
+    val haloRadius = maxOf(measuredKaaba.size.width, measuredKaaba.size.height) * 0.62f
+
+    withTransform({
+        translate(tx, ty)
+        rotate(degrees = qiblaDegrees, pivot = Offset.Zero)
+    }) {
+        if (drawData.isQiblaAligned) {
+            drawCircle(
+                color = drawData.alignedContainerColor,
+                radius = haloRadius,
+                center = Offset.Zero,
+            )
+            drawCircle(
+                color = drawData.alignedColor,
+                radius = haloRadius,
+                center = Offset.Zero,
+                style = Stroke(width = metrics.canvasSize * 0.007f),
+            )
+        }
+        drawText(
+            textLayoutResult = measuredKaaba,
+            topLeft = Offset(-measuredKaaba.size.width / 2f, -measuredKaaba.size.height / 2f),
+        )
     }
 }
 
@@ -268,7 +344,7 @@ private fun DrawScope.drawTickMarks(metrics: CompassMetrics, drawData: CompassDr
             when {
                 degree == 0 -> drawData.errorColor
                 degree % 30 == 0 -> drawData.onSurfaceColor
-                else -> drawData.onSurfaceColor.copy(alpha = 0.9f)
+                else -> drawData.onSurfaceColor.copy(alpha = 0.85f)
             }
         val innerX = metrics.center.x + metrics.outerRadius * sinAngle
         val innerY = metrics.center.y - metrics.outerRadius * cosAngle
@@ -353,7 +429,11 @@ private class CompassDrawData(
     val primaryColor: Color,
     val errorColor: Color,
     val onSurfaceColor: Color,
+    val alignedColor: Color,
+    val alignedContainerColor: Color,
     val azimuthDegrees: Float,
+    val qiblaDialDegrees: Float?,
+    val isQiblaAligned: Boolean,
     val azimuthTypography: TextStyle,
     val cardinalDirectionTypography: TextStyle,
     val northAbbreviation: String,
@@ -366,13 +446,18 @@ private class CompassDrawData(
     val stateDescription: String,
 )
 
+/**
+ * Dedicated concentric rings preventing overlap between N/E/S/W, tick marks, degree numbers, and radial `🕋` at every
+ * azimuth from 0° to 359°.
+ */
 private data class CompassMetrics(val canvasSize: Float, val center: Offset) {
-    val outerRadius = canvasSize * 0.36f
-    val labelRadius = canvasSize * 0.46f
-    val cardinalRadius = outerRadius * 0.82f
-    val highlightedTickStroke = canvasSize * 0.010f
+    val cardinalRadius = canvasSize * 0.240f
+    val outerRadius = canvasSize * 0.298f
+    val labelRadius = canvasSize * 0.376f
+    val qiblaRadius = canvasSize * 0.436f
+    val highlightedTickStroke = canvasSize * 0.009f
     val smallTickStroke = canvasSize * 0.003f
-    val textGap = canvasSize * 0.012f
+    val textGap = canvasSize * 0.010f
 }
 
 private data class CompassStyles(
@@ -380,23 +465,28 @@ private data class CompassStyles(
     val degreeStyle: TextStyle,
     val azimuthStyle: TextStyle,
     val cardinalDirectionStyle: TextStyle,
+    val kaabaStyle: TextStyle,
 )
+
+@Composable
+@Preview(widthDp = 380, heightDp = 380, showBackground = true)
+private fun CompassRosePreview(
+    @PreviewParameter(CompassRoseAzimuthProvider::class) azimuth: Azimuth,
+) {
+    AppTheme {
+        CompassRose(
+            azimuth = azimuth,
+            qiblaDialAzimuth = Azimuth(119f),
+            isQiblaAligned = azimuth.roundedDegrees == 119,
+        )
+    }
+}
 
 private class CompassRoseAzimuthProvider : PreviewParameterProvider<Azimuth> {
     override val values: Sequence<Azimuth> =
         sequenceOf(
             Azimuth(0.0f),
-            Azimuth(95.0f),
-            Azimuth(185.5f),
+            Azimuth(119.0f),
             Azimuth(268.1f),
         )
-
-    override fun getDisplayName(index: Int): String? =
-        when (index) {
-            0 -> "0.0f"
-            1 -> "95.0f"
-            2 -> "185.5f"
-            3 -> "268.1f"
-            else -> null
-        }
 }

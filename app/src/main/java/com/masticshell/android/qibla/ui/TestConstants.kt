@@ -23,6 +23,10 @@ object TestConstants {
     const val COMPASS_STRIP = "compass_strip"
     const val SENSOR_STATUS_BUTTON = "sensor_status_button"
     const val SENSOR_ACCURACY_TEXT = "sensor_accuracy_text"
-    const val TRUE_NORTH_TOGGLE_BUTTON = "true_north_toggle_button"
+    const val TRUE_NORTH_INFO_BUTTON = "true_north_info_button"
     const val MAGNETIC_FIELD_STRENGTH = "magnetic_field_strength"
+    const val LOCATION_PILL = "location_pill"
+    const val LOCATION_REFRESH_BUTTON = "location_refresh_button"
+    const val QIBLA_READOUT = "qibla_readout"
+    const val NEAR_MECCA_WARNING = "near_mecca_warning"
 }

@@ -26,10 +26,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
@@ -46,6 +49,8 @@ import com.masticshell.android.qibla.ui.compass.ICompassViewModel
 import com.masticshell.android.qibla.ui.licenses.LicenseScreen
 import com.masticshell.android.qibla.ui.licenses.LicenseScreenState
 import com.masticshell.android.qibla.ui.licenses.ThirdPartyLicensesScreen
+import com.masticshell.android.qibla.ui.location.LocationPickerScreen
+import com.masticshell.android.qibla.ui.location.LocationPickerViewModel
 import com.masticshell.android.qibla.ui.settings.SettingsScreen
 import com.masticshell.android.qibla.ui.theme.AppTheme
 import kotlinx.coroutines.Dispatchers
@@ -56,7 +61,11 @@ import kotlinx.coroutines.withContext
 fun MainContent(
     appViewModel: IAppViewModel = ComposeAppViewModel(),
     compassViewModel: ICompassViewModel = ComposeCompassViewModel(),
-    onLocationReload: () -> Unit = {},
+    locationPickerViewModel: LocationPickerViewModel? = null,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    onRefreshGps: () -> Unit = {},
+    onRequestGpsFromPicker: (onApplied: () -> Unit) -> Unit = {},
+    onRequestPreciseGps: () -> Unit = {},
 ) {
     val navController = rememberNavController()
     val nightMode by appViewModel.getNightModeFlow().collectAsState()
@@ -77,7 +86,6 @@ fun MainContent(
         }
 
     AppTheme(darkTheme = isDarkTheme) {
-        // Read here because the transition lambdas below aren't composable
         val motionScheme = MaterialTheme.motionScheme
         val slideSpec = motionScheme.defaultSpatialSpec<IntOffset>()
         val fadeSpec = motionScheme.defaultEffectsSpec<Float>()
@@ -95,7 +103,43 @@ fun MainContent(
                 CompassScreen(
                     viewModel = compassViewModel,
                     onSettingsClick = { navController.navigate("settings") },
-                    onLocationReload = onLocationReload,
+                    onOpenLocationPicker = { navController.navigate("location") },
+                    onRefreshGps = onRefreshGps,
+                    onRequestPreciseGps = onRequestPreciseGps,
+                    snackbarHostState = snackbarHostState,
+                )
+            }
+            composable("location") {
+                val pickerViewModel = locationPickerViewModel ?: return@composable
+                DisposableEffect(pickerViewModel) {
+                    onDispose { pickerViewModel.resetSession() }
+                }
+                val savedLocation by compassViewModel.getSavedLocationFlow().collectAsState()
+                val gpsLoading by compassViewModel.getGpsRefreshInProgressFlow().collectAsState()
+                LocationPickerScreen(
+                    viewModel = pickerViewModel,
+                    savedLocation = savedLocation,
+                    gpsLoading = gpsLoading,
+                    onRequestGps = {
+                        onRequestGpsFromPicker { navController.popBackStack() }
+                    },
+                    onCitySelected = { city ->
+                        compassViewModel.selectCity(city)
+                        navController.popBackStack()
+                    },
+                    onMapPointConfirmed = { lat, lon ->
+                        compassViewModel.selectMapPoint(lat, lon)
+                        navController.popBackStack()
+                    },
+                    onManualCoordinatesConfirmed = { lat, lon ->
+                        compassViewModel.selectManualCoordinates(lat, lon)
+                        navController.popBackStack()
+                    },
+                    onClearLocation = {
+                        compassViewModel.clearSavedLocation()
+                        navController.popBackStack()
+                    },
+                    onBackClick = { navController.popBackStack() },
                 )
             }
             composable("settings") {
@@ -111,10 +155,7 @@ fun MainContent(
                 val resources = LocalResources.current
                 val licenseContent by
                     produceState(initialValue = "") {
-                        value =
-                            withContext(Dispatchers.IO) {
-                                LicenseRepository.getAppLicenseContent(resources)
-                            }
+                        value = withContext(Dispatchers.IO) { LicenseRepository.getAppLicenseContent(resources) }
                     }
 
                 LicenseScreen(
@@ -130,10 +171,7 @@ fun MainContent(
                 val resources = LocalResources.current
                 val libraryNames by
                     produceState(initialValue = emptyList()) {
-                        value =
-                            withContext(Dispatchers.IO) {
-                                LicenseRepository.getThirdPartyLibraryNames(resources)
-                            }
+                        value = withContext(Dispatchers.IO) { LicenseRepository.getThirdPartyLibraryNames(resources) }
                     }
 
                 ThirdPartyLicensesScreen(

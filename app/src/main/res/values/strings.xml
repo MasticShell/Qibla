@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -62,13 +63,17 @@
     <string name="location_not_present">Location unavailable. Showing magnetic north instead.</string>
     <string name="location_reload">Reload location</string>
     <string name="access_location_permission_rationale_title">Location access needed</string>
-    <string name="access_location_permission_rationale_message">To point to true north, this app needs your location to calculate the magnetic declination.</string>
+    <string name="access_location_permission_rationale_message">To find the Qibla direction automatically and correct for magnetic declination, this app can use your device location (approximate or precise).</string>
     <string name="access_location_permission_denied">Location permission denied. Showing magnetic north instead.</string>
     <string name="settings">Settings</string>
     <string name="true_north">True North</string>
-    <string name="true_north_summary">Corrects for magnetic declination using your location.</string>
+    <string name="true_north_summary">Adjusts the compass dial for magnetic declination using your saved location.</string>
+    <string name="true_north_unavailable">Unavailable without a location — showing magnetic north.</string>
+    <string name="true_north_info_title">Geographic north</string>
+    <string name="true_north_info_content_description">About geographic north</string>
+    <string name="true_north_info_message">True (geographic) north corrects the difference from magnetic north offline as soon as a location is set (GPS, city, or map). When unavailable, the compass relies on magnetic north, which can shift the reading by several degrees depending on the region.</string>
     <string name="haptic_feedback">Haptic feedback</string>
-    <string name="haptic_feedback_summary">Vibrates when the direction changes.</string>
+    <string name="haptic_feedback_summary">Vibrates gently when aligned within 2° of the Qibla.</string>
     <string name="sighting_mode">Sighting mode</string>
     <string name="sighting_mode_summary">Switches to a sighting strip when the phone is held upright.</string>
     <string name="sensor_status_warnings">Sensor accuracy warnings</string>
@@ -85,18 +90,51 @@
     <string name="night_mode_yes">Dark</string>
     <string name="about">About</string>
     <string name="author">Author</string>
+    <string name="based_on">Based on</string>
     <string name="license">License</string>
     <string name="third_party_licenses">Third-party licenses</string>
-    <string name="third_party_licenses_summary">Licenses of the open-source libraries used in this app.</string>
+    <string name="third_party_licenses_summary">Licenses of the open-source libraries and datasets used in this app.</string>
     <string name="source_code">Source code</string>
     <string name="version">Version</string>
     <string name="error_message">An error occurred.\nMessage: %1$s\nDetails: %2$s</string>
     <string name="error">Error</string>
     <string name="ok">OK</string>
     <string name="no_thanks">No thanks</string>
+    <string name="set_location_for_qibla">Set my location to find the Qibla</string>
+    <string name="choose_location">Choose location</string>
+    <string name="use_my_gps">Use my GPS location</string>
+    <string name="location_tab_search">Search</string>
+    <string name="location_tab_map">Map</string>
+    <string name="search_city_hint">Search a city (50+ languages)…</string>
+    <string name="search_no_results">No matching places found</string>
+    <string name="search_type_to_start">Type a city or village name to search offline</string>
+    <string name="clear_search">Clear search</string>
+    <string name="map_tap_hint">Tap the map to place your location</string>
+    <string name="map_confirm_location">Confirm</string>
+    <string name="map_zoom_in">Zoom in</string>
+    <string name="map_zoom_out">Zoom out</string>
+    <string name="map_reset_view">Reset map view</string>
+    <string name="manual_coordinates">Manual coordinates</string>
+    <string name="latitude_label">Latitude (−90 to 90)</string>
+    <string name="longitude_label">Longitude (−180 to 180)</string>
+    <string name="manual_coordinates_apply">Apply</string>
+    <string name="manual_coordinates_invalid">Enter valid latitude (−90 to 90) and longitude (−180 to 180)</string>
+    <string name="clear_location">Clear location</string>
+    <string name="location_nearby_city">~%1$d km from %2$s</string>
+    <string name="location_refresh_gps">Refresh GPS location</string>
+    <string name="location_discordant_description">Saved location differs from current GPS</string>
+    <string name="location_gps_failed">Could not get a GPS fix. Check that location is enabled or pick a city.</string>
+    <string name="qibla_at_kaaba">You are at the Kaaba</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Qibla %1$s, distance %2$s</string>
+    <string name="qibla_aligned_description">Aligned with Qibla</string>
+    <string name="near_mecca_approx_warning">Within 50 km of Mecca, approximate location reduces Qibla accuracy.</string>
+    <string name="enable_precise_location">Precise GPS</string>
     <string name="source_code_name" translatable="false">GitHub</string>
     <string name="license_name" translatable="false">GNU GPLv3</string>
-    <string name="author_name" translatable="false">Philipp Bobek</string>
+    <string name="author_name" translatable="false">MasticShell</string>
+    <string name="based_on_name" translatable="false">Compass (Philipp Bobek)</string>
     <string name="degrees" translatable="false">%1$d°</string>
     <string name="no_value" translatable="false">—</string>
 </resources>

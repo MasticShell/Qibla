@@ -30,11 +30,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -51,9 +54,13 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.masticshell.android.qibla.R
 import com.masticshell.android.qibla.data.Azimuth
 import com.masticshell.android.qibla.ui.TestConstants
+import com.masticshell.android.qibla.ui.theme.AppTheme
+import com.masticshell.android.qibla.ui.theme.LocalQiblaSemanticColors
+import com.masticshell.android.qibla.util.QiblaCalculator
 import kotlin.math.abs
 
 /** Degrees of heading visible across the full width of the strip. */
@@ -61,18 +68,22 @@ private const val VISIBLE_SPAN_DEGREES = 90f
 
 /**
  * The sighting compass: a horizontal ruler that scrolls under a fixed reticle showing where the phone's back points.
- * Shown when the phone is held roughly upright.
+ * Displays `🕋` along the ruler when within ±45°, or an edge badge (`◀ 🕋` / `🕋 ▶`) when outside the visible span.
  */
 @Composable
-@Preview(widthDp = 360, heightDp = 320)
 fun CompassStrip(
-    @PreviewParameter(CompassStripBearingProvider::class) bearing: Azimuth,
+    bearing: Azimuth,
     modifier: Modifier = Modifier,
+    qiblaDialAzimuth: Azimuth? = null,
+    isQiblaAligned: Boolean = false,
 ) {
     val textMeasurer = rememberTextMeasurer()
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     val primaryColor = MaterialTheme.colorScheme.primary
     val errorColor = MaterialTheme.colorScheme.error
+    val surfaceContainerHigh = MaterialTheme.colorScheme.surfaceContainerHigh
+    val semanticColors = LocalQiblaSemanticColors.current
+    val aligned = isQiblaAligned && qiblaDialAzimuth != null
 
     val cardinalDirectionText = stringResource(bearing.cardinalDirection.labelResourceId)
     val bearingText = stringResource(R.string.degrees, bearing.roundedDegrees)
@@ -92,6 +103,13 @@ fun CompassStrip(
             color = onSurfaceColor,
             fontWeight = FontWeight.Bold,
         )
+    val kaabaStyle = TextStyle(fontSize = 22.sp)
+    val edgeIndicatorStyle =
+        MaterialTheme.typography.labelLarge.copy(
+            color = onSurfaceColor,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
 
     // Degrees always increase clockwise; the ruler must not mirror in right-to-left locales.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -105,28 +123,36 @@ fun CompassStrip(
             verticalArrangement = Arrangement.Center,
         ) {
             Canvas(
-                modifier = Modifier.fillMaxWidth().height(112.dp).testTag(TestConstants.COMPASS_STRIP),
+                modifier = Modifier.fillMaxWidth().height(136.dp).testTag(TestConstants.COMPASS_STRIP),
             ) {
                 val data =
                     CompassStripDrawData(
                         textMeasurer = textMeasurer,
                         bearingDegrees = bearing.degrees,
+                        qiblaDialDegrees = qiblaDialAzimuth?.degrees,
+                        isQiblaAligned = aligned,
                         onSurfaceColor = onSurfaceColor,
                         primaryColor = primaryColor,
                         errorColor = errorColor,
+                        surfaceContainerHigh = surfaceContainerHigh,
+                        alignedColor = semanticColors.aligned,
+                        alignedContainerColor = semanticColors.alignedContainer,
                         degreeStyle = degreeStyle,
                         cardinalStyle = cardinalStyle,
+                        kaabaStyle = kaabaStyle,
+                        edgeIndicatorStyle = edgeIndicatorStyle,
                         cardinalLabels = cardinalLabels,
                     )
                 drawRuler(data)
                 drawReticle(data)
+                drawQiblaOnStrip(data)
             }
 
             Text(
                 text = bearingText,
                 style = MaterialTheme.typography.displaySmall,
-                color = onSurfaceColor,
-                modifier = Modifier.padding(top = 12.dp),
+                color = if (aligned) semanticColors.aligned else onSurfaceColor,
+                modifier = Modifier.padding(top = 8.dp),
             )
             Text(
                 text = cardinalDirectionText,
@@ -139,17 +165,17 @@ fun CompassStrip(
 
 private fun DrawScope.drawRuler(data: CompassStripDrawData) {
     val centerX = size.width / 2f
-    val baselineY = size.height * 0.72f
+    val baselineY = size.height * 0.74f
     val pixelsPerDegree = size.width / VISIBLE_SPAN_DEGREES
     val halfSpan = VISIBLE_SPAN_DEGREES / 2f + 4f
 
     for (degree in 0 until 360 step 2) {
-        val delta = signedDelta(degree - data.bearingDegrees)
+        val delta = QiblaCalculator.signedDelta(degree - data.bearingDegrees)
         if (abs(delta) > halfSpan) continue
 
         val x = centerX + delta * pixelsPerDegree
         val major = degree % 30 == 0
-        val tickLength = if (major) size.height * 0.22f else size.height * 0.11f
+        val tickLength = if (major) size.height * 0.19f else size.height * 0.10f
         val color =
             when {
                 degree == 0 -> data.errorColor
@@ -161,7 +187,7 @@ private fun DrawScope.drawRuler(data: CompassStripDrawData) {
             color = color,
             start = Offset(x, baselineY),
             end = Offset(x, baselineY - tickLength),
-            strokeWidth = if (major) size.height * 0.02f else size.height * 0.008f,
+            strokeWidth = if (major) size.height * 0.017f else size.height * 0.007f,
             cap = StrokeCap.Round,
         )
 
@@ -176,7 +202,7 @@ private fun DrawScope.drawRuler(data: CompassStripDrawData) {
             val measured = data.textMeasurer.measure(cardinal ?: degree.toString(), style)
             drawText(
                 measured,
-                topLeft = Offset(x - measured.size.width / 2f, baselineY + size.height * 0.06f),
+                topLeft = Offset(x - measured.size.width / 2f, baselineY + size.height * 0.05f),
             )
         }
     }
@@ -191,12 +217,11 @@ private fun DrawScope.drawRuler(data: CompassStripDrawData) {
 
 private fun DrawScope.drawReticle(data: CompassStripDrawData) {
     val centerX = size.width / 2f
-    val baselineY = size.height * 0.72f
-    // Apex above the base, matching the rose's heading indicator: the point reads as an
-    // upward-facing arrowhead, with the line continuing from the base down to the ruler.
-    val apexY = size.height * 0.22f
-    val baseY = size.height * 0.32f
-    val halfWidth = size.height * 0.06f
+    val baselineY = size.height * 0.74f
+    val reticleColor = if (data.isQiblaAligned) data.alignedColor else data.primaryColor
+    val apexY = size.height * 0.39f
+    val baseY = size.height * 0.48f
+    val halfWidth = size.height * 0.05f
 
     val path =
         Path().apply {
@@ -205,42 +230,121 @@ private fun DrawScope.drawReticle(data: CompassStripDrawData) {
             lineTo(centerX + halfWidth, baseY)
             close()
         }
-    drawPath(path, color = data.primaryColor)
+    drawPath(path, color = reticleColor)
     drawLine(
-        color = data.primaryColor,
+        color = reticleColor,
         start = Offset(centerX, baseY),
         end = Offset(centerX, baselineY),
-        strokeWidth = size.height * 0.02f,
+        strokeWidth = size.height * 0.018f,
         cap = StrokeCap.Round,
     )
 }
 
-private fun signedDelta(rawDegrees: Float): Float {
-    var delta = rawDegrees % 360f
-    if (delta > 180f) delta -= 360f
-    if (delta < -180f) delta += 360f
-    return delta
+private fun DrawScope.drawQiblaOnStrip(data: CompassStripDrawData) {
+    val qiblaDegrees = data.qiblaDialDegrees ?: return
+    val centerX = size.width / 2f
+    val baselineY = size.height * 0.74f
+    val pixelsPerDegree = size.width / VISIBLE_SPAN_DEGREES
+    val halfVisible = VISIBLE_SPAN_DEGREES / 2f
+    val delta = QiblaCalculator.signedDelta(qiblaDegrees - data.bearingDegrees)
+
+    val kaabaCenterY = size.height * 0.20f
+    val edgePad = 8.dp.toPx()
+
+    if (abs(delta) <= halfVisible - 2f) {
+        val x = centerX + delta * pixelsPerDegree
+        val accent = if (data.isQiblaAligned) data.alignedColor else data.primaryColor
+        drawLine(
+            color = accent,
+            start = Offset(x, baselineY),
+            end = Offset(x, baselineY - size.height * 0.25f),
+            strokeWidth = size.height * 0.022f,
+            cap = StrokeCap.Round,
+        )
+
+        val measured = data.textMeasurer.measure(KAABA_EMOJI, data.kaabaStyle)
+        if (data.isQiblaAligned) {
+            val radius = maxOf(measured.size.width, measured.size.height) * 0.62f
+            drawCircle(color = data.alignedContainerColor, radius = radius, center = Offset(x, kaabaCenterY))
+            drawCircle(
+                color = data.alignedColor,
+                radius = radius,
+                center = Offset(x, kaabaCenterY),
+                style = Stroke(width = 2.dp.toPx()),
+            )
+        }
+        drawText(
+            measured,
+            topLeft = Offset(x - measured.size.width / 2f, kaabaCenterY - measured.size.height / 2f),
+        )
+    } else {
+        val label = if (delta < 0f) "◀ $KAABA_EMOJI" else "$KAABA_EMOJI ▶"
+        val measured = data.textMeasurer.measure(label, data.edgeIndicatorStyle)
+        val padH = 10.dp.toPx()
+        val padV = 4.dp.toPx()
+        val pillW = measured.size.width + padH * 2f
+        val pillH = measured.size.height + padV * 2f
+        val left = if (delta < 0f) edgePad else size.width - edgePad - pillW
+        val top = kaabaCenterY - pillH / 2f
+
+        drawRoundRect(
+            color = data.surfaceContainerHigh,
+            topLeft = Offset(left, top),
+            size = Size(pillW, pillH),
+            cornerRadius = CornerRadius(pillH / 2f, pillH / 2f),
+        )
+        drawRoundRect(
+            color = data.primaryColor.copy(alpha = 0.45f),
+            topLeft = Offset(left, top),
+            size = Size(pillW, pillH),
+            cornerRadius = CornerRadius(pillH / 2f, pillH / 2f),
+            style = Stroke(width = 1.dp.toPx()),
+        )
+        drawText(
+            measured,
+            topLeft = Offset(left + padH, top + padV),
+        )
+    }
 }
 
 private class CompassStripDrawData(
     val textMeasurer: TextMeasurer,
     val bearingDegrees: Float,
+    val qiblaDialDegrees: Float?,
+    val isQiblaAligned: Boolean,
     val onSurfaceColor: Color,
     val primaryColor: Color,
     val errorColor: Color,
+    val surfaceContainerHigh: Color,
+    val alignedColor: Color,
+    val alignedContainerColor: Color,
     val degreeStyle: TextStyle,
     val cardinalStyle: TextStyle,
-    /** Localized abbreviations keyed by heading in degrees (0, 90, 180, 270), as on the rose. */
+    val kaabaStyle: TextStyle,
+    val edgeIndicatorStyle: TextStyle,
     val cardinalLabels: Map<Int, String>,
 )
+
+@Composable
+@Preview(widthDp = 360, heightDp = 240, showBackground = true)
+private fun CompassStripPreview(
+    @PreviewParameter(CompassStripBearingProvider::class) bearing: Azimuth,
+) {
+    AppTheme {
+        CompassStrip(
+            bearing = bearing,
+            qiblaDialAzimuth = Azimuth(119f),
+            isQiblaAligned = bearing.roundedDegrees == 119,
+        )
+    }
+}
 
 private class CompassStripBearingProvider : PreviewParameterProvider<Azimuth> {
     override val values: Sequence<Azimuth> =
         sequenceOf(
-            Azimuth(0.0f),
-            Azimuth(47.5f),
-            Azimuth(213.0f),
+            Azimuth(119.0f),
+            Azimuth(100.0f),
+            Azimuth(10.0f),
+            Azimuth(240.0f),
         )
-
-    override fun getDisplayName(index: Int): String? = listOf("0°", "47.5°", "213°").getOrNull(index)
 }

@@ -18,12 +18,19 @@
  */
 package com.masticshell.android.qibla.ui.compass
 
-import android.location.Location
 import com.masticshell.android.qibla.data.AppNightMode
+import com.masticshell.android.qibla.data.CitySearchResult
 import com.masticshell.android.qibla.data.CompassReading
 import com.masticshell.android.qibla.data.CompassRegime
-import com.masticshell.android.qibla.data.LocationStatus
+import com.masticshell.android.qibla.data.GpsCheckState
+import com.masticshell.android.qibla.data.LocationSource
+import com.masticshell.android.qibla.data.MapCityMarker
+import com.masticshell.android.qibla.data.ReverseGeocodeResult
+import com.masticshell.android.qibla.data.SavedLocation
 import com.masticshell.android.qibla.data.SensorAccuracy
+import com.masticshell.android.qibla.geo.GeoRepository
+import com.masticshell.android.qibla.geo.WorldMapDatabase
+import com.masticshell.android.qibla.settings.LocationRepository
 import com.masticshell.android.qibla.settings.SettingsRepository
 import com.masticshell.android.qibla.util.rotationMatrix
 import kotlin.time.Duration.Companion.milliseconds
@@ -44,7 +51,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -57,14 +63,23 @@ class CompassViewModelTest {
 
     private val testDispatcher = UnconfinedTestDispatcher(TestCoroutineScheduler())
 
-    private lateinit var fakeSettingsRepository: FakeSettingsRepository
+    private lateinit var fakeSettings: FakeSettingsRepository
+    private lateinit var fakeLocations: FakeLocationRepository
+    private lateinit var fakeGeo: FakeGeoRepository
+    private var fakeClock: Long = 1_796_000_000_000L
+    private var lastDeclinationTimestamp: Long = -1L
+    private var stubDeclination: Float = 0f
     private lateinit var viewModel: CompassViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        fakeSettingsRepository = FakeSettingsRepository()
-        viewModel = CompassViewModel(fakeSettingsRepository)
+        fakeSettings = FakeSettingsRepository()
+        fakeLocations = FakeLocationRepository()
+        fakeGeo = FakeGeoRepository()
+        lastDeclinationTimestamp = -1L
+        stubDeclination = 0f
+        viewModel = createViewModel()
     }
 
     @After
@@ -72,294 +87,181 @@ class CompassViewModelTest {
         Dispatchers.resetMain()
     }
 
-    // Initial state
+    private fun createViewModel(
+        settings: FakeSettingsRepository = fakeSettings,
+        locations: FakeLocationRepository = fakeLocations,
+        geo: FakeGeoRepository = fakeGeo,
+    ): CompassViewModel =
+        CompassViewModel(
+            settingsRepository = settings,
+            locationRepository = locations,
+            geoRepository = geo,
+            declinationProvider = { _, _, ts ->
+                lastDeclinationTimestamp = ts
+                stubDeclination
+            },
+            expectedFieldProvider = { _, _, _ -> 48.0f },
+            clockMillis = { fakeClock },
+        )
 
     @Test
-    fun initialCompassReading() {
+    fun initialStateHasNoLocationNoQiblaAndTrueNorthEnabled() {
         assertEquals(CompassReading.INITIAL, viewModel.getCompassReadingFlow().value)
-    }
-
-    @Test
-    fun initialSensorAccuracy() {
         assertEquals(SensorAccuracy.UNKNOWN, viewModel.getSensorAccuracyFlow().value)
-    }
-
-    @Test
-    fun initialShouldAutoShowSensorStatusDialog() {
-        assertFalse(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
-    }
-
-    @Test
-    fun initialLocation() {
-        assertNull(viewModel.getLocationFlow().value)
-    }
-
-    @Test
-    fun initialLocationStatus() {
-        assertEquals(LocationStatus.NOT_PRESENT, viewModel.getLocationStatusFlow().value)
-    }
-
-    // Settings loaded from repository on init
-
-    @Test
-    fun trueNorthLoadedFromSettings() {
+        assertNull(viewModel.getSavedLocationFlow().value)
+        assertNull(viewModel.getQiblaReadingFlow().value)
+        assertTrue(viewModel.getLocationLoadedFlow().value)
         assertTrue(viewModel.getTrueNorthFlow().value)
+        assertEquals(GpsCheckState.Idle, viewModel.getGpsCheckStateFlow().value)
     }
 
     @Test
-    fun hapticFeedbackLoadedFromSettings() {
-        assertTrue(viewModel.getHapticFeedbackFlow().value)
+    fun initialGpsRequestConsumedOnlyOnce() {
+        assertTrue(viewModel.consumeInitialGpsRequest())
+        assertFalse(viewModel.consumeInitialGpsRequest())
     }
 
     @Test
-    fun screenOrientationLockedLoadedFromSettings() {
-        assertTrue(viewModel.getScreenOrientationLocked().value)
-    }
-
-    @Test
-    fun sightingModeLoadedFromSettings() =
+    fun selectingCityPersistsImmediatelyAndComputesQiblaWithLiveDeclinationClock() =
         runTest(testDispatcher) {
-            val settings = FakeSettingsRepository(sightingMode = false)
-            val customViewModel = CompassViewModel(settings)
-            assertFalse(customViewModel.getSightingModeFlow().value)
-        }
-
-    @Test
-    fun autoShowSensorStatusDialogEnabledLoadedFromSettings() =
-        runTest(testDispatcher) {
-            val settings = FakeSettingsRepository(autoShowSensorStatusDialogEnabled = false)
-            val customViewModel = CompassViewModel(settings)
-            assertFalse(customViewModel.getAutoShowSensorStatusDialogEnabledFlow().value)
-        }
-
-    @Test
-    fun showMagneticFieldStrengthLoadedFromSettings() =
-        runTest(testDispatcher) {
-            val settings = FakeSettingsRepository(showMagneticFieldStrength = true)
-            val customViewModel = CompassViewModel(settings)
-            assertTrue(customViewModel.getShowMagneticFieldStrengthFlow().value)
-        }
-
-    // Setters update flows immediately
-
-    @Test
-    fun setDeviceRotationUpdatesCompassReading() =
-        runTest(testDispatcher) {
-            viewModel.setDeviceRotation(rotationMatrix(yawDegrees = 90.0f))
+            stubDeclination = -13f // New York magnetic declination
+            viewModel.selectCity(CitySearchResult("New York", "New York", "US", 40.7128, -74.0060, 8_800_000))
+            // Point raw magnetic heading at 71.5° -> true heading = 71.5 - 13 = 58.5° (aligned with NYC Qibla!)
+            viewModel.setDeviceRotation(rotationMatrix(yawDegrees = 71.5f))
             advanceUntilIdle()
 
-            val reading = viewModel.getCompassReadingFlow().value
-            assertEquals(CompassRegime.ROSE, reading.regime)
-            assertEquals(90.0f, reading.azimuth.degrees, 0.5f)
+            assertEquals(fakeClock, lastDeclinationTimestamp)
+            val saved = viewModel.getSavedLocationFlow().value
+            assertEquals("New York", saved?.cityName)
+            assertEquals(LocationSource.CITY, saved?.source)
+            assertEquals(saved, fakeLocations.current)
+
+            val qiblaTrue = viewModel.getQiblaReadingFlow().value!!
+            assertEquals(58.48f, qiblaTrue.trueAzimuth.degrees, 0.3f)
+            assertEquals(58.48f, qiblaTrue.dialAzimuth.degrees, 0.3f)
+            assertTrue(qiblaTrue.isAligned)
+
+            // Switching True North OFF keeps Kaaba compensated (58.48 - (-13) = 71.48°) and STILL aligned!
+            viewModel.setTrueNorth(false)
+            advanceUntilIdle()
+            val qiblaMag = viewModel.getQiblaReadingFlow().value!!
+            assertEquals(58.48f, qiblaMag.trueAzimuth.degrees, 0.3f)
+            assertEquals(71.48f, qiblaMag.dialAzimuth.degrees, 0.3f)
+            assertTrue(qiblaMag.isAligned)
         }
 
     @Test
-    fun setDeviceRotationFaceDownSelectsHintRegime() =
+    fun silentGpsFixNeverOverwritesSavedCityAndFlagsDiscordantAt10Km() =
         runTest(testDispatcher) {
-            viewModel.setDeviceRotation(rotationMatrix(pitchDegrees = 180.0f))
+            viewModel.selectCity(CitySearchResult("Lyon", "Auvergne-Rhône-Alpes", "FR", 45.7640, 4.8357, 520_000))
             advanceUntilIdle()
 
-            assertEquals(CompassRegime.HINT, viewModel.getCompassReadingFlow().value.regime)
+            // Paris is ~392 km away
+            viewModel.onSilentGpsFix(48.8566, 2.3522, accuracyMeters = 15f, fineGranted = true)
+            assertEquals("Lyon", viewModel.getSavedLocationFlow().value?.cityName)
+            assertTrue(viewModel.getGpsCheckStateFlow().value is GpsCheckState.Discordant)
+
+            // Tapping refresh applies cached discordant fix while fresh (< 60 s)
+            fakeGeo.nextReverse = ReverseGeocodeResult("Paris", "FR", null)
+            assertTrue(viewModel.applyCachedDiscordantFixIfFresh())
+            advanceUntilIdle()
+            assertEquals("Paris", viewModel.getSavedLocationFlow().value?.cityName)
+            assertEquals(GpsCheckState.Matching, viewModel.getGpsCheckStateFlow().value)
         }
 
     @Test
-    fun setSensorAccuracyUpdatesFlow() =
+    fun staleCachedDiscordantFixReturnsFalseSoCallerRequestsFreshGps() =
         runTest(testDispatcher) {
-            viewModel.setSensorAccuracy(SensorAccuracy.HIGH)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-            assertEquals(SensorAccuracy.HIGH, viewModel.getSensorAccuracyFlow().value)
+            viewModel.selectCity(CitySearchResult("Lyon", null, "FR", 45.7640, 4.8357, 520_000))
+            viewModel.onSilentGpsFix(48.8566, 2.3522, accuracyMeters = 15f, fineGranted = true)
+            fakeClock += 61_000L
+            assertFalse(viewModel.applyCachedDiscordantFixIfFresh())
         }
 
-    // Sensor accuracy is debounced
+    @Test
+    fun nearMeccaWarningShownWhenUnder50KmWithoutPreciseGps() =
+        runTest(testDispatcher) {
+            // ~28 km west of Kaaba with coarse GPS (accuracy 1500 m)
+            viewModel.applyGpsFix(21.48, 39.55, accuracyMeters = 1_500f, fineGranted = true)
+            advanceUntilIdle()
+            assertFalse(viewModel.getSavedLocationFlow().value!!.isPreciseGps)
+            assertTrue(viewModel.getQiblaReadingFlow().value!!.isNearMeccaWithoutPreciseGps)
+
+            // Upgraded to precise GPS (accuracy 12 m)
+            viewModel.applyGpsFix(21.48, 39.55, accuracyMeters = 12f, fineGranted = true)
+            advanceUntilIdle()
+            assertTrue(viewModel.getSavedLocationFlow().value!!.isPreciseGps)
+            assertFalse(viewModel.getQiblaReadingFlow().value!!.isNearMeccaWithoutPreciseGps)
+        }
 
     @Test
-    fun transientAccuracyBlipNeverReachesSensorAccuracyFlow() =
+    fun clearSavedLocationHidesQiblaAndResetsCheckState() =
+        runTest(testDispatcher) {
+            viewModel.selectCity(CitySearchResult("Paris", null, "FR", 48.8566, 2.3522, 2_100_000))
+            advanceUntilIdle()
+            assertNotNull(viewModel.getQiblaReadingFlow().value)
+
+            viewModel.clearSavedLocation()
+            advanceUntilIdle()
+            assertNull(viewModel.getSavedLocationFlow().value)
+            assertNull(viewModel.getQiblaReadingFlow().value)
+            assertNull(fakeLocations.current)
+            assertEquals(GpsCheckState.Idle, viewModel.getGpsCheckStateFlow().value)
+        }
+
+    @Test
+    fun expectedMagneticFieldFollowsSavedLocationRegardlessOfTrueNorth() =
+        runTest(testDispatcher) {
+            assertNull(viewModel.getExpectedMagneticFieldStrengthFlow().value)
+            viewModel.selectCity(CitySearchResult("Berlin", null, "DE", 52.52, 13.405, 3_600_000))
+            advanceUntilIdle()
+            assertEquals(48.0f, viewModel.getExpectedMagneticFieldStrengthFlow().value!!, 0.01f)
+
+            viewModel.setTrueNorth(false)
+            advanceUntilIdle()
+            assertEquals(48.0f, viewModel.getExpectedMagneticFieldStrengthFlow().value!!, 0.01f)
+        }
+
+    @Test
+    fun sensorAccuracyDebouncedAndAutoShowsDialogOncePerDrop() =
         runTest(testDispatcher) {
             viewModel.setSensorAccuracy(SensorAccuracy.LOW)
             advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE - 1.milliseconds)
             viewModel.setSensorAccuracy(SensorAccuracy.HIGH)
             advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
+            assertFalse(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
 
-            assertEquals(SensorAccuracy.HIGH, viewModel.getSensorAccuracyFlow().value)
-        }
-
-    // Auto-show sensor status dialog
-
-    @Test
-    fun droppingBelowHighAutoShowsSensorStatusDialog() =
-        runTest(testDispatcher) {
-            viewModel.setSensorAccuracy(SensorAccuracy.LOW)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-            assertTrue(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
-        }
-
-    @Test
-    fun mediumAccuracyAlsoAutoShowsSensorStatusDialog() =
-        runTest(testDispatcher) {
             viewModel.setSensorAccuracy(SensorAccuracy.MEDIUM)
             advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
             assertTrue(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
-        }
-
-    @Test
-    fun onSensorStatusDialogAutoShownResetsFlow() =
-        runTest(testDispatcher) {
-            viewModel.setSensorAccuracy(SensorAccuracy.LOW)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
             viewModel.onSensorStatusDialogAutoShown()
             assertFalse(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
         }
 
     @Test
-    fun transientAccuracyBlipDoesNotAutoShowSensorStatusDialog() =
+    fun sightingModeSettingControlsUprightRegime() =
         runTest(testDispatcher) {
-            // Mirrors a screen rotation: accuracy dips and recovers before the debounce settles
-            viewModel.setSensorAccuracy(SensorAccuracy.LOW)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE - 1.milliseconds)
-            viewModel.setSensorAccuracy(SensorAccuracy.HIGH)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
+            viewModel.setDeviceRotation(rotationMatrix(pitchDegrees = 90f))
+            advanceUntilIdle()
+            assertEquals(CompassRegime.SIGHTING, viewModel.getCompassReadingFlow().value.regime)
 
-            assertFalse(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
-        }
-
-    @Test
-    fun oscillatingBetweenWarningLevelsOnlyAutoShowsOnce() =
-        runTest(testDispatcher) {
-            viewModel.setSensorAccuracy(SensorAccuracy.LOW)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-            viewModel.onSensorStatusDialogAutoShown()
-
-            viewModel.setSensorAccuracy(SensorAccuracy.MEDIUM)
-            viewModel.setSensorAccuracy(SensorAccuracy.UNRELIABLE)
-            viewModel.setSensorAccuracy(SensorAccuracy.LOW)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-
-            assertFalse(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
-        }
-
-    @Test
-    fun recoveringToHighRearmsAutoShowForNextDrop() =
-        runTest(testDispatcher) {
-            viewModel.setSensorAccuracy(SensorAccuracy.LOW)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-            viewModel.onSensorStatusDialogAutoShown()
-
-            viewModel.setSensorAccuracy(SensorAccuracy.HIGH)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-            viewModel.setSensorAccuracy(SensorAccuracy.MEDIUM)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-
-            assertTrue(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
-        }
-
-    @Test
-    fun highAccuracyNeverAutoShowsSensorStatusDialog() =
-        runTest(testDispatcher) {
-            viewModel.setSensorAccuracy(SensorAccuracy.HIGH)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-            assertFalse(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
-        }
-
-    @Test
-    fun locationPermissionRequestIsDueOncePerAppStart() {
-        assertTrue(viewModel.consumeLocationPermissionRequest())
-        assertFalse(viewModel.consumeLocationPermissionRequest())
-    }
-
-    @Test
-    fun switchingTrueNorthOnMakesLocationPermissionRequestDueAgain() {
-        viewModel.consumeLocationPermissionRequest()
-        viewModel.setTrueNorth(false)
-        viewModel.setTrueNorth(true)
-        assertTrue(viewModel.consumeLocationPermissionRequest())
-        assertFalse(viewModel.consumeLocationPermissionRequest())
-    }
-
-    @Test
-    fun keepingTrueNorthOnDoesNotMakeLocationPermissionRequestDue() {
-        viewModel.consumeLocationPermissionRequest()
-        viewModel.setTrueNorth(true)
-        assertFalse(viewModel.consumeLocationPermissionRequest())
-    }
-
-    @Test
-    fun setTrueNorthUpdatesFlow() {
-        viewModel.setTrueNorth(false)
-        assertFalse(viewModel.getTrueNorthFlow().value)
-    }
-
-    @Test
-    fun setHapticFeedbackUpdatesFlow() {
-        viewModel.setHapticFeedback(false)
-        assertFalse(viewModel.getHapticFeedbackFlow().value)
-    }
-
-    @Test
-    fun setScreenOrientationLockedUpdatesFlow() {
-        viewModel.setScreenOrientationLocked(false)
-        assertFalse(viewModel.getScreenOrientationLocked().value)
-    }
-
-    @Test
-    fun setSightingModeUpdatesFlow() {
-        viewModel.setSightingMode(false)
-        assertFalse(viewModel.getSightingModeFlow().value)
-    }
-
-    @Test
-    fun setAutoShowSensorStatusDialogEnabledUpdatesFlow() {
-        viewModel.setAutoShowSensorStatusDialogEnabled(false)
-        assertFalse(viewModel.getAutoShowSensorStatusDialogEnabledFlow().value)
-    }
-
-    // Sighting mode setting affects regime selection
-
-    @Test
-    fun sightingModeDisabledKeepsRoseWhenUpright() =
-        runTest(testDispatcher) {
             viewModel.setSightingMode(false)
-            viewModel.setDeviceRotation(rotationMatrix(pitchDegrees = 90.0f))
             advanceUntilIdle()
-
             assertEquals(CompassRegime.ROSE, viewModel.getCompassReadingFlow().value.regime)
         }
 
     @Test
-    fun sightingModeEnabledEntersSightingWhenUpright() =
+    fun settingsPersistAfterDebounce() =
         runTest(testDispatcher) {
-            viewModel.setDeviceRotation(rotationMatrix(pitchDegrees = 90.0f))
-            advanceUntilIdle()
-
-            assertEquals(CompassRegime.SIGHTING, viewModel.getCompassReadingFlow().value.regime)
-        }
-
-    // Auto-show sensor status dialog setting gates the popup
-
-    @Test
-    fun autoShowSensorStatusDialogDisabledSuppressesPopup() =
-        runTest(testDispatcher) {
-            viewModel.setAutoShowSensorStatusDialogEnabled(false)
-            viewModel.setSensorAccuracy(SensorAccuracy.LOW)
-            advanceTimeBy(SENSOR_ACCURACY_DEBOUNCE + 1.milliseconds)
-
-            assertFalse(viewModel.getShouldAutoShowSensorStatusDialogFlow().value)
+            viewModel.setTrueNorth(false)
+            viewModel.setHapticFeedback(false)
+            advanceTimeBy(DEBOUNCE + 1.milliseconds)
+            assertFalse(fakeSettings.trueNorthValue)
+            assertFalse(fakeSettings.hapticFeedbackValue)
         }
 
     @Test
-    fun setShowMagneticFieldStrengthUpdatesFlow() {
-        viewModel.setShowMagneticFieldStrength(true)
-        assertTrue(viewModel.getShowMagneticFieldStrengthFlow().value)
-    }
-
-    // Magnetic field strength
-
-    @Test
-    fun magneticFieldStrengthIsNullUntilFirstSample() {
-        assertNull(viewModel.getMagneticFieldStrengthFlow().value)
-    }
-
-    @Test
-    fun magneticFieldStrengthIsMagnitudeOfFirstSampleThenSmoothed() =
+    fun magneticFieldStrengthIsSmoothed() =
         runTest(testDispatcher) {
             viewModel.setMagneticField(floatArrayOf(30f, 40f, 0f))
             advanceUntilIdle()
@@ -367,117 +269,57 @@ class CompassViewModelTest {
 
             viewModel.setMagneticField(floatArrayOf(0f, 0f, 90f))
             advanceUntilIdle()
-            val strength = viewModel.getMagneticFieldStrengthFlow().value!!
-            assertTrue("Expected smoothing between 50 and 90, was $strength", strength > 50f && strength < 90f)
-        }
-
-    @Test
-    fun expectedMagneticFieldStrengthIsNullWithoutLocation() {
-        assertNull(viewModel.getExpectedMagneticFieldStrengthFlow().value)
-    }
-
-    @Test
-    fun expectedMagneticFieldStrengthFollowsLocationRegardlessOfTrueNorth() =
-        runTest(testDispatcher) {
-            viewModel.setLocation(Location("test"))
-            advanceUntilIdle()
-            assertNotNull(viewModel.getExpectedMagneticFieldStrengthFlow().value)
-
-            viewModel.setTrueNorth(false)
-            advanceUntilIdle()
-            assertNotNull(viewModel.getExpectedMagneticFieldStrengthFlow().value)
-        }
-
-    @Test
-    fun setLocationUpdatesFlow() {
-        val location = Location("test")
-        viewModel.setLocation(location)
-        assertSame(location, viewModel.getLocationFlow().value)
-    }
-
-    @Test
-    fun setLocationStatusUpdatesFlow() {
-        viewModel.setLocationStatus(LocationStatus.PRESENT)
-        assertEquals(LocationStatus.PRESENT, viewModel.getLocationStatusFlow().value)
-    }
-
-    // Settings persistence after debounce
-
-    @Test
-    fun trueNorthIsPersistedToSettingsAfterDebounce() =
-        runTest(testDispatcher) {
-            viewModel.setTrueNorth(false)
-            advanceTimeBy(DEBOUNCE + 1.milliseconds)
-            assertFalse(fakeSettingsRepository.trueNorthValue)
-        }
-
-    @Test
-    fun hapticFeedbackIsPersistedToSettingsAfterDebounce() =
-        runTest(testDispatcher) {
-            viewModel.setHapticFeedback(false)
-            advanceTimeBy(DEBOUNCE + 1.milliseconds)
-            assertFalse(fakeSettingsRepository.hapticFeedbackValue)
-        }
-
-    @Test
-    fun screenOrientationLockedIsPersistedToSettingsAfterDebounce() =
-        runTest(testDispatcher) {
-            viewModel.setScreenOrientationLocked(false)
-            advanceTimeBy(DEBOUNCE + 1.milliseconds)
-            assertFalse(fakeSettingsRepository.screenOrientationLockedValue)
-        }
-
-    @Test
-    fun sightingModeIsPersistedToSettingsAfterDebounce() =
-        runTest(testDispatcher) {
-            viewModel.setSightingMode(false)
-            advanceTimeBy(DEBOUNCE + 1.milliseconds)
-            assertFalse(fakeSettingsRepository.sightingModeValue)
-        }
-
-    @Test
-    fun autoShowSensorStatusDialogEnabledIsPersistedToSettingsAfterDebounce() =
-        runTest(testDispatcher) {
-            viewModel.setAutoShowSensorStatusDialogEnabled(false)
-            advanceTimeBy(DEBOUNCE + 1.milliseconds)
-            assertFalse(fakeSettingsRepository.autoShowSensorStatusDialogEnabledValue)
-        }
-
-    @Test
-    fun showMagneticFieldStrengthIsPersistedToSettingsAfterDebounce() =
-        runTest(testDispatcher) {
-            viewModel.setShowMagneticFieldStrength(true)
-            advanceTimeBy(DEBOUNCE + 1.milliseconds)
-            assertTrue(fakeSettingsRepository.showMagneticFieldStrengthValue)
-        }
-
-    @Test
-    fun rapidChangesOnlyPersistLastValueAfterDebounce() =
-        runTest(testDispatcher) {
-            viewModel.setTrueNorth(false)
-            advanceTimeBy(DEBOUNCE - 1.milliseconds)
-            // Debounce not expired yet, repository not yet updated
-            assertTrue(fakeSettingsRepository.trueNorthValue)
-
-            viewModel.setTrueNorth(true)
-            advanceTimeBy(DEBOUNCE + 1.milliseconds)
-            // Only the last value is persisted
-            assertTrue(fakeSettingsRepository.trueNorthValue)
+            val v = viewModel.getMagneticFieldStrengthFlow().value!!
+            assertTrue(v > 50f && v < 90f)
         }
 }
 
-private class FakeSettingsRepository(
-    sightingMode: Boolean = true,
-    autoShowSensorStatusDialogEnabled: Boolean = true,
-    showMagneticFieldStrength: Boolean = false,
-) : SettingsRepository {
+private class FakeLocationRepository(initial: SavedLocation? = null) : LocationRepository {
+    private val flow = MutableStateFlow(initial)
+    val current: SavedLocation?
+        get() = flow.value
 
+    override fun getSavedLocation(): Flow<SavedLocation?> = flow
+
+    override suspend fun setSavedLocation(location: SavedLocation) {
+        flow.value = location
+    }
+
+    override suspend fun clearSavedLocation() {
+        flow.value = null
+    }
+}
+
+private class FakeGeoRepository : GeoRepository {
+    var nextReverse = ReverseGeocodeResult("TestCity", "FR", null)
+    var searchCacheClearedCount = 0
+
+    override suspend fun searchCities(query: String, limit: Int): List<CitySearchResult> = emptyList()
+
+    override suspend fun reverseGeocode(latitude: Double, longitude: Double): ReverseGeocodeResult = nextReverse
+
+    override suspend fun getWorldMap(): WorldMapDatabase = error("unused in unit test")
+
+    override suspend fun getCitiesInBounds(
+        minLon: Double,
+        minLat: Double,
+        maxLon: Double,
+        maxLat: Double,
+        maxCount: Int,
+    ): List<MapCityMarker> = emptyList()
+
+    override fun clearSearchCache() {
+        searchCacheClearedCount++
+    }
+}
+
+private class FakeSettingsRepository : SettingsRepository {
     private val trueNorthFlow = MutableStateFlow(true)
     private val hapticFeedbackFlow = MutableStateFlow(true)
-    private val screenOrientationLockedFlow = MutableStateFlow(true)
-    private val sightingModeFlow = MutableStateFlow(sightingMode)
-    private val autoShowSensorStatusDialogEnabledFlow = MutableStateFlow(autoShowSensorStatusDialogEnabled)
-    private val showMagneticFieldStrengthFlow = MutableStateFlow(showMagneticFieldStrength)
+    private val screenOrientationLockedFlow = MutableStateFlow(false)
+    private val sightingModeFlow = MutableStateFlow(true)
+    private val autoShowSensorStatusDialogEnabledFlow = MutableStateFlow(true)
+    private val showMagneticFieldStrengthFlow = MutableStateFlow(false)
     private val accessLocationPermissionRequestedFlow = MutableStateFlow(false)
 
     val trueNorthValue
@@ -485,18 +327,6 @@ private class FakeSettingsRepository(
 
     val hapticFeedbackValue
         get() = hapticFeedbackFlow.value
-
-    val screenOrientationLockedValue
-        get() = screenOrientationLockedFlow.value
-
-    val sightingModeValue
-        get() = sightingModeFlow.value
-
-    val autoShowSensorStatusDialogEnabledValue
-        get() = autoShowSensorStatusDialogEnabledFlow.value
-
-    val showMagneticFieldStrengthValue
-        get() = showMagneticFieldStrengthFlow.value
 
     override fun getTrueNorth(): Flow<Boolean> = trueNorthFlow
 

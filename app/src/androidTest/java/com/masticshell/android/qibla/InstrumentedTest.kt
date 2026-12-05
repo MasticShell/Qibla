@@ -47,7 +47,9 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.rule.GrantPermissionRule
+import com.masticshell.android.qibla.data.CitySearchResult
 import com.masticshell.android.qibla.data.SensorAccuracy
+import com.masticshell.android.qibla.settings.locationDataStore
 import com.masticshell.android.qibla.settings.preferencesDataStore
 import com.masticshell.android.qibla.ui.TestConstants
 import com.masticshell.android.qibla.util.MathUtils
@@ -82,9 +84,9 @@ class InstrumentedTest {
         object : ExternalResource() {
             override fun before() {
                 runBlocking {
-                    ApplicationProvider.getApplicationContext<CompassApplication>().preferencesDataStore.edit {
-                        it.clear()
-                    }
+                    val app = ApplicationProvider.getApplicationContext<CompassApplication>()
+                    app.preferencesDataStore.edit { it.clear() }
+                    app.locationDataStore.edit { it.clear() }
                 }
             }
         }
@@ -243,7 +245,9 @@ class InstrumentedTest {
                 time = System.currentTimeMillis()
             }
         composeTestRule.runOnUiThread {
-            composeTestRule.activity.compassViewModel.setLocation(location)
+            composeTestRule.activity.compassViewModel.selectCity(
+                CitySearchResult("Berlin", null, "DE", 52.52, 13.405, 3_600_000),
+            )
         }
         composeTestRule.waitForIdle()
         val expected = MathUtils.getExpectedMagneticFieldStrength(location).roundToInt()
@@ -258,21 +262,18 @@ class InstrumentedTest {
     }
 
     @Test
-    fun trueNorthToggleButtonTogglesTrueNorthSharedWithSettings() {
-        onTrueNorthToggleButton().assertIsOff()
-
-        onTrueNorthToggleButton().performClick()
-        composeTestRule.waitForIdle()
-        onTrueNorthToggleButton().assertIsOn()
-
-        // The settings switch drives the same setting, so turning it off there unchecks the toggle button
+    fun trueNorthSwitchDefaultsOnInSettingsAndInfoDialogOpens() {
         openSettings()
+        onListItem(getString(R.string.true_north)).assertIsOn()
+        composeTestRule.onNodeWithTag(TestConstants.TRUE_NORTH_INFO_BUTTON).performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText(getString(R.string.true_north_info_title)).assertIsDisplayed()
+        onOkButton().performClick()
+        composeTestRule.waitForIdle()
+
         onListItem(getString(R.string.true_north)).performClick()
         composeTestRule.waitForIdle()
-
-        pressBack()
-        composeTestRule.waitForIdle()
-        onTrueNorthToggleButton().assertIsOff()
+        onListItem(getString(R.string.true_north)).assertIsOff()
     }
 
     @Test
@@ -414,9 +415,6 @@ class InstrumentedTest {
 
     private fun onCompassRose(): SemanticsNodeInteraction = composeTestRule.onNodeWithTag(TestConstants.COMPASS_ROSE)
 
-    private fun onTrueNorthToggleButton(): SemanticsNodeInteraction =
-        composeTestRule.onNodeWithTag(TestConstants.TRUE_NORTH_TOGGLE_BUTTON)
-
     private fun onMagneticFieldStrength(): SemanticsNodeInteraction =
         composeTestRule.onNodeWithTag(TestConstants.MAGNETIC_FIELD_STRENGTH)
 
@@ -448,7 +446,7 @@ class InstrumentedTest {
         composeTestRule.waitUntilAtLeastOneExists(hasText(text, substring = true), timeoutMillis = timeoutMillis)
     }
 
-    private fun onTopBarTitle(@StringRes titleResId: Int = R.string.compass): SemanticsNodeInteraction =
+    private fun onTopBarTitle(@StringRes titleResId: Int = R.string.app_name): SemanticsNodeInteraction =
         onTopBarTitle(getString(titleResId))
 
     private fun onTopBarTitle(title: String): SemanticsNodeInteraction = composeTestRule.onNodeWithText(title)

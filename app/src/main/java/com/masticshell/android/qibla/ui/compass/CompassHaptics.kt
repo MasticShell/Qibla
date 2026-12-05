@@ -18,55 +18,38 @@
  */
 package com.masticshell.android.qibla.ui.compass
 
+import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
-import com.masticshell.android.qibla.data.Azimuth
-import com.masticshell.android.qibla.util.MathUtils
-
-private const val HAPTIC_FEEDBACK_INTERVAL = 2.0f
+import com.masticshell.android.qibla.util.QiblaAlignmentTracker
 
 /**
- * Fires a short haptic tick every [HAPTIC_FEEDBACK_INTERVAL] degrees as [bearing] sweeps past the marks, while
- * [enabled] is true.
+ * Fires a single gentle haptic pulse when the active compass heading enters within `±2°` of the Qibla (re-arming only
+ * after moving beyond `±4°`).
  *
- * The reference point is cleared whenever [enabled] goes false, so anything that re-enables it later (a regime change,
- * a recovered reading, the setting toggled back on) re-seeds silently instead of firing a burst.
+ * Replaces upstream Compass's continuous 2° tick feedback. Re-seeds silently when disabled or settling across regimes
+ * so no spurious buzz fires when already aligned.
  */
 @Composable
-fun CompassHapticFeedback(enabled: Boolean, bearing: Azimuth) {
+fun QiblaAlignmentHapticFeedback(
+    enabled: Boolean,
+    alignmentDeltaDegrees: Float?,
+) {
     val view = LocalView.current
-    var lastFeedbackPoint by remember { mutableStateOf<Azimuth?>(null) }
+    val tracker = remember { QiblaAlignmentTracker() }
 
-    LaunchedEffect(bearing, enabled) {
-        if (!enabled) {
-            lastFeedbackPoint = null
-            return@LaunchedEffect
-        }
-
-        val lastPoint = lastFeedbackPoint
-        if (lastPoint == null) {
-            lastFeedbackPoint = closestMark(bearing)
-            return@LaunchedEffect
-        }
-
-        val insideCurrentMark =
-            MathUtils.isAzimuthBetweenTwoPoints(
-                bearing,
-                lastPoint - HAPTIC_FEEDBACK_INTERVAL,
-                lastPoint + HAPTIC_FEEDBACK_INTERVAL,
-            )
-        if (!insideCurrentMark) {
-            lastFeedbackPoint = closestMark(bearing)
-            view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+    LaunchedEffect(enabled, alignmentDeltaDegrees) {
+        if (tracker.update(enabled, alignmentDeltaDegrees)) {
+            val constant =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    HapticFeedbackConstants.CONFIRM
+                } else {
+                    HapticFeedbackConstants.CLOCK_TICK
+                }
+            view.performHapticFeedback(constant)
         }
     }
 }
-
-private fun closestMark(bearing: Azimuth): Azimuth =
-    Azimuth(MathUtils.getClosestNumberFromInterval(bearing.degrees, HAPTIC_FEEDBACK_INTERVAL))

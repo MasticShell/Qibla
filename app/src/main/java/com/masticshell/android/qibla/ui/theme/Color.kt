@@ -235,3 +235,20 @@ val surfaceContainerLowDarkHighContrast = Color(0xFF1A211F)
 val surfaceContainerDarkHighContrast = Color(0xFF2B3230)
 val surfaceContainerHighDarkHighContrast = Color(0xFF363D3B)
 val surfaceContainerHighestDarkHighContrast = Color(0xFF424846)
+
+// Fixed WCAG-AA semantic colors independent of Material You dynamic wallpaper tinting.
+val qiblaAlignedLight = Color(0xFF1B873F)
+val qiblaAlignedContainerLight = Color(0xFFD4F5DF)
+val onQiblaAlignedContainerLight = Color(0xFF00210B)
+
+val qiblaAlignedDark = Color(0xFF56E082)
+val qiblaAlignedContainerDark = Color(0xFF005222)
+val onQiblaAlignedContainerDark = Color(0xFFD4F5DF)
+
+val locationWarningLight = Color(0xFFB25E00)
+val locationWarningContainerLight = Color(0xFFFFE5C2)
+val onLocationWarningContainerLight = Color(0xFF381B00)
+
+val locationWarningDark = Color(0xFFFFB74D)
+val locationWarningContainerDark = Color(0xFF663400)
+val onLocationWarningContainerDark = Color(0xFFFFE5C2)

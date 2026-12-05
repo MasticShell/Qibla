@@ -18,37 +18,39 @@
  */
 package com.masticshell.android.qibla.ui.compass
 
+import android.content.res.Configuration
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -60,6 +62,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -68,29 +71,37 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.masticshell.android.qibla.R
 import com.masticshell.android.qibla.data.Azimuth
 import com.masticshell.android.qibla.data.CompassReading
 import com.masticshell.android.qibla.data.CompassRegime
-import com.masticshell.android.qibla.data.LocationStatus
+import com.masticshell.android.qibla.data.GpsCandidateFix
+import com.masticshell.android.qibla.data.GpsCheckState
+import com.masticshell.android.qibla.data.LocationSource
+import com.masticshell.android.qibla.data.QiblaReading
+import com.masticshell.android.qibla.data.SavedLocation
 import com.masticshell.android.qibla.ui.TestConstants
+import com.masticshell.android.qibla.ui.theme.AppTheme
+import com.masticshell.android.qibla.ui.theme.LocalQiblaSemanticColors
+
+private val COMPACT_HEIGHT_BREAKPOINT = 480.dp
 
 @Composable
-@PreviewScreenSizes
 fun CompassScreen(
-    @PreviewParameter(CompassScreenViewModelProvider::class) viewModel: ICompassViewModel,
+    viewModel: ICompassViewModel,
     onSettingsClick: () -> Unit = {},
-    onLocationReload: () -> Unit = {},
+    onOpenLocationPicker: () -> Unit = {},
+    onRefreshGps: () -> Unit = {},
+    onRequestPreciseGps: () -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    val trueNorth by viewModel.getTrueNorthFlow().collectAsState()
-    val locationStatus by viewModel.getLocationStatusFlow().collectAsState()
     val shouldAutoShowSensorStatusDialog by viewModel.getShouldAutoShowSensorStatusDialogFlow().collectAsState()
-
     var showSensorStatusDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(shouldAutoShowSensorStatusDialog) {
@@ -103,9 +114,10 @@ fun CompassScreen(
     KeepScreenOnEffect()
 
     Scaffold(
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.compass)) },
+                title = { Text(stringResource(R.string.app_name)) },
                 actions = {
                     ScreenOrientationLockedButton(viewModel = viewModel)
                     SensorStatusButton(viewModel = viewModel, onClick = { showSensorStatusDialog = true })
@@ -116,85 +128,179 @@ fun CompassScreen(
     ) { padding ->
         CompassContent(
             viewModel = viewModel,
-            trueNorth = trueNorth,
-            locationStatus = locationStatus,
             padding = padding,
-            onLocationReload = onLocationReload,
+            onOpenLocationPicker = onOpenLocationPicker,
+            onRefreshGps = onRefreshGps,
+            onRequestPreciseGps = onRequestPreciseGps,
         )
     }
 
     if (showSensorStatusDialog) {
         SensorStatusDialog(
             viewModel = viewModel,
-            onDismiss = {
-                showSensorStatusDialog = false
-            },
+            onDismiss = { showSensorStatusDialog = false },
         )
     }
 }
 
 /**
- * One layout for every orientation and regime: [CompassDisplay] fills the area and stays centered, so it never resizes
- * or shifts as the phone tilts, while the info texts float over its corners where the round rose and the short strip
- * leave space: true north and location along the bottom, the optional magnetic field strength top-end. Nothing branches
- * on the regime, so the texts stay put while the display crossfades.
+ * Adaptive layout:
+ * - Portrait / tall screens (`maxHeight >= 480.dp`): vertical [Column] with the unified top location pill, optional `<
+ *   50 km` warning chip, full-weight [CompassDisplay], and centered `🕋 azimuth · distance` readout below.
+ * - Compact-height landscape phones (`maxHeight < 480.dp`): two-column [Row] so the compass rose keeps a large,
+ *   comfortable diameter beside the controls.
  */
 @Composable
 private fun CompassContent(
     viewModel: ICompassViewModel,
-    trueNorth: Boolean,
-    locationStatus: LocationStatus,
     padding: PaddingValues,
-    onLocationReload: () -> Unit,
+    onOpenLocationPicker: () -> Unit,
+    onRefreshGps: () -> Unit,
+    onRequestPreciseGps: () -> Unit,
 ) {
+    val savedLocation by viewModel.getSavedLocationFlow().collectAsState()
+    val qiblaReading by viewModel.getQiblaReadingFlow().collectAsState()
+    val gpsCheckState by viewModel.getGpsCheckStateFlow().collectAsState()
+    val gpsRefreshInProgress by viewModel.getGpsRefreshInProgressFlow().collectAsState()
     val showMagneticFieldStrength by viewModel.getShowMagneticFieldStrengthFlow().collectAsState()
 
-    Box(
+    BoxWithConstraints(
         modifier =
             Modifier.fillMaxSize()
                 .padding(padding)
                 .consumeWindowInsets(padding)
                 .padding(dimensionResource(R.dimen.root_layout_padding)),
     ) {
-        CompassDisplay(
-            viewModel = viewModel,
-            modifier = Modifier.fillMaxSize(),
-        )
+        val isCompactHeight = maxHeight < COMPACT_HEIGHT_BREAKPOINT
 
-        CornerInfo(corner = Alignment.BottomStart, horizontalAlignment = Alignment.Start) {
-            TrueNorthToggleButton(trueNorth = trueNorth, onTrueNorthChange = viewModel::setTrueNorth)
-        }
-
-        if (trueNorth) {
-            CornerInfo(corner = Alignment.BottomEnd, horizontalAlignment = Alignment.End) {
-                LocationSection(locationStatus = locationStatus, onLocationReload = onLocationReload)
+        if (isCompactHeight) {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    CompassDisplay(viewModel = viewModel, modifier = Modifier.fillMaxSize())
+                    if (showMagneticFieldStrength) {
+                        Box(modifier = Modifier.align(Alignment.TopEnd)) {
+                            MagneticFieldStrengthReadout(viewModel = viewModel)
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(
+                    modifier = Modifier.weight(0.85f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    QiblaLocationPill(
+                        savedLocation = savedLocation,
+                        gpsCheckState = gpsCheckState,
+                        gpsRefreshInProgress = gpsRefreshInProgress,
+                        onOpenLocationPicker = onOpenLocationPicker,
+                        onRefreshGps = onRefreshGps,
+                    )
+                    if (qiblaReading?.isNearMeccaWithoutPreciseGps == true) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        NearMeccaWarningBanner(onRequestPreciseGps = onRequestPreciseGps)
+                    }
+                    qiblaReading?.let { reading ->
+                        Spacer(modifier = Modifier.height(16.dp))
+                        QiblaReadoutPill(qiblaReading = reading)
+                    }
+                }
             }
-        }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                QiblaLocationPill(
+                    savedLocation = savedLocation,
+                    gpsCheckState = gpsCheckState,
+                    gpsRefreshInProgress = gpsRefreshInProgress,
+                    onOpenLocationPicker = onOpenLocationPicker,
+                    onRefreshGps = onRefreshGps,
+                )
 
-        if (showMagneticFieldStrength) {
-            CornerInfo(corner = Alignment.TopEnd, horizontalAlignment = Alignment.End) {
-                MagneticFieldStrengthReadout(viewModel = viewModel)
+                if (qiblaReading?.isNearMeccaWithoutPreciseGps == true) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    NearMeccaWarningBanner(
+                        onRequestPreciseGps = onRequestPreciseGps,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                Box(modifier = Modifier.weight(1f).fillMaxWidth().padding(vertical = 8.dp)) {
+                    CompassDisplay(viewModel = viewModel, modifier = Modifier.fillMaxSize())
+                    if (showMagneticFieldStrength) {
+                        Box(modifier = Modifier.align(Alignment.TopEnd)) {
+                            MagneticFieldStrengthReadout(viewModel = viewModel)
+                        }
+                    }
+                }
+
+                Box(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val reading = qiblaReading
+                    if (reading != null) {
+                        QiblaReadoutPill(qiblaReading = reading)
+                    } else {
+                        Spacer(modifier = Modifier.height(40.dp))
+                    }
+                }
             }
         }
     }
 }
 
-/**
- * A half-width info column pinned to one [corner] of the compass. Scrolls internally instead of clipping when its
- * content is too tall, for example a location error with its reload button on a short screen, or large accessibility
- * font scaling.
- */
 @Composable
-private fun BoxScope.CornerInfo(
-    corner: Alignment,
-    horizontalAlignment: Alignment.Horizontal,
-    content: @Composable ColumnScope.() -> Unit,
+private fun QiblaReadoutPill(
+    qiblaReading: QiblaReading,
+    modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = Modifier.align(corner).fillMaxWidth(0.5f).verticalScroll(rememberScrollState()),
-        horizontalAlignment = horizontalAlignment,
-        content = content,
-    )
+    val semanticColors = LocalQiblaSemanticColors.current
+    val highlighted = qiblaReading.isAtKaaba || qiblaReading.isAligned
+    val containerColor =
+        if (highlighted) semanticColors.alignedContainer else MaterialTheme.colorScheme.surfaceContainerLow
+    val textColor = if (highlighted) semanticColors.onAlignedContainer else MaterialTheme.colorScheme.onSurface
+    val borderColor = if (highlighted) semanticColors.aligned else MaterialTheme.colorScheme.outlineVariant
+
+    val text: String
+    val a11y: String
+    if (qiblaReading.isAtKaaba) {
+        val atKaaba = stringResource(R.string.qibla_at_kaaba)
+        text = "$KAABA_EMOJI  $atKaaba"
+        a11y = atKaaba
+    } else {
+        val degText = stringResource(R.string.degrees, qiblaReading.trueAzimuth.roundedDegrees)
+        val distText = formatQiblaDistance(qiblaReading.distanceMeters)
+        val baseA11y = stringResource(R.string.qibla_readout_content_description, degText, distText)
+        text = "$KAABA_EMOJI  $degText  ·  $distText"
+        a11y =
+            if (qiblaReading.isAligned) {
+                "$baseA11y. ${stringResource(R.string.qibla_aligned_description)}"
+            } else {
+                baseA11y
+            }
+    }
+
+    Surface(
+        shape = CircleShape,
+        color = containerColor,
+        contentColor = textColor,
+        border = BorderStroke(if (highlighted) 1.5.dp else 1.dp, borderColor),
+        modifier = modifier.testTag(TestConstants.QIBLA_READOUT).semantics { contentDescription = a11y },
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = if (highlighted) FontWeight.SemiBold else FontWeight.Medium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+        )
+    }
 }
 
 @Composable
@@ -203,9 +309,7 @@ private fun KeepScreenOnEffect() {
     DisposableEffect(Unit) {
         val window = activity?.window
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
+        onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
     }
 }
 
@@ -213,7 +317,6 @@ private fun KeepScreenOnEffect() {
 @OptIn(ExperimentalMaterial3Api::class)
 private fun ScreenOrientationLockedButton(viewModel: ICompassViewModel) {
     val screenOrientationLocked by viewModel.getScreenOrientationLocked().collectAsState()
-
     val iconResourceId = if (screenOrientationLocked) R.drawable.ic_mobile_rotate_lock else R.drawable.ic_mobile_rotate
     val label = stringResource(R.string.lock_screen_rotation)
 
@@ -276,107 +379,114 @@ private fun SettingsButton(onClick: () -> Unit) {
     }
 }
 
+private val previewLyon =
+    SavedLocation(
+        latitude = 45.7640,
+        longitude = 4.8357,
+        cityName = "Lyon",
+        countryCode = "FR",
+        offsetKm = null,
+        source = LocationSource.CITY,
+        accuracyMeters = null,
+        isPreciseGps = false,
+    )
+
+@Preview(name = "Empty", widthDp = 412, heightDp = 892)
 @Composable
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private fun LocationSection(
-    locationStatus: LocationStatus,
-    onLocationReload: () -> Unit,
-) {
-    when (locationStatus) {
-        LocationStatus.NOT_PRESENT -> {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                LocationError(stringResource(R.string.location_not_present))
-                FilledTonalButton(onClick = onLocationReload, shapes = ButtonDefaults.shapes()) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_refresh),
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.IconSize),
-                    )
-                    Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(text = stringResource(R.string.location_reload))
-                }
-            }
-        }
-
-        LocationStatus.LOADING -> {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                LoadingIndicator(modifier = Modifier.size(32.dp))
-                Text(text = stringResource(R.string.location_loading), textAlign = TextAlign.Center)
-            }
-        }
-
-        LocationStatus.PERMISSION_DENIED -> {
-            LocationError(stringResource(R.string.access_location_permission_denied))
-        }
-
-        LocationStatus.PRESENT -> {}
+private fun CompassScreenEmptyPreview() {
+    AppTheme {
+        CompassScreen(viewModel = ComposeCompassViewModel(compassReading = CompassReadingShowcase.ROSE))
     }
 }
 
+@Preview(name = "Aligned Green Light", widthDp = 412, heightDp = 892)
 @Composable
-private fun LocationError(message: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            painter = painterResource(R.drawable.ic_warning),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.error,
-        )
-        Text(
-            text = message,
-            color = MaterialTheme.colorScheme.error,
-            textAlign = TextAlign.Center,
+private fun CompassScreenAlignedPreview() {
+    AppTheme {
+        CompassScreen(
+            viewModel =
+                ComposeCompassViewModel(
+                    compassReading = CompassReading.INITIAL.copy(azimuth = Azimuth(118.4f), reliable = true),
+                    savedLocation = previewLyon,
+                ),
         )
     }
 }
 
-/** Tonal when off, filled with a check icon when on; the shape morphs from round to square on check. */
+@Preview(name = "Discordant Orange Dark", widthDp = 412, heightDp = 892, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
-private fun TrueNorthToggleButton(
-    trueNorth: Boolean,
-    onTrueNorthChange: (Boolean) -> Unit,
-) {
-    ToggleButton(
-        checked = trueNorth,
-        onCheckedChange = onTrueNorthChange,
-        icon =
-            if (trueNorth) {
-                { Icon(painter = painterResource(R.drawable.ic_check), contentDescription = null) }
-            } else {
-                null
-            },
-        modifier = Modifier.testTag(TestConstants.TRUE_NORTH_TOGGLE_BUTTON),
-    ) {
-        Text(stringResource(R.string.true_north))
+private fun CompassScreenDiscordantDarkPreview() {
+    AppTheme(darkTheme = true) {
+        CompassScreen(
+            viewModel =
+                ComposeCompassViewModel(
+                    compassReading = CompassReading.INITIAL.copy(azimuth = Azimuth(25f), reliable = true),
+                    savedLocation = previewLyon,
+                    gpsCheckState =
+                        GpsCheckState.Discordant(
+                            candidate = GpsCandidateFix(48.8566, 2.3522, 15f, true, 0L),
+                            distanceKm = 392.0,
+                            qiblaDeltaDegrees = 0.8f,
+                        ),
+                ),
+        )
     }
 }
 
-private class CompassScreenViewModelProvider : PreviewParameterProvider<ICompassViewModel> {
-    override val values: Sequence<ICompassViewModel> =
-        sequenceOf(
-            ComposeCompassViewModel(trueNorth = false),
-            ComposeCompassViewModel(
-                trueNorth = true,
-                showMagneticFieldStrength = true,
-                magneticFieldStrength = 48.2f,
-            ),
-            ComposeCompassViewModel(
-                compassReading =
-                    CompassReading.INITIAL.copy(
-                        sightingBearing = Azimuth(123.0f),
-                        tilt = 90f,
-                        regime = CompassRegime.SIGHTING,
-                        reliable = true,
-                    ),
-                trueNorth = true,
-                locationStatus = LocationStatus.PRESENT,
-            ),
+@Preview(name = "Near Mecca Warning", widthDp = 412, heightDp = 892)
+@Composable
+private fun CompassScreenNearMeccaPreview() {
+    AppTheme {
+        CompassScreen(
+            viewModel =
+                ComposeCompassViewModel(
+                    compassReading = CompassReading.INITIAL.copy(azimuth = Azimuth(10f), reliable = true),
+                    savedLocation =
+                        SavedLocation(
+                            latitude = 21.48,
+                            longitude = 39.55,
+                            cityName = "Bahrah",
+                            countryCode = "SA",
+                            offsetKm = 4,
+                            source = LocationSource.GPS,
+                            accuracyMeters = 1_500f,
+                            isPreciseGps = false,
+                        ),
+                ),
         )
+    }
+}
 
-    override fun getDisplayName(index: Int): String? =
-        when (index) {
-            0 -> "Magnetic North"
-            1 -> "True North"
-            2 -> "Sighting"
-            else -> null
-        }
+@Preview(name = "Sighting Off-Screen", widthDp = 412, heightDp = 892)
+@Composable
+private fun CompassScreenSightingPreview() {
+    AppTheme {
+        CompassScreen(
+            viewModel =
+                ComposeCompassViewModel(
+                    compassReading =
+                        CompassReading.INITIAL.copy(
+                            sightingBearing = Azimuth(20f),
+                            tilt = 90f,
+                            regime = CompassRegime.SIGHTING,
+                            reliable = true,
+                        ),
+                    savedLocation = previewLyon,
+                ),
+        )
+    }
+}
+
+@Preview(name = "Compact Landscape", widthDp = 800, heightDp = 360)
+@Composable
+private fun CompassScreenLandscapePreview() {
+    AppTheme {
+        CompassScreen(
+            viewModel =
+                ComposeCompassViewModel(
+                    compassReading = CompassReading.INITIAL.copy(azimuth = Azimuth(40f), reliable = true),
+                    savedLocation = previewLyon,
+                ),
+        )
+    }
 }

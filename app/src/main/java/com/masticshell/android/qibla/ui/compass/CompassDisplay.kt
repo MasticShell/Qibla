@@ -52,32 +52,32 @@ import com.masticshell.android.qibla.R
 import com.masticshell.android.qibla.data.Azimuth
 import com.masticshell.android.qibla.data.CompassReading
 import com.masticshell.android.qibla.data.CompassRegime
+import com.masticshell.android.qibla.ui.theme.AppTheme
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 
 private const val REGIME_CROSSFADE_MILLIS = 250
 private const val HINT_ROSE_ALPHA = 0.28f
 
-/**
- * Picks the compass visualization that suits the current device orientation and crossfades between them: the rotating
- * rose when the phone is roughly flat, the sighting strip when it is roughly upright, and a "hold level" hint when it
- * is roughly face-down.
- */
 @Composable
 fun CompassDisplay(
     viewModel: ICompassViewModel,
     modifier: Modifier = Modifier,
 ) {
     val reading by viewModel.getCompassReadingFlow().collectAsState()
+    val qiblaReading by viewModel.getQiblaReadingFlow().collectAsState()
     val hapticFeedbackEnabled by viewModel.getHapticFeedbackFlow().collectAsState()
 
-    // Keep the last rose heading so the hint can freeze it instead of showing the meaningless spin.
+    val directionalQibla = qiblaReading?.takeUnless { it.isAtKaaba }
+
+    // Keep the last rose heading & Qibla dial azimuth so HINT freezes them cleanly instead of spinning.
     var frozenRoseAzimuth by remember { mutableStateOf(reading.azimuth) }
+    var frozenQiblaAzimuth by remember { mutableStateOf(directionalQibla?.dialAzimuth) }
     if (reading.regime != CompassRegime.HINT) {
         frozenRoseAzimuth = reading.azimuth
+        frozenQiblaAzimuth = directionalQibla?.dialAzimuth
     }
 
-    // Suppress haptics briefly after a regime change: the active bearing basis jumps.
     var regimeSettling by remember { mutableStateOf(false) }
     LaunchedEffect(reading.regime) {
         regimeSettling = true
@@ -85,18 +85,19 @@ fun CompassDisplay(
         regimeSettling = false
     }
 
-    val hapticBearing =
-        when (reading.regime) {
-            CompassRegime.ROSE -> reading.azimuth
-            CompassRegime.SIGHTING -> reading.sightingBearing
-            CompassRegime.HINT -> reading.azimuth
-        }
     val hapticsActive =
-        hapticFeedbackEnabled && reading.reliable && !regimeSettling && reading.regime != CompassRegime.HINT
-    CompassHapticFeedback(
+        hapticFeedbackEnabled &&
+            reading.reliable &&
+            !regimeSettling &&
+            reading.regime != CompassRegime.HINT &&
+            directionalQibla != null
+
+    QiblaAlignmentHapticFeedback(
         enabled = hapticsActive,
-        bearing = hapticBearing,
+        alignmentDeltaDegrees = directionalQibla?.alignmentDeltaDegrees,
     )
+
+    val aligned = directionalQibla?.isAligned == true && reading.regime != CompassRegime.HINT
 
     Crossfade(
         targetState = reading.regime,
@@ -108,18 +109,23 @@ fun CompassDisplay(
             CompassRegime.ROSE ->
                 CompassRose(
                     azimuth = reading.azimuth,
+                    qiblaDialAzimuth = directionalQibla?.dialAzimuth,
+                    isQiblaAligned = aligned,
                     modifier = Modifier.fillMaxSize(),
                 )
 
             CompassRegime.SIGHTING ->
                 CompassStrip(
                     bearing = reading.sightingBearing,
+                    qiblaDialAzimuth = directionalQibla?.dialAzimuth,
+                    isQiblaAligned = aligned,
                     modifier = Modifier.fillMaxSize(),
                 )
 
             CompassRegime.HINT ->
                 HoldLevelHint(
                     frozenAzimuth = frozenRoseAzimuth,
+                    frozenQiblaAzimuth = frozenQiblaAzimuth,
                     modifier = Modifier.fillMaxSize(),
                 )
         }
@@ -129,11 +135,14 @@ fun CompassDisplay(
 @Composable
 private fun HoldLevelHint(
     frozenAzimuth: Azimuth,
+    frozenQiblaAzimuth: Azimuth?,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         CompassRose(
             azimuth = frozenAzimuth,
+            qiblaDialAzimuth = frozenQiblaAzimuth,
+            isQiblaAligned = false,
             modifier = Modifier.fillMaxSize().alpha(HINT_ROSE_ALPHA),
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -155,11 +164,13 @@ private fun HoldLevelHint(
 }
 
 @Composable
-@Preview(widthDp = 360, heightDp = 420)
+@Preview(widthDp = 360, heightDp = 420, showBackground = true)
 private fun CompassDisplayPreview(
     @PreviewParameter(CompassDisplayReadingProvider::class) reading: CompassReading,
 ) {
-    CompassDisplay(viewModel = ComposeCompassViewModel(compassReading = reading))
+    AppTheme {
+        CompassDisplay(viewModel = ComposeCompassViewModel(compassReading = reading))
+    }
 }
 
 private class CompassDisplayReadingProvider : PreviewParameterProvider<CompassReading> {
@@ -169,6 +180,4 @@ private class CompassDisplayReadingProvider : PreviewParameterProvider<CompassRe
             CompassReadingShowcase.SIGHTING,
             CompassReadingShowcase.HINT,
         )
-
-    override fun getDisplayName(index: Int): String? = listOf("Rose", "Sighting", "Hint").getOrNull(index)
 }

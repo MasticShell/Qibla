@@ -18,18 +18,30 @@
  */
 package com.masticshell.android.qibla.ui.compass
 
-import android.location.Location
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.masticshell.android.qibla.data.Azimuth
+import com.masticshell.android.qibla.data.CitySearchResult
 import com.masticshell.android.qibla.data.CompassReading
-import com.masticshell.android.qibla.data.LocationStatus
+import com.masticshell.android.qibla.data.CompassRegime
+import com.masticshell.android.qibla.data.GpsCandidateFix
+import com.masticshell.android.qibla.data.GpsCheckState
+import com.masticshell.android.qibla.data.LocationSource
+import com.masticshell.android.qibla.data.QiblaReading
+import com.masticshell.android.qibla.data.SavedLocation
 import com.masticshell.android.qibla.data.SensorAccuracy
+import com.masticshell.android.qibla.geo.GeoRepository
+import com.masticshell.android.qibla.settings.LocationRepository
 import com.masticshell.android.qibla.settings.SettingsRepository
 import com.masticshell.android.qibla.util.CompassReadingCalculator
+import com.masticshell.android.qibla.util.DriftEvaluation
+import com.masticshell.android.qibla.util.GpsDriftDetector
 import com.masticshell.android.qibla.util.MagneticFieldStrengthFilter
 import com.masticshell.android.qibla.util.MathUtils
+import com.masticshell.android.qibla.util.QiblaCalculator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
+import kotlin.math.abs
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -47,6 +59,7 @@ import kotlinx.coroutines.launch
 
 private val SETTINGS_DEBOUNCE = 1.seconds
 private val SENSOR_ACCURACY_DEBOUNCE = 1.seconds
+private const val CACHED_DISCORDANT_MAX_AGE_MILLIS = 60_000L
 
 interface ICompassViewModel {
     fun getCompassReadingFlow(): StateFlow<CompassReading>
@@ -91,69 +104,121 @@ interface ICompassViewModel {
 
     fun getExpectedMagneticFieldStrengthFlow(): StateFlow<Float?>
 
-    fun getLocationFlow(): StateFlow<Location?>
+    fun getSavedLocationFlow(): StateFlow<SavedLocation?>
 
-    fun setLocation(location: Location?)
+    fun getLocationLoadedFlow(): StateFlow<Boolean>
 
-    fun getLocationStatusFlow(): StateFlow<LocationStatus>
+    fun getQiblaReadingFlow(): StateFlow<QiblaReading?>
 
-    fun setLocationStatus(locationStatus: LocationStatus)
+    fun getGpsCheckStateFlow(): StateFlow<GpsCheckState>
+
+    fun getGpsRefreshInProgressFlow(): StateFlow<Boolean>
+
+    fun selectCity(city: CitySearchResult)
+
+    fun selectMapPoint(latitude: Double, longitude: Double)
+
+    fun selectManualCoordinates(latitude: Double, longitude: Double)
+
+    fun clearSavedLocation()
 }
 
 @HiltViewModel
 @OptIn(FlowPreview::class)
 class CompassViewModel
-@Inject
-constructor(
+internal constructor(
     private val settingsRepository: SettingsRepository,
+    private val locationRepository: LocationRepository,
+    private val geoRepository: GeoRepository,
+    private val declinationProvider: (Double, Double, Long) -> Float,
+    private val expectedFieldProvider: (Double, Double, Long) -> Float,
+    private val clockMillis: () -> Long,
 ) : ViewModel(), ICompassViewModel {
+
+    @Inject
+    constructor(
+        settingsRepository: SettingsRepository,
+        locationRepository: LocationRepository,
+        geoRepository: GeoRepository,
+    ) : this(
+        settingsRepository = settingsRepository,
+        locationRepository = locationRepository,
+        geoRepository = geoRepository,
+        declinationProvider = { lat, lon, now -> MathUtils.getMagneticDeclination(lat, lon, 0.0, now) },
+        expectedFieldProvider = { lat, lon, now -> MathUtils.getExpectedMagneticFieldStrength(lat, lon, 0.0, now) },
+        clockMillis = System::currentTimeMillis,
+    )
 
     private val deviceRotationFlow = MutableStateFlow<FloatArray?>(null)
 
     private val rawSensorAccuracyFlow = MutableStateFlow(SensorAccuracy.UNKNOWN)
 
-    // Debounced so a brief accuracy blip (e.g. the sensor briefly re-settling during a screen
-    // rotation) never reaches the icon, the dialog, or the auto-show logic below.
     private val sensorAccuracyFlow: StateFlow<SensorAccuracy> =
         rawSensorAccuracyFlow
             .debounce(SENSOR_ACCURACY_DEBOUNCE)
             .stateIn(viewModelScope, SharingStarted.Eagerly, SensorAccuracy.UNKNOWN)
 
     private val shouldAutoShowSensorStatusDialogFlow = MutableStateFlow(false)
-
     private var sensorStatusDialogShownForCurrentAccuracyDrop = false
 
-    private val trueNorthFlow = MutableStateFlow(false)
-
-    private var locationPermissionRequestDue = true
+    private val trueNorthFlow = MutableStateFlow(true)
+    private var initialGpsRequestDue = true
 
     private val hapticFeedbackFlow = MutableStateFlow(true)
-
     private val screenOrientationLockedFlow = MutableStateFlow(false)
-
     private val sightingModeFlow = MutableStateFlow(true)
-
     private val autoShowSensorStatusDialogEnabledFlow = MutableStateFlow(true)
-
     private val showMagneticFieldStrengthFlow = MutableStateFlow(false)
 
-    private val locationFlow = MutableStateFlow<Location?>(null)
-
-    private val locationStatusFlow = MutableStateFlow(LocationStatus.NOT_PRESENT)
+    private val savedLocationFlow = MutableStateFlow<SavedLocation?>(null)
+    private val locationLoadedFlow = MutableStateFlow(false)
+    private val gpsCheckStateFlow = MutableStateFlow<GpsCheckState>(GpsCheckState.Idle)
+    private val gpsRefreshInProgressFlow = MutableStateFlow(false)
 
     private val compassReadingFlow: StateFlow<CompassReading> =
-        combine(deviceRotationFlow, trueNorthFlow, locationFlow, sightingModeFlow, ::RotationInput)
+        combine(deviceRotationFlow, trueNorthFlow, savedLocationFlow, sightingModeFlow, ::RotationInput)
             .scan(CompassReading.INITIAL) { previous, input ->
                 val rotationMatrix = input.rotationMatrix ?: return@scan previous
                 val declination =
                     if (input.trueNorth && input.location != null) {
-                        MathUtils.getMagneticDeclination(input.location)
+                        declinationProvider(input.location.latitude, input.location.longitude, clockMillis())
                     } else {
                         0f
                     }
                 CompassReadingCalculator.next(previous, rotationMatrix, declination, input.sightingModeEnabled)
             }
             .stateIn(viewModelScope, SharingStarted.Eagerly, CompassReading.INITIAL)
+
+    private val qiblaReadingFlow: StateFlow<QiblaReading?> =
+        combine(compassReadingFlow, savedLocationFlow, trueNorthFlow) { reading, loc, trueNorth ->
+                if (loc == null) return@combine null
+                val info = QiblaCalculator.calculate(loc.latitude, loc.longitude)
+                val declination = declinationProvider(loc.latitude, loc.longitude, clockMillis())
+                val dialAzimuth = QiblaCalculator.dialAzimuth(info.trueAzimuth, declination, trueNorth)
+                val activeBearing =
+                    if (reading.regime == CompassRegime.SIGHTING) reading.sightingBearing else reading.azimuth
+                val delta =
+                    if (info.isAtKaaba) {
+                        0f
+                    } else {
+                        QiblaCalculator.signedDelta(activeBearing.degrees - dialAzimuth.degrees)
+                    }
+                val isAligned = !info.isAtKaaba && abs(delta) <= QiblaCalculator.ALIGNMENT_ENTER_DEGREES
+                val isNearMeccaApprox =
+                    !info.isAtKaaba &&
+                        info.distanceMeters < QiblaCalculator.NEAR_MECCA_WARNING_METERS &&
+                        !loc.isPreciseGps
+                QiblaReading(
+                    trueAzimuth = info.trueAzimuth,
+                    dialAzimuth = dialAzimuth,
+                    distanceMeters = info.distanceMeters,
+                    isAtKaaba = info.isAtKaaba,
+                    isNearMeccaWithoutPreciseGps = isNearMeccaApprox,
+                    alignmentDeltaDegrees = delta,
+                    isAligned = isAligned,
+                )
+            }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     private val magneticFieldFlow = MutableStateFlow<FloatArray?>(null)
 
@@ -165,20 +230,25 @@ constructor(
             }
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    // Follows the last known location regardless of the true-north setting; it's still accurate
-    // for where the user is.
     private val expectedMagneticFieldStrengthFlow: StateFlow<Float?> =
-        locationFlow
-            .map { location -> location?.let(MathUtils::getExpectedMagneticFieldStrength) }
+        savedLocationFlow
+            .map { loc -> loc?.let { expectedFieldProvider(it.latitude, it.longitude, clockMillis()) } }
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     init {
-        viewModelScope.launch {
-            initFromSettings()
-        }
-
+        viewModelScope.launch { initFromSettings() }
+        viewModelScope.launch { observeSavedLocation() }
         setupFlowsToSettings()
         observeSensorAccuracyForAutoShowDialog()
+    }
+
+    private suspend fun observeSavedLocation() {
+        locationRepository.getSavedLocation().collect { persisted ->
+            savedLocationFlow.value = persisted
+            if (!locationLoadedFlow.value) {
+                locationLoadedFlow.value = true
+            }
+        }
     }
 
     private fun observeSensorAccuracyForAutoShowDialog() {
@@ -238,6 +308,9 @@ constructor(
         }
     }
 
+    /** Returns `true` once per cold start so first-launch automatic GPS never loops on denial. */
+    fun consumeInitialGpsRequest(): Boolean = initialGpsRequestDue.also { initialGpsRequestDue = false }
+
     override fun getCompassReadingFlow() = compassReadingFlow
 
     override fun setDeviceRotation(rotationMatrix: FloatArray) {
@@ -259,17 +332,7 @@ constructor(
     override fun getTrueNorthFlow() = trueNorthFlow
 
     override fun setTrueNorth(trueNorth: Boolean) {
-        if (trueNorth && !trueNorthFlow.value) locationPermissionRequestDue = true
         trueNorthFlow.value = trueNorth
-    }
-
-    /**
-     * Returns whether the location permission may be requested now, and if so, uses that up: once per app start and
-     * once each time the user switches true north on. Returning to the foreground never asks again, since even an
-     * automatically denied request briefly pauses the activity and would otherwise request again in a loop.
-     */
-    fun consumeLocationPermissionRequest(): Boolean = locationPermissionRequestDue.also {
-        locationPermissionRequestDue = false
     }
 
     override fun getHapticFeedbackFlow() = hapticFeedbackFlow
@@ -310,39 +373,245 @@ constructor(
 
     override fun getExpectedMagneticFieldStrengthFlow() = expectedMagneticFieldStrengthFlow
 
-    override fun getLocationFlow() = locationFlow
+    override fun getSavedLocationFlow() = savedLocationFlow
 
-    override fun setLocation(location: Location?) {
-        locationFlow.value = location
+    override fun getLocationLoadedFlow() = locationLoadedFlow
+
+    override fun getQiblaReadingFlow() = qiblaReadingFlow
+
+    override fun getGpsCheckStateFlow() = gpsCheckStateFlow
+
+    override fun getGpsRefreshInProgressFlow() = gpsRefreshInProgressFlow
+
+    override fun selectCity(city: CitySearchResult) {
+        val saved =
+            SavedLocation(
+                latitude = city.latitude,
+                longitude = city.longitude,
+                cityName = city.name,
+                countryCode = city.countryCode,
+                offsetKm = null,
+                source = LocationSource.CITY,
+                accuracyMeters = null,
+                isPreciseGps = false,
+            )
+        persistLocationImmediately(saved, GpsCheckState.Idle)
     }
 
-    override fun getLocationStatusFlow() = locationStatusFlow
+    override fun selectMapPoint(latitude: Double, longitude: Double) {
+        saveReverseGeocoded(
+            latitude = latitude,
+            longitude = longitude,
+            source = LocationSource.MAP,
+            accuracyMeters = null,
+            fineGranted = false,
+            nextCheckState = GpsCheckState.Idle,
+        )
+    }
 
-    override fun setLocationStatus(locationStatus: LocationStatus) {
-        locationStatusFlow.value = locationStatus
+    override fun selectManualCoordinates(latitude: Double, longitude: Double) {
+        saveReverseGeocoded(
+            latitude = latitude,
+            longitude = longitude,
+            source = LocationSource.MANUAL,
+            accuracyMeters = null,
+            fineGranted = false,
+            nextCheckState = GpsCheckState.Idle,
+        )
+    }
+
+    fun applyGpsFix(
+        latitude: Double,
+        longitude: Double,
+        accuracyMeters: Float?,
+        fineGranted: Boolean,
+        stillRefining: Boolean = false,
+    ) {
+        gpsRefreshInProgressFlow.value = stillRefining
+        saveReverseGeocoded(
+            latitude = latitude,
+            longitude = longitude,
+            source = LocationSource.GPS,
+            accuracyMeters = accuracyMeters,
+            fineGranted = fineGranted,
+            nextCheckState = GpsCheckState.Matching,
+        )
+    }
+
+    /**
+     * Compares a silent background GPS fix against [savedLocationFlow] without overwriting it. Flags
+     * [GpsCheckState.Discordant] when distance `≥ 10 km` (above accuracy guard) or `|Δqibla| ≥ 1°` (with `< 0.5°`
+     * angular uncertainty).
+     */
+    fun onSilentGpsFix(
+        latitude: Double,
+        longitude: Double,
+        accuracyMeters: Float?,
+        fineGranted: Boolean,
+    ) {
+        val current = savedLocationFlow.value ?: return
+        when (
+            val eval =
+                GpsDriftDetector.evaluate(current.latitude, current.longitude, latitude, longitude, accuracyMeters)
+        ) {
+            DriftEvaluation.Matching -> gpsCheckStateFlow.value = GpsCheckState.Matching
+            is DriftEvaluation.Discordant ->
+                gpsCheckStateFlow.value =
+                    GpsCheckState.Discordant(
+                        candidate =
+                            GpsCandidateFix(
+                                latitude = latitude,
+                                longitude = longitude,
+                                accuracyMeters = accuracyMeters,
+                                fineGranted = fineGranted,
+                                capturedAtMillis = clockMillis(),
+                            ),
+                        distanceKm = eval.distanceKm,
+                        qiblaDeltaDegrees = eval.qiblaDeltaDegrees,
+                    )
+            DriftEvaluation.Inconclusive -> {
+                if (gpsCheckStateFlow.value == GpsCheckState.Loading) {
+                    gpsCheckStateFlow.value = GpsCheckState.Idle
+                }
+            }
+        }
+    }
+
+    /**
+     * Applies the cached discordant GPS fix immediately if it was captured less than 60 s ago. Returns `false` if a
+     * fresh GPS fix should be requested instead.
+     */
+    fun applyCachedDiscordantFixIfFresh(): Boolean {
+        val state = gpsCheckStateFlow.value as? GpsCheckState.Discordant ?: return false
+        if (clockMillis() - state.candidate.capturedAtMillis > CACHED_DISCORDANT_MAX_AGE_MILLIS) {
+            return false
+        }
+        applyGpsFix(
+            latitude = state.candidate.latitude,
+            longitude = state.candidate.longitude,
+            accuracyMeters = state.candidate.accuracyMeters,
+            fineGranted = state.candidate.fineGranted,
+        )
+        return true
+    }
+
+    fun setGpsLoading(explicit: Boolean) {
+        if (explicit) {
+            gpsRefreshInProgressFlow.value = true
+        }
+        if (gpsCheckStateFlow.value !is GpsCheckState.Discordant) {
+            gpsCheckStateFlow.value = GpsCheckState.Loading
+        }
+    }
+
+    fun onExplicitGpsFailure() {
+        gpsRefreshInProgressFlow.value = false
+        gpsCheckStateFlow.value = if (savedLocationFlow.value != null) GpsCheckState.Error else GpsCheckState.Idle
+    }
+
+    fun onSilentGpsFinishedWithoutFix() {
+        gpsRefreshInProgressFlow.value = false
+        if (gpsCheckStateFlow.value == GpsCheckState.Loading) {
+            gpsCheckStateFlow.value = GpsCheckState.Idle
+        }
+    }
+
+    fun stopGpsRefreshIndicator() {
+        gpsRefreshInProgressFlow.value = false
+    }
+
+    override fun clearSavedLocation() {
+        savedLocationFlow.value = null
+        gpsCheckStateFlow.value = GpsCheckState.Idle
+        gpsRefreshInProgressFlow.value = false
+        viewModelScope.launch {
+            locationRepository.clearSavedLocation()
+        }
+    }
+
+    fun clearGeoSearchCache() {
+        geoRepository.clearSearchCache()
+    }
+
+    private fun saveReverseGeocoded(
+        latitude: Double,
+        longitude: Double,
+        source: LocationSource,
+        accuracyMeters: Float?,
+        fineGranted: Boolean,
+        nextCheckState: GpsCheckState,
+    ) {
+        val isPrecise = SavedLocation.computeIsPreciseGps(source, fineGranted, accuracyMeters)
+        viewModelScope.launch {
+            val geo = geoRepository.reverseGeocode(latitude, longitude)
+            val saved =
+                SavedLocation(
+                    latitude = latitude,
+                    longitude = longitude,
+                    cityName = geo.cityName,
+                    countryCode = geo.countryCode,
+                    offsetKm = geo.offsetKm,
+                    source = source,
+                    accuracyMeters = accuracyMeters,
+                    isPreciseGps = isPrecise,
+                )
+            savedLocationFlow.value = saved
+            gpsCheckStateFlow.value = nextCheckState
+            locationRepository.setSavedLocation(saved)
+        }
+    }
+
+    private fun persistLocationImmediately(saved: SavedLocation, nextCheckState: GpsCheckState) {
+        savedLocationFlow.value = saved
+        gpsCheckStateFlow.value = nextCheckState
+        gpsRefreshInProgressFlow.value = false
+        viewModelScope.launch {
+            locationRepository.setSavedLocation(saved)
+        }
     }
 }
 
 private class RotationInput(
     val rotationMatrix: FloatArray?,
     val trueNorth: Boolean,
-    val location: Location?,
+    val location: SavedLocation?,
     val sightingModeEnabled: Boolean,
 )
 
 class ComposeCompassViewModel(
     val compassReading: CompassReading = CompassReading.INITIAL,
     val sensorAccuracy: SensorAccuracy = SensorAccuracy.UNKNOWN,
-    val trueNorth: Boolean = false,
+    val trueNorth: Boolean = true,
     val hapticFeedback: Boolean = true,
-    val screenOrientationLocked: Boolean = true,
+    val screenOrientationLocked: Boolean = false,
     val sightingMode: Boolean = true,
     val autoShowSensorStatusDialogEnabled: Boolean = true,
     val showMagneticFieldStrength: Boolean = false,
     val magneticFieldStrength: Float? = null,
     val expectedMagneticFieldStrength: Float? = null,
-    val location: Location? = Location(""),
-    val locationStatus: LocationStatus = LocationStatus.NOT_PRESENT,
+    val savedLocation: SavedLocation? = null,
+    val qiblaReading: QiblaReading? = savedLocation?.let { loc ->
+        val info = QiblaCalculator.calculate(loc.latitude, loc.longitude)
+        val active =
+            if (compassReading.regime == CompassRegime.SIGHTING) {
+                compassReading.sightingBearing
+            } else {
+                compassReading.azimuth
+            }
+        val delta = QiblaCalculator.signedDelta(active.degrees - info.trueAzimuth.degrees)
+        QiblaReading(
+            trueAzimuth = info.trueAzimuth,
+            dialAzimuth = Azimuth(info.trueAzimuth.degrees),
+            distanceMeters = info.distanceMeters,
+            isAtKaaba = info.isAtKaaba,
+            isNearMeccaWithoutPreciseGps =
+                !info.isAtKaaba && info.distanceMeters < QiblaCalculator.NEAR_MECCA_WARNING_METERS && !loc.isPreciseGps,
+            alignmentDeltaDegrees = delta,
+            isAligned = !info.isAtKaaba && abs(delta) <= QiblaCalculator.ALIGNMENT_ENTER_DEGREES,
+        )
+    },
+    val gpsCheckState: GpsCheckState = GpsCheckState.Idle,
+    val gpsRefreshInProgress: Boolean = false,
 ) : ICompassViewModel {
     override fun getCompassReadingFlow() = MutableStateFlow(compassReading)
 
@@ -386,11 +655,21 @@ class ComposeCompassViewModel(
 
     override fun getExpectedMagneticFieldStrengthFlow() = MutableStateFlow(expectedMagneticFieldStrength)
 
-    override fun getLocationFlow() = MutableStateFlow(location)
+    override fun getSavedLocationFlow() = MutableStateFlow(savedLocation)
 
-    override fun setLocation(location: Location?) = Unit
+    override fun getLocationLoadedFlow() = MutableStateFlow(true)
 
-    override fun getLocationStatusFlow() = MutableStateFlow(locationStatus)
+    override fun getQiblaReadingFlow() = MutableStateFlow(qiblaReading)
 
-    override fun setLocationStatus(locationStatus: LocationStatus) = Unit
+    override fun getGpsCheckStateFlow() = MutableStateFlow(gpsCheckState)
+
+    override fun getGpsRefreshInProgressFlow() = MutableStateFlow(gpsRefreshInProgress)
+
+    override fun selectCity(city: CitySearchResult) = Unit
+
+    override fun selectMapPoint(latitude: Double, longitude: Double) = Unit
+
+    override fun selectManualCoordinates(latitude: Double, longitude: Double) = Unit
+
+    override fun clearSavedLocation() = Unit
 }

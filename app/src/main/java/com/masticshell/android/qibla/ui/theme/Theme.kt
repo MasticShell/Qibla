@@ -30,8 +30,10 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -287,6 +289,38 @@ val unspecified_scheme =
         Color.Unspecified,
     )
 
+@Immutable
+data class QiblaSemanticColors(
+    val aligned: Color,
+    val alignedContainer: Color,
+    val onAlignedContainer: Color,
+    val warning: Color,
+    val warningContainer: Color,
+    val onWarningContainer: Color,
+)
+
+private val lightQiblaSemanticColors =
+    QiblaSemanticColors(
+        aligned = qiblaAlignedLight,
+        alignedContainer = qiblaAlignedContainerLight,
+        onAlignedContainer = onQiblaAlignedContainerLight,
+        warning = locationWarningLight,
+        warningContainer = locationWarningContainerLight,
+        onWarningContainer = onLocationWarningContainerLight,
+    )
+
+private val darkQiblaSemanticColors =
+    QiblaSemanticColors(
+        aligned = qiblaAlignedDark,
+        alignedContainer = qiblaAlignedContainerDark,
+        onAlignedContainer = onQiblaAlignedContainerDark,
+        warning = locationWarningDark,
+        warningContainer = locationWarningContainerDark,
+        onWarningContainer = onLocationWarningContainerDark,
+    )
+
+val LocalQiblaSemanticColors = staticCompositionLocalOf { lightQiblaSemanticColors }
+
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -304,6 +338,8 @@ fun AppTheme(
             else -> lightScheme
         }
 
+    val semanticColors = if (darkTheme) darkQiblaSemanticColors else lightQiblaSemanticColors
+
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -314,10 +350,12 @@ fun AppTheme(
         }
     }
 
-    MaterialExpressiveTheme(
-        colorScheme = colorScheme,
-        motionScheme = MotionScheme.expressive(),
-        typography = AppTypography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalQiblaSemanticColors provides semanticColors) {
+        MaterialExpressiveTheme(
+            colorScheme = colorScheme,
+            motionScheme = MotionScheme.expressive(),
+            typography = AppTypography,
+            content = content,
+        )
+    }
 }

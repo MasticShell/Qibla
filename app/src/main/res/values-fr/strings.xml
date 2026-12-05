@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Position indisponible. Affichage du nord magnétique à la place.</string>
     <string name="location_reload">Actualiser la position</string>
     <string name="access_location_permission_rationale_title">Accès à la position nécessaire</string>
-    <string name="access_location_permission_rationale_message">Pour indiquer le nord géographique, cette application a besoin de votre position afin de calculer la déclinaison magnétique.</string>
+    <string name="access_location_permission_rationale_message">Pour trouver automatiquement la direction de la Qibla et corriger la déclinaison magnétique, cette application peut utiliser votre position (approximative ou précise).</string>
     <string name="access_location_permission_denied">Autorisation de localisation refusée. Affichage du nord magnétique à la place.</string>
     <string name="settings">Paramètres</string>
     <string name="true_north">Nord géographique</string>
-    <string name="true_north_summary">Corrige la déclinaison magnétique à partir de votre position.</string>
+    <string name="true_north_summary">Corrige la déclinaison magnétique sur le cadran à partir de votre position.</string>
+    <string name="true_north_unavailable">Indisponible sans position — nord magnétique affiché.</string>
+    <string name="true_north_info_title">Nord géographique</string>
+    <string name="true_north_info_content_description">À propos du nord géographique</string>
+    <string name="true_north_info_message">Le nord géographique corrige hors ligne l\'écart du nord magnétique dès qu\'une position est définie (GPS, ville ou carte). Lorsqu\'il est indisponible, la boussole repose sur le nord magnétique, ce qui peut fausser la direction de plusieurs degrés selon la région du monde.</string>
     <string name="haptic_feedback">Retour haptique</string>
-    <string name="haptic_feedback_summary">La boussole vibre lorsque la direction change.</string>
+    <string name="haptic_feedback_summary">Vibre doucement lors de l\'alignement à ±2° de la Qibla.</string>
     <string name="sighting_mode">Mode visée</string>
     <string name="sighting_mode_summary">Passe à une bande de visée lorsque le téléphone est tenu à la verticale.</string>
     <string name="sensor_status_warnings">Avertissements de précision du capteur</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Sombre</string>
     <string name="about">À propos</string>
     <string name="author">Auteur</string>
+    <string name="based_on">Basé sur</string>
     <string name="license">Licence</string>
     <string name="third_party_licenses">Licences tierces</string>
-    <string name="third_party_licenses_summary">Licences des bibliothèques open source utilisées dans cette application.</string>
+    <string name="third_party_licenses_summary">Licences des bibliothèques open source et bases de données utilisées.</string>
     <string name="source_code">Code source</string>
     <string name="version">Version</string>
     <string name="error_message">Une erreur s\'est produite.\nMessage : %1$s\nDétails : %2$s</string>
     <string name="error">Erreur</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Non merci</string>
+    <string name="set_location_for_qibla">Définir ma position pour trouver la Qibla</string>
+    <string name="choose_location">Choisir la position</string>
+    <string name="use_my_gps">Utiliser ma position GPS</string>
+    <string name="location_tab_search">Rechercher</string>
+    <string name="location_tab_map">Carte</string>
+    <string name="search_city_hint">Rechercher une ville (50+ langues)…</string>
+    <string name="search_no_results">Aucun lieu trouvé</string>
+    <string name="search_type_to_start">Saisissez un nom de ville ou de village (hors ligne)</string>
+    <string name="clear_search">Effacer la recherche</string>
+    <string name="map_tap_hint">Touchez la carte pour placer votre position</string>
+    <string name="map_confirm_location">Confirmer</string>
+    <string name="map_zoom_in">Zoomer</string>
+    <string name="map_zoom_out">Dézoomer</string>
+    <string name="map_reset_view">Réinitialiser la vue</string>
+    <string name="manual_coordinates">Coordonnées manuelles</string>
+    <string name="latitude_label">Latitude (−90 à 90)</string>
+    <string name="longitude_label">Longitude (−180 à 180)</string>
+    <string name="manual_coordinates_apply">Valider</string>
+    <string name="manual_coordinates_invalid">Entrez une latitude (−90 à 90) et une longitude (−180 à 180) valides</string>
+    <string name="clear_location">Effacer la position</string>
+    <string name="location_nearby_city">~%1$d\u00A0km de %2$s</string>
+    <string name="location_refresh_gps">Actualiser la position GPS</string>
+    <string name="location_discordant_description">La position enregistrée diffère du GPS actuel</string>
+    <string name="location_gps_failed">Impossible d\'obtenir le GPS. Vérifiez que la localisation est activée ou choisissez une ville.</string>
+    <string name="qibla_at_kaaba">Vous êtes à la Kaaba</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Qibla %1$s, distance %2$s</string>
+    <string name="qibla_aligned_description">Aligné sur la Qibla</string>
+    <string name="near_mecca_approx_warning">À moins de 50\u00A0km de La Mecque, une position approximative réduit la précision de la Qibla.</string>
+    <string name="enable_precise_location">GPS précis</string>
 </resources>
