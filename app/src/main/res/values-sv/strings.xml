@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Platsen är inte tillgänglig. Visar magnetiska norr istället.</string>
     <string name="location_reload">Läs in plats på nytt</string>
     <string name="access_location_permission_rationale_title">Platsåtkomst krävs</string>
-    <string name="access_location_permission_rationale_message">För att peka mot sann nord behöver appen din plats för att beräkna den magnetiska deklinationen.</string>
+    <string name="access_location_permission_rationale_message">För att hitta riktningen mot Qibla automatiskt och korrigera för magnetisk deklination kan appen använda enhetens plats (ungefärlig eller exakt).</string>
     <string name="access_location_permission_denied">Platsbehörighet nekades. Visar magnetiska norr istället.</string>
     <string name="settings">Inställningar</string>
-    <string name="true_north">Sann norr</string>
-    <string name="true_north_summary">Korrigerar för magnetisk deklination med hjälp av din plats.</string>
+    <string name="true_north">Geografisk nord</string>
+    <string name="true_north_summary">Justerar kompasskivan för magnetisk deklination med hjälp av din sparade plats.</string>
+    <string name="true_north_unavailable">Ej tillgängligt utan plats — visar magnetisk nord.</string>
+    <string name="true_north_info_title">Geografisk nord</string>
+    <string name="true_north_info_content_description">Om geografisk nord</string>
+    <string name="true_north_info_message">Geografisk (sann) nord korrigerar skillnaden mot magnetisk nord offline så snart en plats har angetts (GPS, stad eller karta). När den inte är tillgänglig använder kompassen magnetisk nord, vilket kan avvika flera grader beroende på region.</string>
     <string name="haptic_feedback">Haptisk återkoppling</string>
-    <string name="haptic_feedback_summary">Vibrerar när riktningen ändras.</string>
+    <string name="haptic_feedback_summary">Vibrerar lätt när enheten är inriktad inom 2° från Qibla.</string>
     <string name="sighting_mode">Siktesläge</string>
     <string name="sighting_mode_summary">Växlar till en siktremsa när telefonen hålls upprätt.</string>
     <string name="sensor_status_warnings">Varningar om sensornoggrannhet</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Mörk</string>
     <string name="about">Om</string>
     <string name="author">Upphovsperson</string>
+    <string name="based_on">Baserad på</string>
     <string name="license">Licens</string>
     <string name="third_party_licenses">Tredjepartslicenser</string>
-    <string name="third_party_licenses_summary">Licenser för de öppen källkod-bibliotek som används i appen.</string>
+    <string name="third_party_licenses_summary">Licenser för de bibliotek och datamängder med öppen källkod som används i appen.</string>
     <string name="source_code">Källkod</string>
     <string name="version">Version</string>
     <string name="error_message">Ett fel uppstod.\nMeddelande: %1$s\nDetaljer: %2$s</string>
     <string name="error">Fel</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Nej tack</string>
+    <string name="set_location_for_qibla">Ange min plats för att hitta Qibla</string>
+    <string name="choose_location">Välj plats</string>
+    <string name="use_my_gps">Använd min GPS-plats</string>
+    <string name="location_tab_search">Sök</string>
+    <string name="location_tab_map">Karta</string>
+    <string name="search_city_hint">Sök efter en stad (50+ språk)…</string>
+    <string name="search_no_results">Inga matchande platser hittades</string>
+    <string name="search_type_to_start">Skriv namnet på en stad eller ort för att söka offline</string>
+    <string name="clear_search">Rensa sökning</string>
+    <string name="map_tap_hint">Tryck på kartan för att placera din plats</string>
+    <string name="map_confirm_location">Bekräfta</string>
+    <string name="map_zoom_in">Zooma in</string>
+    <string name="map_zoom_out">Zooma ut</string>
+    <string name="map_reset_view">Återställ kartvyn</string>
+    <string name="manual_coordinates">Manuella koordinater</string>
+    <string name="latitude_label">Latitud (−90 till 90)</string>
+    <string name="longitude_label">Longitud (−180 till 180)</string>
+    <string name="manual_coordinates_apply">Använd</string>
+    <string name="manual_coordinates_invalid">Ange giltig latitud (−90 till 90) och longitud (−180 till 180)</string>
+    <string name="clear_location">Rensa plats</string>
+    <string name="location_nearby_city">~%1$d\u00A0km från %2$s</string>
+    <string name="location_refresh_gps">Uppdatera GPS-plats</string>
+    <string name="location_discordant_description">Sparad plats skiljer sig från nuvarande GPS</string>
+    <string name="location_gps_failed">Kunde inte hämta GPS-position. Kontrollera att platstjänster är aktiverade eller välj en stad.</string>
+    <string name="qibla_at_kaaba">Du är vid Kaba</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Qibla %1$s, avstånd %2$s</string>
+    <string name="qibla_aligned_description">Inriktad mot Qibla</string>
+    <string name="near_mecca_approx_warning">Inom 50\u00A0km från Mecka minskar ungefärlig plats noggrannheten för Qibla.</string>
+    <string name="enable_precise_location">Exakt GPS</string>
 </resources>

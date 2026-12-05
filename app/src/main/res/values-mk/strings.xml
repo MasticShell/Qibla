@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Локацијата не е достапна. Наместо тоа, се прикажува магнетен север.</string>
     <string name="location_reload">Повторно вчитајте ја локацијата</string>
     <string name="access_location_permission_rationale_title">Потребен е пристап до локацијата</string>
-    <string name="access_location_permission_rationale_message">За да покаже вистински север, апликацијава треба вашата локација за да ја пресмета магнетната деклинација.</string>
+    <string name="access_location_permission_rationale_message">За автоматски да го пронајде правецот на Киблата и да ја коригира магнетната деклинација, оваа апликација може да ја користи локацијата на вашиот уред (приближна или прецизна).</string>
     <string name="access_location_permission_denied">Пристапот до локацијата е одбиен. Наместо тоа, се прикажува магнетен север.</string>
     <string name="settings">Поставки</string>
-    <string name="true_north">Вистински север</string>
-    <string name="true_north_summary">Ја коригира магнетната деклинација користејќи ја вашата локација.</string>
+    <string name="true_north">Географски север</string>
+    <string name="true_north_summary">Го приспособува бројчаникот на компасот за магнетната деклинација користејќи ја вашата зачувана локација.</string>
+    <string name="true_north_unavailable">Недостапно без локација — се прикажува магнетен север.</string>
+    <string name="true_north_info_title">Географски север</string>
+    <string name="true_north_info_content_description">За географскиот север</string>
+    <string name="true_north_info_message">Вистинскиот (географски) север ја коригира разликата од магнетниот север офлајн штом ќе се постави локација (GPS, град или карта). Кога не е достапен, компасот се потпира на магнетниот север, што може да го измести отчитувањето за неколку степени во зависност од регионот.</string>
     <string name="haptic_feedback">Вибрации</string>
-    <string name="haptic_feedback_summary">Компасот вибрира кога правецот се менува.</string>
+    <string name="haptic_feedback_summary">Нежно вибрира кога сте порамнети во опсег од 2° од Киблата.</string>
     <string name="sighting_mode">Режим на нишанење</string>
     <string name="sighting_mode_summary">Се префрла на лента за нишанење кога телефонот се држи исправено.</string>
     <string name="sensor_status_warnings">Предупредувања за точност на сензорот</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Темна</string>
     <string name="about">За апликацијата</string>
     <string name="author">Автор</string>
+    <string name="based_on">Засновано на</string>
     <string name="license">Лиценца</string>
     <string name="third_party_licenses">Лиценци од трети лица</string>
-    <string name="third_party_licenses_summary">Лиценци на библиотеките со отворен код користени во оваа апликација.</string>
+    <string name="third_party_licenses_summary">Лиценци на библиотеките со отворен код и збирките податоци користени во оваа апликација.</string>
     <string name="source_code">Изворен код</string>
     <string name="version">Верзија</string>
     <string name="error_message">Се случи грешка.\nПорака: %1$s\nДетали: %2$s</string>
     <string name="error">Грешка</string>
     <string name="ok">Во ред</string>
     <string name="no_thanks">Не, благодарам</string>
+    <string name="set_location_for_qibla">Поставете локација за да ја најдете Киблата</string>
+    <string name="choose_location">Изберете локација</string>
+    <string name="use_my_gps">Користи ја мојата GPS-локација</string>
+    <string name="location_tab_search">Пребарај</string>
+    <string name="location_tab_map">Карта</string>
+    <string name="search_city_hint">Пребарајте град (50+ јазици)…</string>
+    <string name="search_no_results">Не се пронајдени соодветни места</string>
+    <string name="search_type_to_start">Внесете име на град или село за офлајн пребарување</string>
+    <string name="clear_search">Исчисти пребарување</string>
+    <string name="map_tap_hint">Допрете на картата за да ја поставите вашата локација</string>
+    <string name="map_confirm_location">Потврди</string>
+    <string name="map_zoom_in">Зголеми</string>
+    <string name="map_zoom_out">Намали</string>
+    <string name="map_reset_view">Ресетирај го приказот на картата</string>
+    <string name="manual_coordinates">Рачни координати</string>
+    <string name="latitude_label">Географска ширина (−90 до 90)</string>
+    <string name="longitude_label">Географска должина (−180 до 180)</string>
+    <string name="manual_coordinates_apply">Примени</string>
+    <string name="manual_coordinates_invalid">Внесете валидна географска ширина (−90 до 90) и должина (−180 до 180)</string>
+    <string name="clear_location">Исчисти локација</string>
+    <string name="location_nearby_city">~%1$d\u00A0км од %2$s</string>
+    <string name="location_refresh_gps">Освежи GPS-локација</string>
+    <string name="location_discordant_description">Зачуваната локација се разликува од тековниот GPS</string>
+    <string name="location_gps_failed">Не може да се добие GPS-сигнал. Проверете дали локацијата е вклучена или изберете град.</string>
+    <string name="qibla_at_kaaba">Се наоѓате кај Ќабата</string>
+    <string name="qibla_distance_km">%1$s\u00A0км</string>
+    <string name="qibla_distance_m">%1$s\u00A0м</string>
+    <string name="qibla_readout_content_description">Кибла %1$s, растојание %2$s</string>
+    <string name="qibla_aligned_description">Порамнето со Киблата</string>
+    <string name="near_mecca_approx_warning">Во радиус од 50\u00A0км од Мека, приближната локација ја намалува точноста на Киблата.</string>
+    <string name="enable_precise_location">Прецизен GPS</string>
 </resources>

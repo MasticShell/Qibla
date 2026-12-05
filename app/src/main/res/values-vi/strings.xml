@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Không có vị trí. Đang hiển thị hướng bắc từ thay thế.</string>
     <string name="location_reload">Tải lại vị trí</string>
     <string name="access_location_permission_rationale_title">Cần quyền truy cập vị trí</string>
-    <string name="access_location_permission_rationale_message">Để chỉ hướng bắc thực, ứng dụng cần vị trí của bạn để tính độ lệch từ.</string>
+    <string name="access_location_permission_rationale_message">Để tự động tìm hướng Qibla và hiệu chỉnh độ lệch từ, ứng dụng này có thể sử dụng vị trí thiết bị của bạn (gần đúng hoặc chính xác).</string>
     <string name="access_location_permission_denied">Quyền truy cập vị trí bị từ chối. Đang hiển thị hướng bắc từ thay thế.</string>
     <string name="settings">Cài đặt</string>
-    <string name="true_north">Bắc thực</string>
-    <string name="true_north_summary">Hiệu chỉnh độ lệch từ bằng vị trí của bạn.</string>
+    <string name="true_north">Hướng Bắc địa lý</string>
+    <string name="true_north_summary">Điều chỉnh mặt la bàn theo độ lệch từ bằng vị trí đã lưu của bạn.</string>
+    <string name="true_north_unavailable">Không khả dụng khi chưa có vị trí — đang hiển thị hướng Bắc từ.</string>
+    <string name="true_north_info_title">Hướng Bắc địa lý</string>
+    <string name="true_north_info_content_description">Giới thiệu về hướng Bắc địa lý</string>
+    <string name="true_north_info_message">Hướng Bắc thực (địa lý) hiệu chỉnh ngoại tuyến sai lệch so với hướng Bắc từ ngay khi bạn đặt vị trí (GPS, thành phố hoặc bản đồ). Khi không khả dụng, la bàn sẽ dựa vào hướng Bắc từ, có thể làm lệch kết quả vài độ tùy theo khu vực.</string>
     <string name="haptic_feedback">Phản hồi rung</string>
-    <string name="haptic_feedback_summary">Rung khi hướng thay đổi.</string>
+    <string name="haptic_feedback_summary">Rung nhẹ khi thẳng hàng trong phạm vi 2° so với hướng Qibla.</string>
     <string name="sighting_mode">Chế độ ngắm</string>
     <string name="sighting_mode_summary">Chuyển sang thanh ngắm khi điện thoại được cầm thẳng đứng.</string>
     <string name="sensor_status_warnings">Cảnh báo độ chính xác cảm biến</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Tối</string>
     <string name="about">Giới thiệu</string>
     <string name="author">Tác giả</string>
+    <string name="based_on">Dựa trên</string>
     <string name="license">Giấy phép</string>
     <string name="third_party_licenses">Giấy phép bên thứ ba</string>
-    <string name="third_party_licenses_summary">Giấy phép của các thư viện mã nguồn mở được sử dụng trong ứng dụng này.</string>
+    <string name="third_party_licenses_summary">Giấy phép của các thư viện mã nguồn mở và bộ dữ liệu được sử dụng trong ứng dụng này.</string>
     <string name="source_code">Mã nguồn</string>
     <string name="version">Phiên bản</string>
     <string name="error_message">Đã xảy ra lỗi.\nThông báo: %1$s\nChi tiết: %2$s</string>
     <string name="error">Lỗi</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Không, cảm ơn</string>
+    <string name="set_location_for_qibla">Đặt vị trí của tôi để tìm hướng Qibla</string>
+    <string name="choose_location">Chọn vị trí</string>
+    <string name="use_my_gps">Dùng vị trí GPS của tôi</string>
+    <string name="location_tab_search">Tìm kiếm</string>
+    <string name="location_tab_map">Bản đồ</string>
+    <string name="search_city_hint">Tìm thành phố (50+ ngôn ngữ)…</string>
+    <string name="search_no_results">Không tìm thấy địa điểm phù hợp</string>
+    <string name="search_type_to_start">Nhập tên thành phố hoặc làng xã để tìm ngoại tuyến</string>
+    <string name="clear_search">Xóa tìm kiếm</string>
+    <string name="map_tap_hint">Chạm vào bản đồ để đặt vị trí của bạn</string>
+    <string name="map_confirm_location">Xác nhận</string>
+    <string name="map_zoom_in">Phóng to</string>
+    <string name="map_zoom_out">Thu nhỏ</string>
+    <string name="map_reset_view">Đặt lại góc nhìn bản đồ</string>
+    <string name="manual_coordinates">Tọa độ thủ công</string>
+    <string name="latitude_label">Vĩ độ (−90 đến 90)</string>
+    <string name="longitude_label">Kinh độ (−180 đến 180)</string>
+    <string name="manual_coordinates_apply">Áp dụng</string>
+    <string name="manual_coordinates_invalid">Nhập vĩ độ (−90 đến 90) và kinh độ (−180 đến 180) hợp lệ</string>
+    <string name="clear_location">Xóa vị trí</string>
+    <string name="location_nearby_city">Cách %2$s ~%1$d\u00A0km</string>
+    <string name="location_refresh_gps">Làm mới vị trí GPS</string>
+    <string name="location_discordant_description">Vị trí đã lưu khác với GPS hiện tại</string>
+    <string name="location_gps_failed">Không thể lấy tín hiệu GPS. Hãy kiểm tra xem đã bật vị trí chưa hoặc chọn một thành phố.</string>
+    <string name="qibla_at_kaaba">Bạn đang ở Kaaba</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Qibla %1$s, khoảng cách %2$s</string>
+    <string name="qibla_aligned_description">Đã thẳng hàng với Qibla</string>
+    <string name="near_mecca_approx_warning">Trong phạm vi 50\u00A0km quanh Mecca, vị trí gần đúng sẽ làm giảm độ chính xác của hướng Qibla.</string>
+    <string name="enable_precise_location">GPS chính xác</string>
 </resources>

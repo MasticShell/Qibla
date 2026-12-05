@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">位置資訊無法使用，將顯示磁北。</string>
     <string name="location_reload">重新載入位置資訊</string>
     <string name="access_location_permission_rationale_title">需要位置權限</string>
-    <string name="access_location_permission_rationale_message">為了指向正北，本應用程式需要使用您的位置來計算磁偏角。</string>
+    <string name="access_location_permission_rationale_message">為了自動尋找朝拜方向並修正磁偏角，本應用程式可以使用您的裝置位置（約略或精確位置）。</string>
     <string name="access_location_permission_denied">位置權限遭拒，將顯示磁北。</string>
     <string name="settings">設定</string>
     <string name="true_north">正北</string>
-    <string name="true_north_summary">使用您的位置修正磁偏角。</string>
+    <string name="true_north_summary">使用已儲存的位置修正指南針錶盤的磁偏角。</string>
+    <string name="true_north_unavailable">無位置資訊時無法使用 — 正在顯示磁北。</string>
+    <string name="true_north_info_title">正北</string>
+    <string name="true_north_info_content_description">關於正北</string>
+    <string name="true_north_info_message">設定位置（GPS、城市或地圖）後，正北（地理北）會立即離線修正與磁北的偏差。無法使用時，指南針將依賴磁北，讀數可能視乎地區而偏移數度。</string>
     <string name="haptic_feedback">觸覺回饋</string>
-    <string name="haptic_feedback_summary">方向改變時震動。</string>
+    <string name="haptic_feedback_summary">與朝拜方向對齊在 2° 以內時輕微震動。</string>
     <string name="sighting_mode">瞄準模式</string>
     <string name="sighting_mode_summary">手機直立時會切換為瞄準條。</string>
     <string name="sensor_status_warnings">感應器精度警告</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">深色</string>
     <string name="about">關於</string>
     <string name="author">作者</string>
+    <string name="based_on">基於</string>
     <string name="license">授權條款</string>
     <string name="third_party_licenses">第三方授權</string>
-    <string name="third_party_licenses_summary">本應用程式所使用之開源程式庫的授權條款。</string>
+    <string name="third_party_licenses_summary">本應用程式所使用之開源程式庫及數據集的授權條款。</string>
     <string name="source_code">原始碼</string>
     <string name="version">版本</string>
     <string name="error_message">發生錯誤。\n訊息：%1$s\n詳情：%2$s</string>
     <string name="error">錯誤</string>
     <string name="ok">確定</string>
     <string name="no_thanks">不用了，謝謝</string>
+    <string name="set_location_for_qibla">設定我的位置以尋找朝拜方向</string>
+    <string name="choose_location">選擇位置</string>
+    <string name="use_my_gps">使用我的 GPS 位置</string>
+    <string name="location_tab_search">搜尋</string>
+    <string name="location_tab_map">地圖</string>
+    <string name="search_city_hint">搜尋城市（50+ 種語言）…</string>
+    <string name="search_no_results">找不到相符的地點</string>
+    <string name="search_type_to_start">輸入城市或村莊名稱以離線搜尋</string>
+    <string name="clear_search">清除搜尋</string>
+    <string name="map_tap_hint">點按地圖以放置您的位置</string>
+    <string name="map_confirm_location">確認</string>
+    <string name="map_zoom_in">放大</string>
+    <string name="map_zoom_out">縮小</string>
+    <string name="map_reset_view">重設地圖檢視</string>
+    <string name="manual_coordinates">手動輸入坐標</string>
+    <string name="latitude_label">緯度（−90 至 90）</string>
+    <string name="longitude_label">經度（−180 至 180）</string>
+    <string name="manual_coordinates_apply">套用</string>
+    <string name="manual_coordinates_invalid">請輸入有效的緯度（−90 至 90）及經度（−180 至 180）</string>
+    <string name="clear_location">清除位置</string>
+    <string name="location_nearby_city">距離 %2$s 約 %1$d\u00A0公里</string>
+    <string name="location_refresh_gps">重新整理 GPS 位置</string>
+    <string name="location_discordant_description">已儲存的位置與目前 GPS 不符</string>
+    <string name="location_gps_failed">無法取得 GPS 定位。請檢查是否已開啟定位服務，或選擇一個城市。</string>
+    <string name="qibla_at_kaaba">您正身處克爾白</string>
+    <string name="qibla_distance_km">%1$s\u00A0公里</string>
+    <string name="qibla_distance_m">%1$s\u00A0米</string>
+    <string name="qibla_readout_content_description">朝拜方向 %1$s，距離 %2$s</string>
+    <string name="qibla_aligned_description">已對準朝拜方向</string>
+    <string name="near_mecca_approx_warning">在距離麥加 50\u00A0公里範圍內，約略位置會降低朝拜方向的精度。</string>
+    <string name="enable_precise_location">精確 GPS</string>
 </resources>

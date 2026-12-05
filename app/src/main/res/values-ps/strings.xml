@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">موقعیت شتون نلري. پرځای یې مقناطیسي شمال ښودل کیږي.</string>
     <string name="location_reload">موقعیت بیا پورته کړئ</string>
     <string name="access_location_permission_rationale_title">د موقعیت لاسرسی ته اړتیا ده</string>
-    <string name="access_location_permission_rationale_message">د ریښتیني شمال ښودلو لپاره، دې اپلیکیشن ته ستاسو موقعیت اړین دی ترڅو مقناطیسي انحراف محاسبه کړي.</string>
+    <string name="access_location_permission_rationale_message">د قبلې د لوري په اتومات ډول موندلو او د مقناطیسي انحراف د سمولو لپاره، دا اپلیکیشن ستاسو د وسیلې موقعیت (تقریبي یا دقیق) کارولی شي.</string>
     <string name="access_location_permission_denied">د موقعیت اجازه رد شوه. پرځای یې مقناطیسي شمال ښودل کیږي.</string>
     <string name="settings">تنظیمات</string>
-    <string name="true_north">ریښتینی شمال</string>
-    <string name="true_north_summary">ستاسو د موقعیت په کارولو سره مقناطیسي انحراف اصلاح کوي.</string>
+    <string name="true_north">جغرافیایي شمال</string>
+    <string name="true_north_summary">ستاسو د خوندي شوي موقعیت په کارولو سره د قطب نما ډایل د مقناطیسي انحراف لپاره سموي.</string>
+    <string name="true_north_unavailable">له موقعیت پرته شتون نلري — مقناطیسي شمال ښودل کېږي.</string>
+    <string name="true_north_info_title">جغرافیایي شمال</string>
+    <string name="true_north_info_content_description">د جغرافیایي شمال په اړه</string>
+    <string name="true_north_info_message">ریښتینی (جغرافیایي) شمال د موقعیت له ټاکلو سملاسي وروسته (GPS، ښار یا نقشه) له مقناطیسي شمال سره توپیر په آفلاین ډول سموي. کله چې شتون ونلري، قطب نما پر مقناطیسي شمال تکیه کوي، چې د سیمې له مخې کولی شي لوری څو درجې بدل کړي.</string>
     <string name="haptic_feedback">د کمپن بیاغبرګون</string>
-    <string name="haptic_feedback_summary">کله چې لور بدلیږي نو کمپن کوي.</string>
+    <string name="haptic_feedback_summary">کله چې له قبلې سره تر 2° پورې برابر شي، په نرمۍ سره کمپن کوي.</string>
     <string name="sighting_mode">د نیغولو حالت</string>
     <string name="sighting_mode_summary">کله چې ټیلیفون په عمودي ډول ساتل کیږي، د نیغولو پټې ته اوړي.</string>
     <string name="sensor_status_warnings">د سینسور دقت خبرداری</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">تیاره</string>
     <string name="about">په اړه</string>
     <string name="author">لیکوال</string>
+    <string name="based_on">پر بنسټ</string>
     <string name="license">جواز</string>
     <string name="third_party_licenses">د دریمې ډلې جوازونه</string>
-    <string name="third_party_licenses_summary">په دې اپ کې کارول شوي خلاص سرچینې کتابتونونو جوازونه.</string>
+    <string name="third_party_licenses_summary">په دې اپ کې کارول شوي د خلاصې سرچینې کتابتونونو او ډېټاسیټونو جوازونه.</string>
     <string name="source_code">سرچینه کوډ</string>
     <string name="version">نسخه</string>
     <string name="error_message">یوه تېروتنه رامنځته شوه.\nپیغام: %1$s\nتفصیلات: %2$s</string>
     <string name="error">تېروتنه</string>
     <string name="ok">OK</string>
     <string name="no_thanks">نه مننه</string>
+    <string name="set_location_for_qibla">د قبلې موندلو لپاره خپل موقعیت وټاکئ</string>
+    <string name="choose_location">موقعیت غوره کړئ</string>
+    <string name="use_my_gps">زما د GPS موقعیت وکاروئ</string>
+    <string name="location_tab_search">لټون</string>
+    <string name="location_tab_map">نقشه</string>
+    <string name="search_city_hint">یو ښار ولټوئ (50+ ژبې)…</string>
+    <string name="search_no_results">هیڅ ورته ځای ونه موندل شو</string>
+    <string name="search_type_to_start">د آفلاین لټون لپاره د ښار یا کلي نوم ولیکئ</string>
+    <string name="clear_search">لټون پاک کړئ</string>
+    <string name="map_tap_hint">د خپل موقعیت ټاکلو لپاره پر نقشه ټک وکړئ</string>
+    <string name="map_confirm_location">تایید کړئ</string>
+    <string name="map_zoom_in">نږدې کول</string>
+    <string name="map_zoom_out">لرې کول</string>
+    <string name="map_reset_view">د نقشې لید بیا تنظیم کړئ</string>
+    <string name="manual_coordinates">لاسي مختصات</string>
+    <string name="latitude_label">عرض البلد (−90 تر 90)</string>
+    <string name="longitude_label">طول البلد (−180 تر 180)</string>
+    <string name="manual_coordinates_apply">پلي کول</string>
+    <string name="manual_coordinates_invalid">سم عرض البلد (−90 تر 90) او طول البلد (−180 تر 180) دننه کړئ</string>
+    <string name="clear_location">موقعیت پاک کړئ</string>
+    <string name="location_nearby_city">له %2$s څخه نږدې %1$d\u00A0کیلومتره</string>
+    <string name="location_refresh_gps">د GPS موقعیت تازه کړئ</string>
+    <string name="location_discordant_description">خوندي شوی موقعیت له اوسني GPS سره توپیر لري</string>
+    <string name="location_gps_failed">د GPS موقعیت ترلاسه نشو. وګورئ چې موقعیت فعال دی یا یو ښار غوره کړئ.</string>
+    <string name="qibla_at_kaaba">تاسو د کعبې شریفې ترڅنګ یاست</string>
+    <string name="qibla_distance_km">%1$s\u00A0کیلومتره</string>
+    <string name="qibla_distance_m">%1$s\u00A0متره</string>
+    <string name="qibla_readout_content_description">قبله %1$s، واټن %2$s</string>
+    <string name="qibla_aligned_description">له قبلې سره برابر</string>
+    <string name="near_mecca_approx_warning">له مکې مکرمې څخه په 50\u00A0کیلومتره کې، تقریبي موقعیت د قبلې دقت کموي.</string>
+    <string name="enable_precise_location">دقیق GPS</string>
 </resources>

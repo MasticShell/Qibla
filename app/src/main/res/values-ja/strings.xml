@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">位置情報を利用できません。代わりに磁北を表示します。</string>
     <string name="location_reload">位置情報を再取得</string>
     <string name="access_location_permission_rationale_title">位置情報へのアクセスが必要です</string>
-    <string name="access_location_permission_rationale_message">真北を示すために、このアプリは位置情報を使って磁気偏角を計算する必要があります。</string>
+    <string name="access_location_permission_rationale_message">キブラの方角を自動的に見つけて磁気偏角を補正するため、このアプリはデバイスの位置情報（おおよそまたは正確）を使用できます。</string>
     <string name="access_location_permission_denied">位置情報へのアクセスが拒否されました。代わりに磁北を表示します。</string>
     <string name="settings">設定</string>
     <string name="true_north">真北</string>
-    <string name="true_north_summary">位置情報を使って磁気偏角を補正します。</string>
+    <string name="true_north_summary">保存された位置情報を使ってコンパスの文字盤の磁気偏角を補正します。</string>
+    <string name="true_north_unavailable">位置情報がないため利用できません — 磁北を表示しています。</string>
+    <string name="true_north_info_title">真北</string>
+    <string name="true_north_info_content_description">真北について</string>
+    <string name="true_north_info_message">真北（地理上の北）は、位置情報（GPS、都市、または地図）を設定するとすぐにオフラインで磁北との差を補正します。利用できない場合、コンパスは磁北に基づくため、地域によっては数度ずれることがあります。</string>
     <string name="haptic_feedback">触覚フィードバック</string>
-    <string name="haptic_feedback_summary">方角が変わると振動します。</string>
+    <string name="haptic_feedback_summary">キブラとの誤差が2°以内に揃うと軽く振動します。</string>
     <string name="sighting_mode">照準モード</string>
     <string name="sighting_mode_summary">スマートフォンを縦に持つと照準ストリップに切り替わります。</string>
     <string name="sensor_status_warnings">センサー精度の警告</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">ダーク</string>
     <string name="about">アプリについて</string>
     <string name="author">作者</string>
+    <string name="based_on">派生元</string>
     <string name="license">ライセンス</string>
     <string name="third_party_licenses">サードパーティーライセンス</string>
-    <string name="third_party_licenses_summary">このアプリで使用しているオープンソースライブラリのライセンス。</string>
+    <string name="third_party_licenses_summary">このアプリで使用しているオープンソースライブラリおよびデータセットのライセンス。</string>
     <string name="source_code">ソースコード</string>
     <string name="version">バージョン</string>
     <string name="error_message">エラーが発生しました。\nメッセージ：%1$s\n詳細：%2$s</string>
     <string name="error">エラー</string>
     <string name="ok">OK</string>
     <string name="no_thanks">結構です</string>
+    <string name="set_location_for_qibla">キブラを見つけるために位置情報を設定</string>
+    <string name="choose_location">場所を選択</string>
+    <string name="use_my_gps">GPSの位置情報を使用</string>
+    <string name="location_tab_search">検索</string>
+    <string name="location_tab_map">地図</string>
+    <string name="search_city_hint">都市を検索（50以上の言語）…</string>
+    <string name="search_no_results">一致する場所が見つかりません</string>
+    <string name="search_type_to_start">都市や村の名前を入力してオフライン検索</string>
+    <string name="clear_search">検索をクリア</string>
+    <string name="map_tap_hint">地図をタップして現在地を設定</string>
+    <string name="map_confirm_location">確定</string>
+    <string name="map_zoom_in">拡大</string>
+    <string name="map_zoom_out">縮小</string>
+    <string name="map_reset_view">地図の表示をリセット</string>
+    <string name="manual_coordinates">座標を手動入力</string>
+    <string name="latitude_label">緯度（−90〜90）</string>
+    <string name="longitude_label">経度（−180〜180）</string>
+    <string name="manual_coordinates_apply">適用</string>
+    <string name="manual_coordinates_invalid">有効な緯度（−90〜90）と経度（−180〜180）を入力してください</string>
+    <string name="clear_location">位置情報をクリア</string>
+    <string name="location_nearby_city">%2$sから約%1$d\u00A0km</string>
+    <string name="location_refresh_gps">GPSの位置情報を更新</string>
+    <string name="location_discordant_description">保存された場所が現在のGPSと異なります</string>
+    <string name="location_gps_failed">GPSで測位できませんでした。位置情報がオンになっているか確認するか、都市を選択してください。</string>
+    <string name="qibla_at_kaaba">カアバ神殿にいます</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">キブラ %1$s、距離 %2$s</string>
+    <string name="qibla_aligned_description">キブラと一致しました</string>
+    <string name="near_mecca_approx_warning">メッカから50\u00A0km以内では、おおよその位置情報だとキブラの精度が低下します。</string>
+    <string name="enable_precise_location">正確なGPS</string>
 </resources>

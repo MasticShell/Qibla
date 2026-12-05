@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Местоположение недоступно. Будет показан магнитный север.</string>
     <string name="location_reload">Обновить местоположение</string>
     <string name="access_location_permission_rationale_title">Нужен доступ к местоположению</string>
-    <string name="access_location_permission_rationale_message">Чтобы показывать истинный север, приложению нужно ваше местоположение для расчёта магнитного склонения.</string>
+    <string name="access_location_permission_rationale_message">Чтобы автоматически находить направление Киблы и учитывать магнитное склонение, это приложение может использовать местоположение вашего устройства (приблизительное или точное).</string>
     <string name="access_location_permission_denied">Доступ к местоположению запрещён. Будет показан магнитный север.</string>
     <string name="settings">Настройки</string>
-    <string name="true_north">Истинный север</string>
-    <string name="true_north_summary">Учитывает магнитное склонение на основе вашего местоположения.</string>
+    <string name="true_north">Географический север</string>
+    <string name="true_north_summary">Корректирует шкалу компаса с учётом магнитного склонения по сохранённому местоположению.</string>
+    <string name="true_north_unavailable">Недоступен без местоположения — показан магнитный север.</string>
+    <string name="true_north_info_title">Географический север</string>
+    <string name="true_north_info_content_description">О географическом севере</string>
+    <string name="true_north_info_message">Географический (истинный) север офлайн компенсирует отличие от магнитного севера, как только задано местоположение (GPS, город или карта). Когда он недоступен, компас ориентируется на магнитный север, что может смещать показания на несколько градусов в зависимости от региона.</string>
     <string name="haptic_feedback">Тактильная обратная связь</string>
-    <string name="haptic_feedback_summary">Вибрация при смене направления.</string>
+    <string name="haptic_feedback_summary">Мягко вибрирует при наведении в пределах 2° от Киблы.</string>
     <string name="sighting_mode">Режим прицеливания</string>
     <string name="sighting_mode_summary">Переключается на полосу прицеливания, когда телефон держат вертикально.</string>
     <string name="sensor_status_warnings">Предупреждения о точности датчика</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Тёмная</string>
     <string name="about">О программе</string>
     <string name="author">Автор</string>
+    <string name="based_on">Основано на</string>
     <string name="license">Лицензия</string>
     <string name="third_party_licenses">Лицензии сторонних библиотек</string>
-    <string name="third_party_licenses_summary">Лицензии библиотек с открытым исходным кодом, использованных в этом приложении.</string>
+    <string name="third_party_licenses_summary">Лицензии библиотек с открытым исходным кодом и наборов данных, использованных в этом приложении.</string>
     <string name="source_code">Исходный код</string>
     <string name="version">Версия</string>
     <string name="error_message">Произошла ошибка.\nСообщение: %1$s\nПодробности: %2$s</string>
     <string name="error">Ошибка</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Нет, спасибо</string>
+    <string name="set_location_for_qibla">Указать местоположение для поиска Киблы</string>
+    <string name="choose_location">Выбрать местоположение</string>
+    <string name="use_my_gps">Использовать моё местоположение GPS</string>
+    <string name="location_tab_search">Поиск</string>
+    <string name="location_tab_map">Карта</string>
+    <string name="search_city_hint">Найти город (50+ языков)…</string>
+    <string name="search_no_results">Подходящие места не найдены</string>
+    <string name="search_type_to_start">Введите название города или села для поиска офлайн</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="map_tap_hint">Нажмите на карту, чтобы отметить местоположение</string>
+    <string name="map_confirm_location">Подтвердить</string>
+    <string name="map_zoom_in">Увеличить</string>
+    <string name="map_zoom_out">Уменьшить</string>
+    <string name="map_reset_view">Сбросить вид карты</string>
+    <string name="manual_coordinates">Координаты вручную</string>
+    <string name="latitude_label">Широта (от −90 до 90)</string>
+    <string name="longitude_label">Долгота (от −180 до 180)</string>
+    <string name="manual_coordinates_apply">Применить</string>
+    <string name="manual_coordinates_invalid">Введите корректные широту (от −90 до 90) и долготу (от −180 до 180)</string>
+    <string name="clear_location">Очистить местоположение</string>
+    <string name="location_nearby_city">~%1$d\u00A0км от: %2$s</string>
+    <string name="location_refresh_gps">Обновить местоположение GPS</string>
+    <string name="location_discordant_description">Сохранённое местоположение отличается от текущего GPS</string>
+    <string name="location_gps_failed">Не удалось получить координаты GPS. Проверьте, включена ли геолокация, или выберите город.</string>
+    <string name="qibla_at_kaaba">Вы у Каабы</string>
+    <string name="qibla_distance_km">%1$s\u00A0км</string>
+    <string name="qibla_distance_m">%1$s\u00A0м</string>
+    <string name="qibla_readout_content_description">Кибла %1$s, расстояние %2$s</string>
+    <string name="qibla_aligned_description">Направлено на Киблу</string>
+    <string name="near_mecca_approx_warning">В радиусе 50\u00A0км от Мекки приблизительное местоположение снижает точность определения Киблы.</string>
+    <string name="enable_precise_location">Точный GPS</string>
 </resources>

@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Konum kullanılamıyor. Bunun yerine manyetik kuzey gösteriliyor.</string>
     <string name="location_reload">Konumu yeniden yükle</string>
     <string name="access_location_permission_rationale_title">Konum erişimi gerekli</string>
-    <string name="access_location_permission_rationale_message">Gerçek kuzeyi gösterebilmek için bu uygulamanın manyetik sapmayı hesaplamak üzere konumunuza ihtiyacı var.</string>
+    <string name="access_location_permission_rationale_message">Kıble yönünü otomatik olarak bulmak ve manyetik sapmayı düzeltmek için bu uygulama cihazınızın konumunu (yaklaşık veya kesin) kullanabilir.</string>
     <string name="access_location_permission_denied">Konum izni reddedildi. Bunun yerine manyetik kuzey gösteriliyor.</string>
     <string name="settings">Ayarlar</string>
-    <string name="true_north">Gerçek kuzey</string>
-    <string name="true_north_summary">Konumunuzu kullanarak manyetik sapmayı düzeltir.</string>
+    <string name="true_north">Coğrafi kuzey</string>
+    <string name="true_north_summary">Kayıtlı konumunuzu kullanarak pusula kadranını manyetik sapmaya göre ayarlar.</string>
+    <string name="true_north_unavailable">Konum olmadan kullanılamaz — manyetik kuzey gösteriliyor.</string>
+    <string name="true_north_info_title">Coğrafi kuzey</string>
+    <string name="true_north_info_content_description">Coğrafi kuzey hakkında</string>
+    <string name="true_north_info_message">Gerçek (coğrafi) kuzey, bir konum ayarlandığında (GPS, şehir veya harita) manyetik kuzeyle arasındaki farkı çevrimdışı olarak düzeltir. Kullanılamadığında pusula manyetik kuzeye dayanır; bu da bölgeye bağlı olarak ölçümü birkaç derece kaydırabilir.</string>
     <string name="haptic_feedback">Dokunsal geribildirim</string>
-    <string name="haptic_feedback_summary">Yön değişince titreşir.</string>
+    <string name="haptic_feedback_summary">Kıbleye 2° aralığında hizalandığında hafifçe titreşir.</string>
     <string name="sighting_mode">Nişan alma modu</string>
     <string name="sighting_mode_summary">Telefon dikey tutulduğunda nişan alma şeridine geçer.</string>
     <string name="sensor_status_warnings">Sensör doğruluğu uyarıları</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Koyu</string>
     <string name="about">Hakkında</string>
     <string name="author">Yazar</string>
+    <string name="based_on">Temel alınan</string>
     <string name="license">Lisans</string>
     <string name="third_party_licenses">Üçüncü taraf lisansları</string>
-    <string name="third_party_licenses_summary">Bu uygulamada kullanılan açık kaynak kodlu kütüphanelerin lisansları.</string>
+    <string name="third_party_licenses_summary">Bu uygulamada kullanılan açık kaynak kodlu kütüphanelerin ve veri kümelerinin lisansları.</string>
     <string name="source_code">Kaynak kodu</string>
     <string name="version">Sürüm</string>
     <string name="error_message">Bir hata oluştu.\nMesaj: %1$s\nDetaylar: %2$s</string>
     <string name="error">Hata</string>
     <string name="ok">Tamam</string>
     <string name="no_thanks">Hayır, teşekkürler</string>
+    <string name="set_location_for_qibla">Kıbleyi bulmak için konumumu ayarla</string>
+    <string name="choose_location">Konum seç</string>
+    <string name="use_my_gps">GPS konumumu kullan</string>
+    <string name="location_tab_search">Ara</string>
+    <string name="location_tab_map">Harita</string>
+    <string name="search_city_hint">Şehir ara (50+ dil)…</string>
+    <string name="search_no_results">Eşleşen yer bulunamadı</string>
+    <string name="search_type_to_start">Çevrimdışı aramak için bir şehir veya köy adı yazın</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="map_tap_hint">Konumunuzu yerleştirmek için haritaya dokunun</string>
+    <string name="map_confirm_location">Onayla</string>
+    <string name="map_zoom_in">Yakınlaştır</string>
+    <string name="map_zoom_out">Uzaklaştır</string>
+    <string name="map_reset_view">Harita görünümünü sıfırla</string>
+    <string name="manual_coordinates">Manuel koordinatlar</string>
+    <string name="latitude_label">Enlem (−90 ile 90 arası)</string>
+    <string name="longitude_label">Boylam (−180 ile 180 arası)</string>
+    <string name="manual_coordinates_apply">Uygula</string>
+    <string name="manual_coordinates_invalid">Geçerli bir enlem (−90 ile 90 arası) ve boylam (−180 ile 180 arası) girin</string>
+    <string name="clear_location">Konumu temizle</string>
+    <string name="location_nearby_city">%2$s konumuna ~%1$d\u00A0km</string>
+    <string name="location_refresh_gps">GPS konumunu yenile</string>
+    <string name="location_discordant_description">Kayıtlı konum mevcut GPS\'ten farklı</string>
+    <string name="location_gps_failed">GPS konumu alınamadı. Konumun açık olduğundan emin olun veya bir şehir seçin.</string>
+    <string name="qibla_at_kaaba">Kâbe\'desiniz</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Kıble %1$s, mesafe %2$s</string>
+    <string name="qibla_aligned_description">Kıble ile hizalandı</string>
+    <string name="near_mecca_approx_warning">Mekke\'ye 50\u00A0km mesafe içinde yaklaşık konum, kıble doğruluğunu azaltır.</string>
+    <string name="enable_precise_location">Hassas GPS</string>
 </resources>

@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Lokacija nije mogla biti utvrđena. Umjesto toga se koristi magnetni sjever.</string>
     <string name="location_reload">Ponovno učitaj lokaciju</string>
     <string name="access_location_permission_rationale_title">Potreban je pristup lokaciji</string>
-    <string name="access_location_permission_rationale_message">Za prikaz pravog sjevera, ova aplikacija treba odrediti magnetnu deklinaciju na osnovu vaše trenutne lokacije.</string>
+    <string name="access_location_permission_rationale_message">Za automatsko pronalaženje pravca Kible i ispravljanje magnetne deklinacije, ova aplikacija može koristiti lokaciju vašeg uređaja (približnu ili preciznu).</string>
     <string name="access_location_permission_denied">Dozvola za pristup lokaciji je odbijena. Umjesto toga se prikazuje magnetni sjever.</string>
     <string name="settings">Postavke</string>
-    <string name="true_north">Pravi sjever</string>
-    <string name="true_north_summary">Ispravlja magnetnu deklinaciju koristeći vašu lokaciju.</string>
+    <string name="true_north">Geografski sjever</string>
+    <string name="true_north_summary">Prilagođava skalu kompasa za magnetnu deklinaciju koristeći vašu sačuvanu lokaciju.</string>
+    <string name="true_north_unavailable">Nedostupno bez lokacije — prikazuje se magnetni sjever.</string>
+    <string name="true_north_info_title">Geografski sjever</string>
+    <string name="true_north_info_content_description">O geografskom sjeveru</string>
+    <string name="true_north_info_message">Geografski (pravi) sjever ispravlja razliku u odnosu na magnetni sjever van mreže čim se postavi lokacija (GPS, grad ili karta). Kada nije dostupan, kompas se oslanja na magnetni sjever, što može pomjeriti očitanje za nekoliko stepeni zavisno od regije.</string>
     <string name="haptic_feedback">Vibracije</string>
-    <string name="haptic_feedback_summary">Kompas vibrira kada se smjer promijeni.</string>
+    <string name="haptic_feedback_summary">Blago vibrira kada je usmjereno unutar 2° od Kible.</string>
     <string name="sighting_mode">Način ciljanja</string>
     <string name="sighting_mode_summary">Prebacuje se na traku za ciljanje kada se telefon drži uspravno.</string>
     <string name="sensor_status_warnings">Upozorenja o tačnosti senzora</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Tamna</string>
     <string name="about">O aplikaciji</string>
     <string name="author">Autor</string>
+    <string name="based_on">Zasnovano na</string>
     <string name="license">Licenca</string>
     <string name="third_party_licenses">Licence trećih strana</string>
-    <string name="third_party_licenses_summary">Licence biblioteka otvorenog koda korištenih u ovoj aplikaciji.</string>
+    <string name="third_party_licenses_summary">Licence biblioteka otvorenog koda i skupova podataka korištenih u ovoj aplikaciji.</string>
     <string name="source_code">Izvorni kod</string>
     <string name="version">Verzija</string>
     <string name="error_message">Došlo je do greške.\nPoruka: %1$s\nDetalji: %2$s</string>
     <string name="error">Greška</string>
     <string name="ok">U redu</string>
     <string name="no_thanks">Ne, hvala</string>
+    <string name="set_location_for_qibla">Postavi lokaciju za pronalazak Kible</string>
+    <string name="choose_location">Odaberi lokaciju</string>
+    <string name="use_my_gps">Koristi moju GPS lokaciju</string>
+    <string name="location_tab_search">Pretraga</string>
+    <string name="location_tab_map">Karta</string>
+    <string name="search_city_hint">Pretraži grad (50+ jezika)…</string>
+    <string name="search_no_results">Nema pronađenih mjesta</string>
+    <string name="search_type_to_start">Unesite naziv grada ili sela za pretragu van mreže</string>
+    <string name="clear_search">Obriši pretragu</string>
+    <string name="map_tap_hint">Dodirnite kartu da postavite svoju lokaciju</string>
+    <string name="map_confirm_location">Potvrdi</string>
+    <string name="map_zoom_in">Uvećaj</string>
+    <string name="map_zoom_out">Umanji</string>
+    <string name="map_reset_view">Resetuj prikaz karte</string>
+    <string name="manual_coordinates">Ručne koordinate</string>
+    <string name="latitude_label">Geografska širina (−90 do 90)</string>
+    <string name="longitude_label">Geografska dužina (−180 do 180)</string>
+    <string name="manual_coordinates_apply">Primijeni</string>
+    <string name="manual_coordinates_invalid">Unesite ispravnu širinu (−90 do 90) i dužinu (−180 do 180)</string>
+    <string name="clear_location">Obriši lokaciju</string>
+    <string name="location_nearby_city">~%1$d\u00A0km od: %2$s</string>
+    <string name="location_refresh_gps">Osvježi GPS lokaciju</string>
+    <string name="location_discordant_description">Sačuvana lokacija se razlikuje od trenutnog GPS-a</string>
+    <string name="location_gps_failed">Nije moguće dobiti GPS signal. Provjerite je li lokacija uključena ili odaberite grad.</string>
+    <string name="qibla_at_kaaba">Nalazite se kod Kabe</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Kibla %1$s, udaljenost %2$s</string>
+    <string name="qibla_aligned_description">Usmjereno prema Kibli</string>
+    <string name="near_mecca_approx_warning">Unutar 50\u00A0km od Meke, približna lokacija smanjuje tačnost Kible.</string>
+    <string name="enable_precise_location">Precizan GPS</string>
 </resources>

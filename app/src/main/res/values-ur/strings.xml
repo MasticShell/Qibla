@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ Qibla is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="compass">قطب نما</string>
+    <string name="navigate_back">واپس جائیں</string>
+    <string name="sensor_status">سینسر کی صورتحال</string>
+    <string name="lock_screen_rotation">اسکرین کی گردش لاک کریں</string>
+    <string name="compass_rose_image_description">قطب نما کا ڈائل</string>
+    <string name="compass_rose_state_description">%1$s، %2$s</string>
+    <string name="compass_strip_image_description">نشانہ گیری قطب نما</string>
+    <string name="compass_strip_state_description">%1$s، %2$s</string>
+    <string name="compass_hold_level">اپنے فون کو ہموار رکھیں</string>
+    <string name="cardinal_direction_north">شمال</string>
+    <string name="cardinal_direction_north_northeast">شمال شمال مشرق</string>
+    <string name="cardinal_direction_northeast">شمال مشرق</string>
+    <string name="cardinal_direction_east_northeast">مشرق شمال مشرق</string>
+    <string name="cardinal_direction_east">مشرق</string>
+    <string name="cardinal_direction_east_southeast">مشرق جنوب مشرق</string>
+    <string name="cardinal_direction_southeast">جنوب مشرق</string>
+    <string name="cardinal_direction_south_southeast">جنوب جنوب مشرق</string>
+    <string name="cardinal_direction_south">جنوب</string>
+    <string name="cardinal_direction_south_southwest">جنوب جنوب مغرب</string>
+    <string name="cardinal_direction_southwest">جنوب مغرب</string>
+    <string name="cardinal_direction_west_southwest">مغرب جنوب مغرب</string>
+    <string name="cardinal_direction_west">مغرب</string>
+    <string name="cardinal_direction_west_northwest">مغرب شمال مغرب</string>
+    <string name="cardinal_direction_northwest">شمال مغرب</string>
+    <string name="cardinal_direction_north_northwest">شمال شمال مغرب</string>
+    <string name="cardinal_direction_north_abbreviation">شمال</string>
+    <string name="cardinal_direction_east_abbreviation">مشرق</string>
+    <string name="cardinal_direction_south_abbreviation">جنوب</string>
+    <string name="cardinal_direction_west_abbreviation">مغرب</string>
+    <string name="sensor_accuracy_unknown">نامعلوم</string>
+    <string name="sensor_accuracy_no_contact">کوئی رابطہ نہیں</string>
+    <string name="sensor_accuracy_unreliable">ناقابلِ اعتماد</string>
+    <string name="sensor_accuracy_low">کم درستگی</string>
+    <string name="sensor_accuracy_medium">درمیانی درستگی</string>
+    <string name="sensor_accuracy_high">اعلیٰ درستگی</string>
+    <string name="sensor_error_message">سینسر دستیاب نہیں ہے</string>
+    <string name="sensor_calibration_text">سینسر کی درستگی بہتر بنانے کے لیے اپنے آلے کو 8 کی شکل میں گھمائیں۔</string>
+    <string name="location_loading">مقام کا انتظار ہے…</string>
+    <string name="location_error_message">مقام دستیاب نہیں ہے</string>
+    <string name="location_not_present">مقام دستیاب نہیں ہے۔ اس کے بجائے مقناطیسی شمال دکھایا جا رہا ہے۔</string>
+    <string name="location_reload">مقام دوبارہ لوڈ کریں</string>
+    <string name="access_location_permission_rationale_title">مقام تک رسائی درکار ہے</string>
+    <string name="access_location_permission_rationale_message">خودکار طور پر قبلہ کی سمت معلوم کرنے اور مقناطیسی انحراف کی درستی کے لیے، یہ ایپ آپ کے آلے کا مقام (تقریبی یا درست) استعمال کر سکتی ہے۔</string>
+    <string name="access_location_permission_denied">مقام کی اجازت مسترد کر دی گئی۔ اس کے بجائے مقناطیسی شمال دکھایا جا رہا ہے۔</string>
+    <string name="settings">ترتیبات</string>
+    <string name="true_north">جغرافیائی شمال</string>
+    <string name="true_north_summary">آپ کے محفوظ کردہ مقام کے ذریعے قطب نما کے ڈائل کو مقناطیسی انحراف کے مطابق درست کرتا ہے۔</string>
+    <string name="true_north_unavailable">مقام کے بغیر دستیاب نہیں — مقناطیسی شمال دکھایا جا رہا ہے۔</string>
+    <string name="true_north_info_title">جغرافیائی شمال</string>
+    <string name="true_north_info_content_description">جغرافیائی شمال کے بارے میں</string>
+    <string name="true_north_info_message">حقیقی (جغرافیائی) شمال، مقام مقرر ہوتے ہی (GPS، شہر یا نقشے سے) آف لائن مقناطیسی شمال کے فرق کو درست کر دیتا ہے۔ جب یہ دستیاب نہ ہو تو قطب نما مقناطیسی شمال پر انحصار کرتا ہے، جس سے علاقے کے لحاظ سے سمت میں کئی درجے کا فرق آ سکتا ہے۔</string>
+    <string name="haptic_feedback">لمسی ردعمل</string>
+    <string name="haptic_feedback_summary">قبلہ سے 2° کے اندر سیدھ میں آنے پر ہلکی تھرتھراہٹ ہوتی ہے۔</string>
+    <string name="sighting_mode">نشانہ گیری موڈ</string>
+    <string name="sighting_mode_summary">فون کو عمودی پکڑنے پر نشانہ گیری پٹی میں تبدیل ہو جاتا ہے۔</string>
+    <string name="sensor_status_warnings">سینسر کی درستگی کے انتباہات</string>
+    <string name="sensor_status_warnings_summary">سینسر کی درستگی کم ہونے پر خودکار طور پر انتباہ دکھاتا ہے۔</string>
+    <string name="magnetic_field_strength">مقناطیسی میدان کی شدت</string>
+    <string name="magnetic_field_strength_summary">قطب نما کی اسکرین پر مقناطیسی میدان کی شدت مائیکروٹیسلا (µT) میں دکھاتا ہے۔</string>
+    <string name="magnetic_field_strength_value">%1$d\u00A0µT</string>
+    <string name="magnetic_field_measured">مقناطیسی میدان: %1$s</string>
+    <string name="magnetic_field_expected">یہاں متوقع: %1$s</string>
+    <string name="display">ڈسپلے</string>
+    <string name="night_mode">تھیم</string>
+    <string name="night_mode_follow_system">سسٹم کے مطابق</string>
+    <string name="night_mode_no">روشن</string>
+    <string name="night_mode_yes">تاریک</string>
+    <string name="about">ایپ کے بارے میں</string>
+    <string name="author">مصنف</string>
+    <string name="based_on">مبنی بر</string>
+    <string name="license">لائسنس</string>
+    <string name="third_party_licenses">فریقِ ثالث کے لائسنس</string>
+    <string name="third_party_licenses_summary">اس ایپ میں استعمال ہونے والی اوپن سورس لائبریریوں اور ڈیٹاسیٹس کے لائسنس۔</string>
+    <string name="source_code">سورس کوڈ</string>
+    <string name="version">ورژن</string>
+    <string name="error_message">ایک خرابی پیش آئی۔\nپیغام: %1$s\nتفصیلات: %2$s</string>
+    <string name="error">خرابی</string>
+    <string name="ok">ٹھیک ہے</string>
+    <string name="no_thanks">نہیں، شکریہ</string>
+    <string name="set_location_for_qibla">قبلہ معلوم کرنے کے لیے اپنا مقام مقرر کریں</string>
+    <string name="choose_location">مقام منتخب کریں</string>
+    <string name="use_my_gps">میرا GPS مقام استعمال کریں</string>
+    <string name="location_tab_search">تلاش</string>
+    <string name="location_tab_map">نقشہ</string>
+    <string name="search_city_hint">شہر تلاش کریں (50+ زبانیں)…</string>
+    <string name="search_no_results">کوئی مماثل مقام نہیں ملا</string>
+    <string name="search_type_to_start">آف لائن تلاش کے لیے کسی شہر یا گاؤں کا نام لکھیں</string>
+    <string name="clear_search">تلاش صاف کریں</string>
+    <string name="map_tap_hint">اپنا مقام مقرر کرنے کے لیے نقشے پر ٹیپ کریں</string>
+    <string name="map_confirm_location">تصدیق کریں</string>
+    <string name="map_zoom_in">زوم ان کریں</string>
+    <string name="map_zoom_out">زوم آؤٹ کریں</string>
+    <string name="map_reset_view">نقشے کا منظر ری سیٹ کریں</string>
+    <string name="manual_coordinates">دستی متناسقات</string>
+    <string name="latitude_label">عرضِ بلد (−90 تا 90)</string>
+    <string name="longitude_label">طولِ بلد (−180 تا 180)</string>
+    <string name="manual_coordinates_apply">لاگو کریں</string>
+    <string name="manual_coordinates_invalid">درست عرضِ بلد (−90 تا 90) اور طولِ بلد (−180 تا 180) درج کریں</string>
+    <string name="clear_location">مقام صاف کریں</string>
+    <string name="location_nearby_city">%2$s سے تقریباً %1$d\u00A0کلومیٹر</string>
+    <string name="location_refresh_gps">GPS مقام تازہ کریں</string>
+    <string name="location_discordant_description">محفوظ کردہ مقام موجودہ GPS سے مختلف ہے</string>
+    <string name="location_gps_failed">GPS مقام حاصل نہیں ہو سکا۔ چیک کریں کہ لوکیشن آن ہے یا کوئی شہر منتخب کریں۔</string>
+    <string name="qibla_at_kaaba">آپ خانہ کعبہ میں موجود ہیں</string>
+    <string name="qibla_distance_km">%1$s\u00A0کلومیٹر</string>
+    <string name="qibla_distance_m">%1$s\u00A0میٹر</string>
+    <string name="qibla_readout_content_description">قبلہ %1$s، فاصلہ %2$s</string>
+    <string name="qibla_aligned_description">قبلہ کی سیدھ میں</string>
+    <string name="near_mecca_approx_warning">مکہ مکرمہ سے 50\u00A0کلومیٹر کے اندر تقریبی مقام سے قبلہ کی درستگی کم ہو جاتی ہے۔</string>
+    <string name="enable_precise_location">درست GPS</string>
+</resources>

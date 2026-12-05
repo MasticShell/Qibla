@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Lokation kunne ikke fastslås. Viser i stedet magnetisk nord.</string>
     <string name="location_reload">Genindlæs lokation</string>
     <string name="access_location_permission_rationale_title">Adgang til lokation er påkrævet</string>
-    <string name="access_location_permission_rationale_message">For at pege mod sand nord skal denne app bestemme den magnetiske deklination ud fra din nuværende lokation.</string>
+    <string name="access_location_permission_rationale_message">For automatisk at finde retningen mod Qibla og korrigere for magnetisk deklination kan denne app bruge din enheds lokation (omtrentlig eller præcis).</string>
     <string name="access_location_permission_denied">Lokationstilladelse blev afvist. Viser i stedet magnetisk nord.</string>
     <string name="settings">Indstillinger</string>
-    <string name="true_north">Sand nord</string>
-    <string name="true_north_summary">Korrigerer den magnetiske deklination ud fra din lokation.</string>
+    <string name="true_north">Geografisk nord</string>
+    <string name="true_north_summary">Justerer kompasskiven for magnetisk deklination ud fra din gemte lokation.</string>
+    <string name="true_north_unavailable">Ikke tilgængelig uden lokation — viser magnetisk nord.</string>
+    <string name="true_north_info_title">Geografisk nord</string>
+    <string name="true_north_info_content_description">Om geografisk nord</string>
+    <string name="true_north_info_message">Geografisk nord korrigerer offline for forskellen fra magnetisk nord, så snart en lokation er angivet (GPS, by eller kort). Når det ikke er tilgængeligt, bruger kompasset magnetisk nord, hvilket kan forskyde visningen med flere grader afhængigt af regionen.</string>
     <string name="haptic_feedback">Haptisk feedback</string>
-    <string name="haptic_feedback_summary">Kompasset vibrerer, når retningen ændres.</string>
+    <string name="haptic_feedback_summary">Vibrerer blidt, når kompasset peger inden for 2° af Qibla.</string>
     <string name="sighting_mode">Sigtetilstand</string>
     <string name="sighting_mode_summary">Skifter til en sigtestribe, når telefonen holdes lodret.</string>
     <string name="sensor_status_warnings">Advarsler om sensornøjagtighed</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Mørkt</string>
     <string name="about">Om</string>
     <string name="author">Forfatter</string>
+    <string name="based_on">Baseret på</string>
     <string name="license">Licens</string>
     <string name="third_party_licenses">Tredjepartslicenser</string>
-    <string name="third_party_licenses_summary">Licenser for open source-bibliotekerne, der bruges i denne app.</string>
+    <string name="third_party_licenses_summary">Licenser for de open source-biblioteker og datasæt, der bruges i denne app.</string>
     <string name="source_code">Kildekode</string>
     <string name="version">Version</string>
     <string name="error_message">Der opstod en fejl.\nBesked: %1$s\nDetaljer: %2$s</string>
     <string name="error">Fejl</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Nej tak</string>
+    <string name="set_location_for_qibla">Angiv min lokation for at finde Qibla</string>
+    <string name="choose_location">Vælg lokation</string>
+    <string name="use_my_gps">Brug min GPS-lokation</string>
+    <string name="location_tab_search">Søg</string>
+    <string name="location_tab_map">Kort</string>
+    <string name="search_city_hint">Søg efter en by (50+ sprog)…</string>
+    <string name="search_no_results">Ingen matchende steder fundet</string>
+    <string name="search_type_to_start">Indtast navnet på en by eller landsby for at søge offline</string>
+    <string name="clear_search">Ryd søgning</string>
+    <string name="map_tap_hint">Tryk på kortet for at placere din lokation</string>
+    <string name="map_confirm_location">Bekræft</string>
+    <string name="map_zoom_in">Zoom ind</string>
+    <string name="map_zoom_out">Zoom ud</string>
+    <string name="map_reset_view">Nulstil kortvisning</string>
+    <string name="manual_coordinates">Manuelle koordinater</string>
+    <string name="latitude_label">Breddegrad (−90 til 90)</string>
+    <string name="longitude_label">Længdegrad (−180 til 180)</string>
+    <string name="manual_coordinates_apply">Anvend</string>
+    <string name="manual_coordinates_invalid">Indtast en gyldig breddegrad (−90 til 90) og længdegrad (−180 til 180)</string>
+    <string name="clear_location">Ryd lokation</string>
+    <string name="location_nearby_city">~%1$d\u00A0km fra %2$s</string>
+    <string name="location_refresh_gps">Opdater GPS-lokation</string>
+    <string name="location_discordant_description">Gemt lokation afviger fra aktuel GPS</string>
+    <string name="location_gps_failed">Kunne ikke få GPS-signal. Kontrollér, at lokation er slået til, eller vælg en by.</string>
+    <string name="qibla_at_kaaba">Du er ved Kabaen</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Qibla %1$s, afstand %2$s</string>
+    <string name="qibla_aligned_description">Rettet mod Qibla</string>
+    <string name="near_mecca_approx_warning">Inden for 50\u00A0km af Mekka mindsker en omtrentlig lokation nøjagtigheden af Qibla.</string>
+    <string name="enable_precise_location">Præcis GPS</string>
 </resources>

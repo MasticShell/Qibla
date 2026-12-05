@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">تعذّر تحديد الموقع الجغرافي. سيتم العودة إلى استخدام الشمال المغناطيسي.</string>
     <string name="location_reload">إعادة تحميل الموقع الجغرافي</string>
     <string name="access_location_permission_rationale_title">يلزم الوصول إلى الموقع الجغرافي</string>
-    <string name="access_location_permission_rationale_message">للإشارة إلى الشمال الحقيقي، يحتاج هذا التطبيق إلى تحديد الانحراف المغناطيسي بناءً على موقعك الجغرافي الحالي.</string>
+    <string name="access_location_permission_rationale_message">لتحديد اتجاه القبلة تلقائيًا وتصحيح الانحراف المغناطيسي، يمكن لهذا التطبيق استخدام موقع جهازك (التقريبي أو الدقيق).</string>
     <string name="access_location_permission_denied">تم رفض إذن الوصول إلى الموقع الجغرافي. سيتم استخدام الشمال المغناطيسي بدلاً من ذلك.</string>
     <string name="settings">الإعدادات</string>
-    <string name="true_north">الشمال الحقيقي</string>
-    <string name="true_north_summary">يصحح الانحراف المغناطيسي باستخدام موقعك الجغرافي.</string>
+    <string name="true_north">الشمال الجغرافي</string>
+    <string name="true_north_summary">يضبط قرص البوصلة لتصحيح الانحراف المغناطيسي باستخدام موقعك المحفوظ.</string>
+    <string name="true_north_unavailable">غير متاح دون موقع جغرافي — يتم عرض الشمال المغناطيسي.</string>
+    <string name="true_north_info_title">الشمال الجغرافي</string>
+    <string name="true_north_info_content_description">حول الشمال الجغرافي</string>
+    <string name="true_north_info_message">يصحّح الشمال الحقيقي (الجغرافي) الفرق عن الشمال المغناطيسي دون اتصال بالإنترنت فور تحديد موقع (عبر GPS أو مدينة أو خريطة). وعند تعذّر توفره، تعتمد البوصلة على الشمال المغناطيسي، ما قد يحرف القراءة بعدة درجات حسب المنطقة.</string>
     <string name="haptic_feedback">ردود الفعل الملموسة</string>
-    <string name="haptic_feedback_summary">يهتز عند تغير الاتجاه.</string>
+    <string name="haptic_feedback_summary">يهتز بلطف عند المحاذاة ضمن 2° من القبلة.</string>
     <string name="sighting_mode">وضع التصويب</string>
     <string name="sighting_mode_summary">يتحول إلى شريط تصويب عند حمل الهاتف بشكل رأسي.</string>
     <string name="sensor_status_warnings">تحذيرات دقة المستشعر</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">داكن</string>
     <string name="about">حول</string>
     <string name="author">المؤلف</string>
+    <string name="based_on">مبني على</string>
     <string name="license">الترخيص</string>
     <string name="third_party_licenses">تراخيص الطرف الثالث</string>
-    <string name="third_party_licenses_summary">تراخيص مكتبات المصدر المفتوح المستخدمة في هذا التطبيق.</string>
+    <string name="third_party_licenses_summary">تراخيص المكتبات ومجموعات البيانات مفتوحة المصدر المستخدمة في هذا التطبيق.</string>
     <string name="source_code">الكود المصدري</string>
     <string name="version">الإصدار</string>
     <string name="error_message">حدث خطأ.\nالرسالة: %1$s\nالتفاصيل: %2$s</string>
     <string name="error">خطأ</string>
     <string name="ok">موافق</string>
     <string name="no_thanks">لا شكرًا</string>
+    <string name="set_location_for_qibla">حدّد موقعي لإيجاد القبلة</string>
+    <string name="choose_location">اختيار الموقع</string>
+    <string name="use_my_gps">استخدام موقع GPS الخاص بي</string>
+    <string name="location_tab_search">بحث</string>
+    <string name="location_tab_map">الخريطة</string>
+    <string name="search_city_hint">ابحث عن مدينة (أكثر من 50 لغة)…</string>
+    <string name="search_no_results">لم يتم العثور على أماكن مطابقة</string>
+    <string name="search_type_to_start">اكتب اسم مدينة أو قرية للبحث دون إنترنت</string>
+    <string name="clear_search">مسح البحث</string>
+    <string name="map_tap_hint">انقر على الخريطة لتحديد موقعك</string>
+    <string name="map_confirm_location">تأكيد</string>
+    <string name="map_zoom_in">تكبير</string>
+    <string name="map_zoom_out">تصغير</string>
+    <string name="map_reset_view">إعادة ضبط عرض الخريطة</string>
+    <string name="manual_coordinates">إحداثيات يدوية</string>
+    <string name="latitude_label">خط العرض (−90 إلى 90)</string>
+    <string name="longitude_label">خط الطول (−180 إلى 180)</string>
+    <string name="manual_coordinates_apply">تطبيق</string>
+    <string name="manual_coordinates_invalid">أدخل خط عرض صالحًا (−90 إلى 90) وخط طول صالحًا (−180 إلى 180)</string>
+    <string name="clear_location">مسح الموقع</string>
+    <string name="location_nearby_city">~%1$d\u00A0كم من %2$s</string>
+    <string name="location_refresh_gps">تحديث موقع GPS</string>
+    <string name="location_discordant_description">الموقع المحفوظ يختلف عن موقع GPS الحالي</string>
+    <string name="location_gps_failed">تعذّر تحديد موقع GPS. تأكّد من تفعيل خدمة الموقع أو اختر مدينة.</string>
+    <string name="qibla_at_kaaba">أنت عند الكعبة المشرفة</string>
+    <string name="qibla_distance_km">%1$s\u00A0كم</string>
+    <string name="qibla_distance_m">%1$s\u00A0م</string>
+    <string name="qibla_readout_content_description">القبلة %1$s، المسافة %2$s</string>
+    <string name="qibla_aligned_description">محاذٍ للقبلة</string>
+    <string name="near_mecca_approx_warning">ضمن 50\u00A0كم من مكة المكرمة، يقلّل الموقع التقريبي من دقة اتجاه القبلة.</string>
+    <string name="enable_precise_location">GPS دقيق</string>
 </resources>

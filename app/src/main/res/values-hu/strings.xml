@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">A tartózkodási helyet nem lehetett meghatározni. A mágneses észak használata.</string>
     <string name="location_reload">Tartózkodási hely frissítése</string>
     <string name="access_location_permission_rationale_title">Engedélyre van szükség a tartózkodási helyéhez való hozzáféréshez</string>
-    <string name="access_location_permission_rationale_message">A valódi északra való igazításhoz ennek az alkalmazásnak meg kell határoznia a mágneses deklinációt az aktuális helyzete alapján.</string>
+    <string name="access_location_permission_rationale_message">A kibla irányának automatikus meghatározásához és a mágneses deklináció korrigálásához ez az alkalmazás használhatja az eszköze helyadatait (hozzávetőleges vagy pontos).</string>
     <string name="access_location_permission_denied">Hiányzik a tartózkodási hely eléréséhez szükséges engedély. A mágneses észak használata.</string>
     <string name="settings">Beállítások</string>
-    <string name="true_north">Valódi észak</string>
-    <string name="true_north_summary">Korrigálja a mágneses deklinációt a tartózkodási helye alapján.</string>
+    <string name="true_north">Földrajzi észak</string>
+    <string name="true_north_summary">A mentett tartózkodási helye alapján korrigálja az iránytű számlapját a mágneses deklinációval.</string>
+    <string name="true_north_unavailable">Helyadat nélkül nem érhető el — a mágneses észak jelenik meg.</string>
+    <string name="true_north_info_title">Földrajzi észak</string>
+    <string name="true_north_info_content_description">A földrajzi északról</string>
+    <string name="true_north_info_message">A földrajzi (valódi) észak internetkapcsolat nélkül korrigálja a mágneses északtól való eltérést, amint meg van adva egy hely (GPS, város vagy térkép). Ha nem érhető el, az iránytű a mágneses északra támaszkodik, ami régiótól függően több fokkal is eltolhatja a leolvasást.</string>
     <string name="haptic_feedback">Haptikus visszajelzés</string>
-    <string name="haptic_feedback_summary">Az iránytű rezeg, amikor az irány megváltozik.</string>
+    <string name="haptic_feedback_summary">Finoman rezeg, ha a kiblától 2°-on belülre igazodik.</string>
     <string name="sighting_mode">Célzó mód</string>
     <string name="sighting_mode_summary">Álló helyzetben tartott telefon esetén célzócsíkra vált.</string>
     <string name="sensor_status_warnings">Érzékelő pontosságára vonatkozó figyelmeztetések</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Sötét</string>
     <string name="about">Névjegy</string>
     <string name="author">Fejlesztő</string>
+    <string name="based_on">Alapja</string>
     <string name="license">Licenc</string>
     <string name="third_party_licenses">Harmadik féltől származó licencek</string>
-    <string name="third_party_licenses_summary">Az alkalmazásban használt nyílt forráskódú könyvtárak licencei.</string>
+    <string name="third_party_licenses_summary">Az alkalmazásban használt nyílt forráskódú könyvtárak és adatkészletek licencei.</string>
     <string name="source_code">Forráskód</string>
     <string name="version">Verzió</string>
     <string name="error_message">Hiba történt.\nÜzenet: %1$s\nRészletek: %2$s</string>
     <string name="error">Hiba</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Nem, köszönöm</string>
+    <string name="set_location_for_qibla">Hely beállítása a kibla megtalálásához</string>
+    <string name="choose_location">Hely kiválasztása</string>
+    <string name="use_my_gps">GPS-helyzetem használata</string>
+    <string name="location_tab_search">Keresés</string>
+    <string name="location_tab_map">Térkép</string>
+    <string name="search_city_hint">Város keresése (50+ nyelv)…</string>
+    <string name="search_no_results">Nincs találat</string>
+    <string name="search_type_to_start">Írjon be egy város- vagy falunevet az offline kereséshez</string>
+    <string name="clear_search">Keresés törlése</string>
+    <string name="map_tap_hint">Koppintson a térképre a hely megadásához</string>
+    <string name="map_confirm_location">Megerősítés</string>
+    <string name="map_zoom_in">Nagyítás</string>
+    <string name="map_zoom_out">Kicsinyítés</string>
+    <string name="map_reset_view">Térképnézet visszaállítása</string>
+    <string name="manual_coordinates">Kézi koordináták</string>
+    <string name="latitude_label">Szélesség (−90…90)</string>
+    <string name="longitude_label">Hosszúság (−180…180)</string>
+    <string name="manual_coordinates_apply">Alkalmaz</string>
+    <string name="manual_coordinates_invalid">Adjon meg érvényes szélességi (−90…90) és hosszúsági (−180…180) fokot</string>
+    <string name="clear_location">Hely törlése</string>
+    <string name="location_nearby_city">~%1$d\u00A0km innen: %2$s</string>
+    <string name="location_refresh_gps">GPS-helyzet frissítése</string>
+    <string name="location_discordant_description">A mentett hely eltér az aktuális GPS-helyzettől</string>
+    <string name="location_gps_failed">Nem sikerült GPS-jelet kapni. Ellenőrizze, hogy a helymeghatározás be van-e kapcsolva, vagy válasszon várost.</string>
+    <string name="qibla_at_kaaba">Ön a Kábánál van</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Kibla %1$s, távolság %2$s</string>
+    <string name="qibla_aligned_description">A kiblára igazítva</string>
+    <string name="near_mecca_approx_warning">Mekkától 50\u00A0km-en belül a hozzávetőleges hely csökkenti a kibla pontosságát.</string>
+    <string name="enable_precise_location">Pontos GPS</string>
 </resources>

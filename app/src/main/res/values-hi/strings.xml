@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">स्थान अनुपलब्ध। इसके बजाय चुंबकीय उत्तर दिखाया जा रहा है।</string>
     <string name="location_reload">स्थान पुनः लोड करें</string>
     <string name="access_location_permission_rationale_title">स्थान की अनुमति आवश्यक है</string>
-    <string name="access_location_permission_rationale_message">वास्तविक उत्तर दिखाने के लिए, इस ऐप को चुंबकीय झुकाव की गणना करने हेतु आपके स्थान की आवश्यकता है।</string>
+    <string name="access_location_permission_rationale_message">क़िबला की दिशा अपने-आप खोजने और चुंबकीय झुकाव को सही करने के लिए, यह ऐप आपके डिवाइस के स्थान (अनुमानित या सटीक) का उपयोग कर सकता है।</string>
     <string name="access_location_permission_denied">स्थान की अनुमति अस्वीकृत। इसके बजाय चुंबकीय उत्तर दिखाया जा रहा है।</string>
     <string name="settings">सेटिंग्स</string>
-    <string name="true_north">वास्तविक उत्तर</string>
-    <string name="true_north_summary">आपके स्थान का उपयोग करके चुंबकीय झुकाव को सही करता है।</string>
+    <string name="true_north">भौगोलिक उत्तर</string>
+    <string name="true_north_summary">आपके सहेजे गए स्थान का उपयोग करके चुंबकीय झुकाव के अनुसार कंपास डायल को समायोजित करता है।</string>
+    <string name="true_north_unavailable">स्थान के बिना अनुपलब्ध — चुंबकीय उत्तर दिखाया जा रहा है।</string>
+    <string name="true_north_info_title">भौगोलिक उत्तर</string>
+    <string name="true_north_info_content_description">भौगोलिक उत्तर के बारे में</string>
+    <string name="true_north_info_message">स्थान सेट होते ही (GPS, शहर या मानचित्र द्वारा), वास्तविक (भौगोलिक) उत्तर ऑफ़लाइन ही चुंबकीय उत्तर के अंतर को सही कर देता है। उपलब्ध न होने पर कंपास चुंबकीय उत्तर पर निर्भर करता है, जिससे क्षेत्र के अनुसार दिशा में कई डिग्री का अंतर आ सकता है।</string>
     <string name="haptic_feedback">स्पर्श प्रतिक्रिया</string>
-    <string name="haptic_feedback_summary">दिशा बदलने पर कंपन होता है।</string>
+    <string name="haptic_feedback_summary">क़िबला के 2° के भीतर संरेखित होने पर हल्का कंपन होता है।</string>
     <string name="sighting_mode">साइटिंग मोड</string>
     <string name="sighting_mode_summary">फ़ोन को सीधा पकड़ने पर साइटिंग स्ट्रिप में बदल जाता है।</string>
     <string name="sensor_status_warnings">सेंसर सटीकता चेतावनियाँ</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">डार्क</string>
     <string name="about">इसके बारे में</string>
     <string name="author">लेखक</string>
+    <string name="based_on">इस पर आधारित</string>
     <string name="license">लाइसेंस</string>
     <string name="third_party_licenses">तृतीय-पक्ष लाइसेंस</string>
-    <string name="third_party_licenses_summary">इस ऐप में उपयोग की गई ओपन सोर्स लाइब्रेरी के लाइसेंस।</string>
+    <string name="third_party_licenses_summary">इस ऐप में उपयोग की गई ओपन-सोर्स लाइब्रेरी और डेटासेट के लाइसेंस।</string>
     <string name="source_code">सोर्स कोड</string>
     <string name="version">संस्करण</string>
     <string name="error_message">एक त्रुटि हुई।\nसंदेश: %1$s\nविवरण: %2$s</string>
     <string name="error">त्रुटि</string>
     <string name="ok">ठीक है</string>
     <string name="no_thanks">नहीं, धन्यवाद</string>
+    <string name="set_location_for_qibla">क़िबला खोजने के लिए अपना स्थान सेट करें</string>
+    <string name="choose_location">स्थान चुनें</string>
+    <string name="use_my_gps">मेरे GPS स्थान का उपयोग करें</string>
+    <string name="location_tab_search">खोजें</string>
+    <string name="location_tab_map">मानचित्र</string>
+    <string name="search_city_hint">शहर खोजें (50+ भाषाएँ)…</string>
+    <string name="search_no_results">कोई मिलता-जुलता स्थान नहीं मिला</string>
+    <string name="search_type_to_start">ऑफ़लाइन खोजने के लिए किसी शहर या गाँव का नाम लिखें</string>
+    <string name="clear_search">खोज साफ़ करें</string>
+    <string name="map_tap_hint">अपना स्थान रखने के लिए मानचित्र पर टैप करें</string>
+    <string name="map_confirm_location">पुष्टि करें</string>
+    <string name="map_zoom_in">ज़ूम इन करें</string>
+    <string name="map_zoom_out">ज़ूम आउट करें</string>
+    <string name="map_reset_view">मानचित्र दृश्य रीसेट करें</string>
+    <string name="manual_coordinates">मैन्युअल निर्देशांक</string>
+    <string name="latitude_label">अक्षांश (−90 से 90)</string>
+    <string name="longitude_label">देशांतर (−180 से 180)</string>
+    <string name="manual_coordinates_apply">लागू करें</string>
+    <string name="manual_coordinates_invalid">मान्य अक्षांश (−90 से 90) और देशांतर (−180 से 180) दर्ज करें</string>
+    <string name="clear_location">स्थान हटाएँ</string>
+    <string name="location_nearby_city">%2$s से ~%1$d\u00A0किमी</string>
+    <string name="location_refresh_gps">GPS स्थान रीफ़्रेश करें</string>
+    <string name="location_discordant_description">सहेजा गया स्थान वर्तमान GPS से भिन्न है</string>
+    <string name="location_gps_failed">GPS स्थान प्राप्त नहीं हो सका। जाँचें कि लोकेशन चालू है या कोई शहर चुनें।</string>
+    <string name="qibla_at_kaaba">आप काबा में हैं</string>
+    <string name="qibla_distance_km">%1$s\u00A0किमी</string>
+    <string name="qibla_distance_m">%1$s\u00A0मीटर</string>
+    <string name="qibla_readout_content_description">क़िबला %1$s, दूरी %2$s</string>
+    <string name="qibla_aligned_description">क़िबला की सीध में</string>
+    <string name="near_mecca_approx_warning">मक्का के 50\u00A0किमी के भीतर, अनुमानित स्थान से क़िबला की सटीकता कम हो जाती है।</string>
+    <string name="enable_precise_location">सटीक GPS</string>
 </resources>

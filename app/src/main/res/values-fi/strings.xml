@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Sijainti ei ole saatavilla. Näytetään magneettinen pohjoinen.</string>
     <string name="location_reload">Lataa sijainti uudelleen</string>
     <string name="access_location_permission_rationale_title">Sijaintilupa tarvitaan</string>
-    <string name="access_location_permission_rationale_message">Näyttääkseen todellisen pohjoisen suunnan sovellus tarvitsee sijaintisi laskeakseen magneettisen erannon.</string>
+    <string name="access_location_permission_rationale_message">Löytääkseen Qiblan suunnan automaattisesti ja korjatakseen magneettisen erannon sovellus voi käyttää laitteesi sijaintia (karkeaa tai tarkkaa).</string>
     <string name="access_location_permission_denied">Sijaintilupa evätty. Näytetään magneettinen pohjoinen.</string>
     <string name="settings">Asetukset</string>
     <string name="true_north">Maantieteellinen pohjoinen</string>
-    <string name="true_north_summary">Korjaa magneettisen erannon sijaintisi avulla.</string>
+    <string name="true_north_summary">Säätää kompassikehän magneettisen erannon mukaan tallennetun sijaintisi perusteella.</string>
+    <string name="true_north_unavailable">Ei käytettävissä ilman sijaintia — näytetään magneettinen pohjoinen.</string>
+    <string name="true_north_info_title">Maantieteellinen pohjoinen</string>
+    <string name="true_north_info_content_description">Tietoja maantieteellisestä pohjoisesta</string>
+    <string name="true_north_info_message">Maantieteellinen (tosi) pohjoinen korjaa eron magneettiseen pohjoiseen ilman verkkoyhteyttä heti, kun sijainti on asetettu (GPS, kaupunki tai kartta). Kun se ei ole käytettävissä, kompassi käyttää magneettista pohjoista, mikä voi muuttaa lukemaa useita asteita alueesta riippuen.</string>
     <string name="haptic_feedback">Haptinen palaute</string>
-    <string name="haptic_feedback_summary">Kompassi värisee, kun suunta muuttuu.</string>
+    <string name="haptic_feedback_summary">Värisee kevyesti, kun suunta on enintään 2° päässä Qiblasta.</string>
     <string name="sighting_mode">Tähtäystila</string>
     <string name="sighting_mode_summary">Vaihtuu tähtäysliuskaan, kun puhelinta pidetään pystyasennossa.</string>
     <string name="sensor_status_warnings">Anturin tarkkuusvaroitukset</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Tumma</string>
     <string name="about">Tietoja</string>
     <string name="author">Tekijä</string>
+    <string name="based_on">Pohjautuu</string>
     <string name="license">Lisenssi</string>
     <string name="third_party_licenses">Kolmannen osapuolen lisenssit</string>
-    <string name="third_party_licenses_summary">Mukana olevien avoimen lähdekoodin kirjastojen lisenssit</string>
+    <string name="third_party_licenses_summary">Tässä sovelluksessa käytettyjen avoimen lähdekoodin kirjastojen ja tietoaineistojen lisenssit.</string>
     <string name="source_code">Lähdekoodi</string>
     <string name="version">Versio</string>
     <string name="error_message">Tapahtui virhe.\nViesti: %1$s\nTiedot: %2$s</string>
     <string name="error">Virhe</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Ei kiitos</string>
+    <string name="set_location_for_qibla">Aseta sijaintini Qiblan löytämiseksi</string>
+    <string name="choose_location">Valitse sijainti</string>
+    <string name="use_my_gps">Käytä GPS-sijaintiani</string>
+    <string name="location_tab_search">Haku</string>
+    <string name="location_tab_map">Kartta</string>
+    <string name="search_city_hint">Hae kaupunkia (50+ kieltä)…</string>
+    <string name="search_no_results">Vastaavia paikkoja ei löytynyt</string>
+    <string name="search_type_to_start">Kirjoita kaupungin tai kylän nimi hakeaksesi ilman verkkoyhteyttä</string>
+    <string name="clear_search">Tyhjennä haku</string>
+    <string name="map_tap_hint">Aseta sijaintisi napauttamalla karttaa</string>
+    <string name="map_confirm_location">Vahvista</string>
+    <string name="map_zoom_in">Lähennä</string>
+    <string name="map_zoom_out">Loitonna</string>
+    <string name="map_reset_view">Palauta karttanäkymä</string>
+    <string name="manual_coordinates">Manuaaliset koordinaatit</string>
+    <string name="latitude_label">Leveysaste (−90…90)</string>
+    <string name="longitude_label">Pituusaste (−180…180)</string>
+    <string name="manual_coordinates_apply">Käytä</string>
+    <string name="manual_coordinates_invalid">Anna kelvollinen leveysaste (−90…90) ja pituusaste (−180…180)</string>
+    <string name="clear_location">Tyhjennä sijainti</string>
+    <string name="location_nearby_city">~%1$d\u00A0km paikasta %2$s</string>
+    <string name="location_refresh_gps">Päivitä GPS-sijainti</string>
+    <string name="location_discordant_description">Tallennettu sijainti poikkeaa nykyisestä GPS-sijainnista</string>
+    <string name="location_gps_failed">GPS-sijaintia ei saatu. Tarkista, että sijainti on käytössä, tai valitse kaupunki.</string>
+    <string name="qibla_at_kaaba">Olet Kaaban luona</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Qibla %1$s, etäisyys %2$s</string>
+    <string name="qibla_aligned_description">Kohdistettu Qiblaan</string>
+    <string name="near_mecca_approx_warning">Alle 50\u00A0km:n päässä Mekasta karkea sijainti heikentää Qiblan tarkkuutta.</string>
+    <string name="enable_precise_location">Tarkka GPS</string>
 </resources>

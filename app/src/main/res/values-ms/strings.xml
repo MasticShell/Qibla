@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-  ~ This file is part of Compass.
-  ~ Copyright (C) 2026 Philipp Bobek <philipp.bobek@mailbox.org>
+  ~ This file is part of Qibla, a fork of Compass.
+  ~ Copyright (C) 2026 MasticShell
+  ~ Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
   ~
   ~ This program is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Compass is distributed in the hope that it will be useful,
+  ~ Qibla is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
@@ -61,13 +62,17 @@
     <string name="location_not_present">Lokasi tidak tersedia. Menunjukkan utara magnet sebagai gantinya.</string>
     <string name="location_reload">Muat semula lokasi</string>
     <string name="access_location_permission_rationale_title">Akses lokasi diperlukan</string>
-    <string name="access_location_permission_rationale_message">Untuk menunjukkan utara sebenar, aplikasi ini memerlukan lokasi anda untuk mengira sudut pesongan magnet.</string>
+    <string name="access_location_permission_rationale_message">Untuk mencari arah kiblat secara automatik dan membetulkan sudut pesongan magnet, aplikasi ini boleh menggunakan lokasi peranti anda (anggaran atau tepat).</string>
     <string name="access_location_permission_denied">Kebenaran lokasi ditolak. Menunjukkan utara magnet sebagai gantinya.</string>
     <string name="settings">Tetapan</string>
-    <string name="true_north">Utara sebenar</string>
-    <string name="true_north_summary">Membetulkan sudut pesongan magnet menggunakan lokasi anda.</string>
+    <string name="true_north">Utara geografi</string>
+    <string name="true_north_summary">Melaraskan dail kompas bagi sudut pesongan magnet menggunakan lokasi yang disimpan.</string>
+    <string name="true_north_unavailable">Tidak tersedia tanpa lokasi — menunjukkan utara magnet.</string>
+    <string name="true_north_info_title">Utara geografi</string>
+    <string name="true_north_info_content_description">Perihal utara geografi</string>
+    <string name="true_north_info_message">Utara sebenar (geografi) membetulkan perbezaan daripada utara magnet secara luar talian sebaik sahaja lokasi ditetapkan (GPS, bandar atau peta). Apabila tidak tersedia, kompas bergantung pada utara magnet, yang boleh menganjakkan bacaan beberapa darjah bergantung pada wilayah.</string>
     <string name="haptic_feedback">Maklum balas haptik</string>
-    <string name="haptic_feedback_summary">Bergetar apabila arah berubah.</string>
+    <string name="haptic_feedback_summary">Bergetar perlahan apabila sejajar dalam lingkungan 2° dari arah kiblat.</string>
     <string name="sighting_mode">Mod pandangan</string>
     <string name="sighting_mode_summary">Bertukar kepada jalur pandangan apabila telefon dipegang tegak.</string>
     <string name="sensor_status_warnings">Amaran ketepatan penderia</string>
@@ -84,13 +89,45 @@
     <string name="night_mode_yes">Gelap</string>
     <string name="about">Perihal</string>
     <string name="author">Pengarang</string>
+    <string name="based_on">Berdasarkan</string>
     <string name="license">Lesen</string>
     <string name="third_party_licenses">Lesen pihak ketiga</string>
-    <string name="third_party_licenses_summary">Lesen pustaka sumber terbuka yang digunakan dalam aplikasi ini.</string>
+    <string name="third_party_licenses_summary">Lesen pustaka sumber terbuka dan set data yang digunakan dalam aplikasi ini.</string>
     <string name="source_code">Kod sumber</string>
     <string name="version">Versi</string>
     <string name="error_message">Ralat berlaku.\nMesej: %1$s\nButiran: %2$s</string>
     <string name="error">Ralat</string>
     <string name="ok">OK</string>
     <string name="no_thanks">Tidak, terima kasih</string>
+    <string name="set_location_for_qibla">Tetapkan lokasi saya untuk mencari kiblat</string>
+    <string name="choose_location">Pilih lokasi</string>
+    <string name="use_my_gps">Gunakan lokasi GPS saya</string>
+    <string name="location_tab_search">Cari</string>
+    <string name="location_tab_map">Peta</string>
+    <string name="search_city_hint">Cari bandar (50+ bahasa)…</string>
+    <string name="search_no_results">Tiada tempat yang sepadan ditemui</string>
+    <string name="search_type_to_start">Taip nama bandar atau kampung untuk carian luar talian</string>
+    <string name="clear_search">Kosongkan carian</string>
+    <string name="map_tap_hint">Ketik peta untuk meletakkan lokasi anda</string>
+    <string name="map_confirm_location">Sahkan</string>
+    <string name="map_zoom_in">Zum masuk</string>
+    <string name="map_zoom_out">Zum keluar</string>
+    <string name="map_reset_view">Tetapkan semula paparan peta</string>
+    <string name="manual_coordinates">Koordinat manual</string>
+    <string name="latitude_label">Latitud (−90 hingga 90)</string>
+    <string name="longitude_label">Longitud (−180 hingga 180)</string>
+    <string name="manual_coordinates_apply">Gunakan</string>
+    <string name="manual_coordinates_invalid">Masukkan latitud (−90 hingga 90) dan longitud (−180 hingga 180) yang sah</string>
+    <string name="clear_location">Kosongkan lokasi</string>
+    <string name="location_nearby_city">~%1$d\u00A0km dari %2$s</string>
+    <string name="location_refresh_gps">Segar semula lokasi GPS</string>
+    <string name="location_discordant_description">Lokasi yang disimpan berbeza daripada GPS semasa</string>
+    <string name="location_gps_failed">Tidak dapat memperoleh isyarat GPS. Pastikan lokasi dihidupkan atau pilih bandar.</string>
+    <string name="qibla_at_kaaba">Anda berada di Kaabah</string>
+    <string name="qibla_distance_km">%1$s\u00A0km</string>
+    <string name="qibla_distance_m">%1$s\u00A0m</string>
+    <string name="qibla_readout_content_description">Kiblat %1$s, jarak %2$s</string>
+    <string name="qibla_aligned_description">Sejajar dengan kiblat</string>
+    <string name="near_mecca_approx_warning">Dalam lingkungan 50\u00A0km dari Mekah, lokasi anggaran mengurangkan ketepatan kiblat.</string>
+    <string name="enable_precise_location">GPS tepat</string>
 </resources>
