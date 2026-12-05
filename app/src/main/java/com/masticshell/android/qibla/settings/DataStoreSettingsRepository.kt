@@ -34,7 +34,7 @@ private const val TAG = "DataStoreSettingsRepository"
 class DataStoreSettingsRepository
 @Inject
 constructor(
-    private val preferencesDataStore: DataStore<Preferences>,
+    @SettingsDataStore private val preferencesDataStore: DataStore<Preferences>,
 ) : SettingsRepository {
 
     companion object {
@@ -50,7 +50,7 @@ constructor(
             booleanPreferencesKey(PreferenceConstants.ACCESS_LOCATION_PERMISSION_REQUESTED)
     }
 
-    override fun getTrueNorth(): Flow<Boolean> = preferencesDataStore.data.map { it[TRUE_NORTH_KEY] ?: false }
+    override fun getTrueNorth(): Flow<Boolean> = preferencesDataStore.data.map { it[TRUE_NORTH_KEY] ?: true }
 
     override suspend fun setTrueNorth(trueNorth: Boolean) {
         preferencesDataStore.edit { it[TRUE_NORTH_KEY] = trueNorth }

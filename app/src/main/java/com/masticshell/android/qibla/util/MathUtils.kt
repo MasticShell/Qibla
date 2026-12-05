@@ -64,6 +64,19 @@ object MathUtils {
     @JvmStatic fun getMagneticDeclination(location: Location): Float = getGeomagneticField(location).declination
 
     /**
+     * Returns the magnetic declination in degrees for raw coordinates at [timeMillis]. Always pass a real epoch time
+     * (defaulting to [System.currentTimeMillis]) — never `0L`, which evaluates the geomagnetic model for 1970.
+     */
+    @JvmStatic
+    fun getMagneticDeclination(
+        latitude: Double,
+        longitude: Double,
+        altitudeMeters: Double = 0.0,
+        timeMillis: Long = System.currentTimeMillis(),
+    ): Float =
+        GeomagneticField(latitude.toFloat(), longitude.toFloat(), altitudeMeters.toFloat(), timeMillis).declination
+
+    /**
      * Total field strength in µT that the geomagnetic model predicts at [location], for comparison with the measured
      * value. [GeomagneticField] reports nanotesla.
      */
@@ -71,11 +84,21 @@ object MathUtils {
     fun getExpectedMagneticFieldStrength(location: Location): Float =
         getGeomagneticField(location).fieldStrength / NANOTESLA_PER_MICROTESLA
 
+    @JvmStatic
+    fun getExpectedMagneticFieldStrength(
+        latitude: Double,
+        longitude: Double,
+        altitudeMeters: Double = 0.0,
+        timeMillis: Long = System.currentTimeMillis(),
+    ): Float =
+        GeomagneticField(latitude.toFloat(), longitude.toFloat(), altitudeMeters.toFloat(), timeMillis).fieldStrength /
+            NANOTESLA_PER_MICROTESLA
+
     private fun getGeomagneticField(location: Location): GeomagneticField {
         val latitude = location.latitude.toFloat()
         val longitude = location.longitude.toFloat()
         val altitude = location.altitude.toFloat()
-        val time = location.time
+        val time = location.time.takeIf { it > 0L } ?: System.currentTimeMillis()
         return GeomagneticField(latitude, longitude, altitude, time)
     }
 

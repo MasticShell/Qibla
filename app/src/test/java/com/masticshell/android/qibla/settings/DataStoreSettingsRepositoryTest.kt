@@ -18,9 +18,6 @@
  */
 package com.masticshell.android.qibla.settings
 
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.datastore.preferences.core.emptyPreferences
 import com.masticshell.android.qibla.data.AppNightMode
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -31,33 +28,23 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.TemporaryFolder
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DataStoreSettingsRepositoryTest {
-
-    @get:Rule val tempFolder = TemporaryFolder()
 
     private val testDispatcher = UnconfinedTestDispatcher(TestCoroutineScheduler())
     private val testScope = TestScope(testDispatcher)
 
     private val repository by lazy {
-        DataStoreSettingsRepository(
-            PreferenceDataStoreFactory.create(
-                corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-                scope = testScope,
-                produceFile = { tempFolder.newFile("test_settings.preferences_pb") },
-            ),
-        )
+        DataStoreSettingsRepository(InMemoryPreferencesDataStore())
     }
 
     // trueNorth
 
     @Test
-    fun trueNorthDefaultIsFalse() = testScope.runTest {
-        assertFalse(repository.getTrueNorth().first())
+    fun trueNorthDefaultIsTrue() = testScope.runTest {
+        assertTrue(repository.getTrueNorth().first())
     }
 
     @Test

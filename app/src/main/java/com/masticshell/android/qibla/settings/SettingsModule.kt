@@ -21,7 +21,6 @@ package com.masticshell.android.qibla.settings
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import androidx.datastore.preferences.SharedPreferencesMigration
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
@@ -33,17 +32,20 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import jakarta.inject.Singleton
 
-private const val PREFERENCES_NAME = "settings"
-private const val SHARED_PREFERENCES_NAME = "com.masticshell.android.qibla_preferences"
+private const val SETTINGS_PREFERENCES_NAME = "settings"
+private const val LOCATION_PREFERENCES_NAME = "location"
 
 val Context.preferencesDataStore: DataStore<Preferences> by
     preferencesDataStore(
-        name = PREFERENCES_NAME,
-        corruptionHandler =
-            ReplaceFileCorruptionHandler(
-                produceNewData = { emptyPreferences() },
-            ),
-        produceMigrations = { context -> listOf(SharedPreferencesMigration(context, SHARED_PREFERENCES_NAME)) },
+        name = SETTINGS_PREFERENCES_NAME,
+        corruptionHandler = ReplaceFileCorruptionHandler(produceNewData = { emptyPreferences() }),
+    )
+
+/** Dedicated DataStore excluded from cloud backup & device transfer so coordinates stay strictly on-device. */
+val Context.locationDataStore: DataStore<Preferences> by
+    preferencesDataStore(
+        name = LOCATION_PREFERENCES_NAME,
+        corruptionHandler = ReplaceFileCorruptionHandler(produceNewData = { emptyPreferences() }),
     )
 
 @Module
@@ -57,14 +59,26 @@ abstract class SettingsModule {
         dataStoreSettingsRepository: DataStoreSettingsRepository,
     ): SettingsRepository
 
+    @Binds
+    @Singleton
+    abstract fun bindLocationRepository(
+        dataStoreLocationRepository: DataStoreLocationRepository,
+    ): LocationRepository
+
     companion object {
 
         @Provides
         @Singleton
+        @SettingsDataStore
         fun providePreferencesDataStore(
             @ApplicationContext context: Context,
-        ): DataStore<Preferences> {
-            return context.preferencesDataStore
-        }
+        ): DataStore<Preferences> = context.preferencesDataStore
+
+        @Provides
+        @Singleton
+        @LocationDataStore
+        fun provideLocationDataStore(
+            @ApplicationContext context: Context,
+        ): DataStore<Preferences> = context.locationDataStore
     }
 }
