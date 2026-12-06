@@ -4,6 +4,13 @@ A lightweight, **100% offline**, **100% free and open-source (FOSS)** Qibla find
 
 Forked from [Compass](https://github.com/Kr0oked/Compass) (v2.3.1) by Philipp Bobek.
 
+<p align="center">
+  <img src="docs/screenshots/1-compass.jpg" width="23%" alt="Compass rose pointing toward Qibla" />
+  <img src="docs/screenshots/2-aligned.jpg" width="23%" alt="Green alignment highlight and Kaaba halo" />
+  <img src="docs/screenshots/3-search.jpg" width="23%" alt="Offline multilingual city search" />
+  <img src="docs/screenshots/4-map.jpg" width="23%" alt="Offline vector world map with geodesic arc to Mecca" />
+</p>
+
 ## Features
 
 - **100% offline -- zero `INTERNET` permission:** no network requests, no ads, no trackers, no analytics, and no proprietary SDKs (verified with `licensee`: 160/160 runtime dependencies under Apache-2.0, BSD-3-Clause, or LGPL-3.0-or-later; Google Play `dependenciesInfo` block disabled).
