@@ -32,9 +32,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-private const val ASSET_CITIES_CORE = "cities_core.bin.gz"
-private const val ASSET_CITIES_ALIASES = "cities_aliases.bin.gz"
-private const val ASSET_WORLD_MAP = "world_map_50m.bin.gz"
+private const val ASSET_CITIES_CORE = "cities_core.qbin"
+private const val ASSET_CITIES_ALIASES = "cities_aliases.qbin"
+private const val ASSET_WORLD_MAP = "world_map_50m.qbin"
 
 private const val EXACT_CITY_RADIUS_METERS = 3_000.0
 private const val MAX_NEARBY_CITY_RADIUS_METERS = 100_000.0

@@ -75,6 +75,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 private const val TAG = "MainActivity"
+private const val STATE_PENDING_PERMISSION_MODE = "pending_permission_mode"
 const val OPTION_INSTRUMENTED_TEST = "OPTION_INSTRUMENTED_TEST"
 
 private val GPS_TIMEOUT = 15.seconds
@@ -108,6 +109,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingPermissionMode =
+            savedInstanceState?.getString(STATE_PENDING_PERMISSION_MODE)?.let { name ->
+                runCatching { GpsRequestMode.valueOf(name) }.getOrNull()
+            }
         enableEdgeToEdge()
         setContent {
             MainContent(
@@ -146,6 +151,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        pendingPermissionMode?.let { outState.putString(STATE_PENDING_PERMISSION_MODE, it.name) }
     }
 
     override fun onResume() {
@@ -279,17 +289,20 @@ class MainActivity : ComponentActivity() {
             startExplicitGpsRequest(requirePrecise = true)
             return
         }
-        val canAskAgain =
-            ActivityCompat.shouldShowRequestPermissionRationale(this, ACCESS_FINE_LOCATION) ||
-                !hasAnyLocationPermission()
-        if (canAskAgain) {
-            pendingPermissionMode = GpsRequestMode.EXPLICIT_PRECISE_APPLY
-            accessLocationPermissionRequest.launch(arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION))
-        } else {
-            // Permanently downgraded to approximate or denied: open system app settings
-            val intent =
-                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
-            runCatching { startActivity(intent) }
+        lifecycleScope.launch {
+            val neverRequested = !settingsRepository.getAccessLocationPermissionRequested().first()
+            val canAskAgain =
+                ActivityCompat.shouldShowRequestPermissionRationale(this@MainActivity, ACCESS_FINE_LOCATION) ||
+                    neverRequested
+            if (canAskAgain) {
+                pendingPermissionMode = GpsRequestMode.EXPLICIT_PRECISE_APPLY
+                accessLocationPermissionRequest.launch(arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION))
+            } else {
+                // Permanently downgraded to approximate or denied: open system app settings
+                val intent =
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+                runCatching { startActivity(intent) }
+            }
         }
     }
 
@@ -333,7 +346,13 @@ class MainActivity : ComponentActivity() {
             val mode = pendingPermissionMode ?: GpsRequestMode.EXPLICIT_APPLY
             pendingPermissionMode = null
             lifecycleScope.launch { settingsRepository.setAccessLocationPermissionRequested(true) }
-            if (permissions.values.any { it }) {
+            val granted =
+                if (mode == GpsRequestMode.EXPLICIT_PRECISE_APPLY) {
+                    permissions[ACCESS_FINE_LOCATION] == true
+                } else {
+                    permissions.values.any { it }
+                }
+            if (granted) {
                 requestOneShotLocation(mode)
             } else {
                 onPermissionDenied(mode)

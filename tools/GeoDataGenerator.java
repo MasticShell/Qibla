@@ -56,9 +56,9 @@ import java.util.zip.ZipFile;
  *
  * <p>Outputs:
  * <ul>
- *   <li>{@code cities_core.bin.gz} (magic {@code QBLC}, version 1)</li>
- *   <li>{@code cities_aliases.bin.gz} (magic {@code QBLA}, version 1)</li>
- *   <li>{@code world_map_50m.bin.gz} (magic {@code QBLM}, version 1)</li>
+ *   <li>{@code cities_core.qbin} (gzip-compressed, magic {@code QBLC}, version 1)</li>
+ *   <li>{@code cities_aliases.qbin} (gzip-compressed, magic {@code QBLA}, version 1)</li>
+ *   <li>{@code world_map_50m.qbin} (gzip-compressed, magic {@code QBLM}, version 1)</li>
  * </ul>
  */
 public final class GeoDataGenerator {
@@ -97,11 +97,11 @@ public final class GeoDataGenerator {
         Map<String, String> admin1Map = loadAdmin1(admin1Txt);
         System.out.printf(Locale.US, "Loaded %,d admin1 regions%n", admin1Map.size());
 
-        buildCities(citiesZip, admin1Map, outDir.resolve("cities_core.bin.gz"), outDir.resolve("cities_aliases.bin.gz"));
-        buildWorldMap(geoJson, outDir.resolve("world_map_50m.bin.gz"));
+        buildCities(citiesZip, admin1Map, outDir.resolve("cities_core.qbin"), outDir.resolve("cities_aliases.qbin"));
+        buildWorldMap(geoJson, outDir.resolve("world_map_50m.qbin"));
 
         System.out.println("=== Output SHA-256 ===");
-        for (String name : List.of("cities_core.bin.gz", "cities_aliases.bin.gz", "world_map_50m.bin.gz")) {
+        for (String name : List.of("cities_core.qbin", "cities_aliases.qbin", "world_map_50m.qbin")) {
             Path p = outDir.resolve(name);
             System.out.printf(Locale.US, "%s: %,d bytes (%.2f MB) sha256=%s%n",
                 name, Files.size(p), Files.size(p) / 1048576.0, sha256(p));

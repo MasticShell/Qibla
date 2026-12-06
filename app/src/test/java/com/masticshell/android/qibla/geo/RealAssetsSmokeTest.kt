@@ -35,9 +35,9 @@ class RealAssetsSmokeTest {
 
     @Test
     fun bundledCitiesAndWorldMapLoadSearchAndReverseGeocode() {
-        val core = assetFile("cities_core.bin.gz").inputStream().use(CityDatabase::loadCore)
-        val aliases = assetFile("cities_aliases.bin.gz").inputStream().use(CityDatabase::loadAliases)
-        val map = assetFile("world_map_50m.bin.gz").inputStream().use(WorldMapDatabase::load)
+        val core = assetFile("cities_core.qbin").inputStream().use(CityDatabase::loadCore)
+        val aliases = assetFile("cities_aliases.qbin").inputStream().use(CityDatabase::loadAliases)
+        val map = assetFile("world_map_50m.qbin").inputStream().use(WorldMapDatabase::load)
 
         assertTrue("Expected > 200k cities, got ${core.cityCount}", core.cityCount > 200_000)
         assertTrue("Expected > 1000 rings, got ${map.ringCount}", map.ringCount > 1_000)

@@ -12,11 +12,13 @@ This directory contains `GeoDataGenerator.java`, a zero-dependency standalone JD
 
 ## Generated Assets
 
-| Asset                                       | Contents                                                                                                                       |                  Size | SHA-256                                                            |
-|:--------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------|----------------------:|:-------------------------------------------------------------------|
-| `app/src/main/assets/cities_core.bin.gz`    | 237,637 settlements (`cities500`), 246 ISO-3166 countries, 3,518 `admin1` regions, sorted by population descending (`QBLC` v1) | 4,065,359 B (3.88 MB) | `c246ed180d2e922600485c23af48466c2537c88d4692322e770bc29fefafb670` |
-| `app/src/main/assets/cities_aliases.bin.gz` | 890,594 deduplicated normalized multilingual search aliases across 50+ languages (`QBLA` v1)                                   | 6,110,740 B (5.83 MB) | `98dd1b51c3db26a560d32f5b0b7c1c60bb3b36691a6954247d3d6a6faca80ef8` |
-| `app/src/main/assets/world_map_50m.bin.gz`  | 1,620 exterior country/island rings, 97,794 vertices quantized to 0.001° (~110 m), delta zigzag-varint (`QBLM` v1)             |   271,242 B (0.26 MB) | `ca5365b829ce4833e5a3ed928665033357fb6feb5f843ebdc18a6077ccc16cb8` |
+| Asset                                     | Contents                                                                                                                             |                  Size | SHA-256                                                            |
+|:------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------|----------------------:|:-------------------------------------------------------------------|
+| `app/src/main/assets/cities_core.qbin`    | 237,637 settlements (`cities500`), 246 ISO-3166 countries, 3,518 `admin1` regions, sorted by population descending (`QBLC` v1, gzip) | 4,065,359 B (3.88 MB) | `c246ed180d2e922600485c23af48466c2537c88d4692322e770bc29fefafb670` |
+| `app/src/main/assets/cities_aliases.qbin` | 890,594 deduplicated normalized multilingual search aliases across 50+ languages (`QBLA` v1, gzip)                                   | 6,110,740 B (5.83 MB) | `98dd1b51c3db26a560d32f5b0b7c1c60bb3b36691a6954247d3d6a6faca80ef8` |
+| `app/src/main/assets/world_map_50m.qbin`  | 1,620 exterior country/island rings, 97,794 vertices quantized to 0.001° (~110 m), delta zigzag-varint (`QBLM` v1, gzip)             |   271,242 B (0.26 MB) | `ca5365b829ce4833e5a3ed928665033357fb6feb5f843ebdc18a6077ccc16cb8` |
+
+> Note: The `.qbin` extension (instead of `.bin.gz`) prevents Android's AAPT2 from auto-gunzipping and stripping `.gz` during APK packaging; files are standard gzip streams stored uncompressed in the APK via `noCompress += listOf("qbin")`.
 
 ## Regenerating
 

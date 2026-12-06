@@ -27,7 +27,7 @@ import java.util.zip.GZIPInputStream
 
 private const val MAP_FORMAT_VERSION = 1
 
-/** Decodes `world_map_50m.bin.gz` (`QBLM` v1) containing Natural Earth 1:50m country/island exterior polygon rings. */
+/** Decodes `world_map_50m.qbin` (`QBLM` v1) containing Natural Earth 1:50m country/island exterior polygon rings. */
 class WorldMapDatabase
 private constructor(
     val rings: Array<WorldMapRing>,

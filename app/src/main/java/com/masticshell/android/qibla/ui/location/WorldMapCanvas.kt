@@ -78,6 +78,14 @@ private const val MIN_ZOOM = 1f
 private const val MAX_ZOOM = 250f
 private const val MAX_MERCATOR_LAT = 85.0
 
+private class ProjectedRing(
+    val minNx: Float,
+    val minNy: Float,
+    val maxNx: Float,
+    val maxNy: Float,
+    val nxNyPairs: FloatArray,
+)
+
 /**
  * Interactive 100% offline vector world map drawn directly on a Compose [Canvas] using Natural Earth 1:50m country
  * boundaries, Web Mercator projection, progressive `cities500` markers with label collision rejection, a Mecca `🕋`
@@ -153,6 +161,28 @@ fun WorldMapCanvas(
             }
         }
 
+    val projectedRings =
+        remember(worldMap) {
+            worldMap?.rings?.mapNotNull { ring ->
+                val pairs = ring.lonLatPairs
+                if (pairs.size < 6) return@mapNotNull null
+                val out = FloatArray(pairs.size)
+                var i = 0
+                while (i < pairs.size) {
+                    out[i] = lonToNx(pairs[i].toDouble())
+                    out[i + 1] = latToNy(pairs[i + 1].toDouble())
+                    i += 2
+                }
+                ProjectedRing(
+                    minNx = lonToNx(ring.minLon.toDouble()),
+                    minNy = latToNy(ring.maxLat.toDouble()),
+                    maxNx = lonToNx(ring.maxLon.toDouble()),
+                    maxNy = latToNy(ring.minLat.toDouble()),
+                    nxNyPairs = out,
+                )
+            } ?: emptyList()
+        }
+
     val reusablePath = remember { Path() }
 
     Box(
@@ -209,41 +239,41 @@ fun WorldMapCanvas(
                 fun toScreenX(lon: Double): Float = halfW + (lonToNx(lon) - centerNx) * worldPx
                 fun toScreenY(lat: Double): Float = halfH + (latToNy(lat) - centerNy) * worldPx
 
-                val viewMinLon = nxToLon(((0f - halfW) / worldPx + centerNx).coerceIn(0f, 1f)).toFloat()
-                val viewMaxLon = nxToLon(((size.width - halfW) / worldPx + centerNx).coerceIn(0f, 1f)).toFloat()
-                val viewMaxLat = nyToLat(((0f - halfH) / worldPx + centerNy).coerceIn(0f, 1f)).toFloat()
-                val viewMinLat = nyToLat(((size.height - halfH) / worldPx + centerNy).coerceIn(0f, 1f)).toFloat()
+                val viewMinNx = ((0f - halfW) / worldPx + centerNx).coerceIn(0f, 1f)
+                val viewMaxNx = ((size.width - halfW) / worldPx + centerNx).coerceIn(0f, 1f)
+                val viewMinNy = ((0f - halfH) / worldPx + centerNy).coerceIn(0f, 1f)
+                val viewMaxNy = ((size.height - halfH) / worldPx + centerNy).coerceIn(0f, 1f)
 
                 // Subtle graticule lines
                 drawGraticule(worldPx, halfW, halfH, centerNx, centerNy, borderColor.copy(alpha = 0.25f))
 
-                // Country / island polygons with bounding-box frustum culling
+                // Country / island polygons with pre-projected Web Mercator coordinates & frustum culling
                 val borderStroke = Stroke(width = (0.8.dp.toPx()).coerceIn(0.6f, 2f))
-                for (ring in worldMap.rings) {
+                for (ring in projectedRings) {
                     if (
-                        ring.maxLon < viewMinLon ||
-                            ring.minLon > viewMaxLon ||
-                            ring.maxLat < viewMinLat ||
-                            ring.minLat > viewMaxLat
+                        ring.maxNx < viewMinNx ||
+                            ring.minNx > viewMaxNx ||
+                            ring.maxNy < viewMinNy ||
+                            ring.minNy > viewMaxNy
                     ) {
                         continue
                     }
                     // Skip tiny islets that occupy less than ~1 px at the current zoom
-                    val spanPx = ((ring.maxLon - ring.minLon) / 360f) * worldPx
-                    if (spanPx < 0.8f && ((ring.maxLat - ring.minLat) / 180f) * worldPx < 0.8f) continue
+                    if ((ring.maxNx - ring.minNx) * worldPx < 0.8f && (ring.maxNy - ring.minNy) * worldPx < 0.8f) {
+                        continue
+                    }
 
-                    val pairs = ring.lonLatPairs
-                    if (pairs.size < 6) continue
+                    val pairs = ring.nxNyPairs
                     reusablePath.rewind()
-                    var firstX = toScreenX(pairs[0].toDouble())
-                    var firstY = toScreenY(pairs[1].toDouble())
+                    val firstX = halfW + (pairs[0] - centerNx) * worldPx
+                    val firstY = halfH + (pairs[1] - centerNy) * worldPx
                     reusablePath.moveTo(firstX, firstY)
                     var lastX = firstX
                     var lastY = firstY
                     var i = 2
                     while (i < pairs.size) {
-                        val x = toScreenX(pairs[i].toDouble())
-                        val y = toScreenY(pairs[i + 1].toDouble())
+                        val x = halfW + (pairs[i] - centerNx) * worldPx
+                        val y = halfH + (pairs[i + 1] - centerNy) * worldPx
                         if (abs(x - lastX) >= 0.75f || abs(y - lastY) >= 0.75f) {
                             reusablePath.lineTo(x, y)
                             lastX = x

@@ -34,6 +34,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -132,6 +133,7 @@ constructor(
     fun onMapViewportChanged(minLon: Double, minLat: Double, maxLon: Double, maxLat: Double) {
         viewportJob?.cancel()
         viewportJob = viewModelScope.launch {
+            delay(80)
             visibleMapCitiesFlow.value =
                 geoRepository.getCitiesInBounds(minLon, minLat, maxLon, maxLat, MAP_VIEWPORT_CITY_LIMIT)
         }

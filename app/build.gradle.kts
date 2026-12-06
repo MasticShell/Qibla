@@ -103,7 +103,7 @@ android {
     }
     androidResources {
         generateLocaleConfig = true
-        noCompress += listOf("gz")
+        noCompress += listOf("qbin")
     }
     dependenciesInfo {
         includeInApk = false

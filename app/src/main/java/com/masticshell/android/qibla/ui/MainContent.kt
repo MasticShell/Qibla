@@ -112,8 +112,14 @@ fun MainContent(
             }
             composable("location") {
                 val pickerViewModel = locationPickerViewModel ?: return@composable
+                val activity = LocalActivity.current
                 DisposableEffect(pickerViewModel) {
-                    onDispose { pickerViewModel.resetSession() }
+                    onDispose {
+                        if (activity?.isChangingConfigurations != true) {
+                            onCancelGpsRequest()
+                            pickerViewModel.resetSession()
+                        }
+                    }
                 }
                 val savedLocation by compassViewModel.getSavedLocationFlow().collectAsState()
                 val gpsLoading by compassViewModel.getGpsRefreshInProgressFlow().collectAsState()
