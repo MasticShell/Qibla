@@ -36,7 +36,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -53,7 +52,6 @@ import com.masticshell.android.qibla.ui.theme.LocalQiblaSemanticColors
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
-import kotlin.math.sqrt
 
 @Composable
 fun CompassRose(
@@ -84,21 +82,10 @@ fun CompassRose(
                             fontSize = (metrics.canvasSize * 0.048f).toSp(),
                             fontWeight = FontWeight.Bold,
                         ),
-                    degreeStyle = TextStyle(fontSize = (metrics.canvasSize * 0.025f).toSp()),
-                    azimuthStyle =
-                        drawData.azimuthTypography.copy(
-                            fontSize = (metrics.canvasSize * 0.100f).toSp(),
-                            color = if (drawData.isQiblaAligned) drawData.alignedColor else drawData.onSurfaceColor,
-                        ),
-                    cardinalDirectionStyle =
-                        drawData.cardinalDirectionTypography.copy(
-                            fontSize = (metrics.canvasSize * 0.052f).toSp(),
-                            color = drawData.onSurfaceColor,
-                        ),
-                    kaabaStyle = TextStyle(fontSize = (metrics.canvasSize * 0.054f).toSp()),
+                    degreeStyle = TextStyle(fontSize = (metrics.canvasSize * 0.026f).toSp()),
+                    kaabaStyle = TextStyle(fontSize = (metrics.canvasSize * 0.052f).toSp()),
                 )
 
-            drawCenterText(metrics, styles, drawData)
             drawRotatingRose(metrics, styles, drawData)
             drawHeadingIndicator(metrics, drawData)
         }
@@ -116,8 +103,6 @@ private fun rememberCompassDrawData(
     val errorColor = MaterialTheme.colorScheme.error
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     val semanticColors = LocalQiblaSemanticColors.current
-    val azimuthTypography = MaterialTheme.typography.displaySmall
-    val cardinalDirectionTypography = MaterialTheme.typography.titleLarge
     val northAbbreviation = stringResource(R.string.cardinal_direction_north_abbreviation)
     val eastAbbreviation = stringResource(R.string.cardinal_direction_east_abbreviation)
     val southAbbreviation = stringResource(R.string.cardinal_direction_south_abbreviation)
@@ -137,14 +122,10 @@ private fun rememberCompassDrawData(
         azimuthDegrees = azimuth.degrees,
         qiblaDialDegrees = qiblaDialAzimuth?.degrees,
         isQiblaAligned = isQiblaAligned && qiblaDialAzimuth != null,
-        azimuthTypography = azimuthTypography,
-        cardinalDirectionTypography = cardinalDirectionTypography,
         northAbbreviation = northAbbreviation,
         eastAbbreviation = eastAbbreviation,
         southAbbreviation = southAbbreviation,
         westAbbreviation = westAbbreviation,
-        azimuthText = azimuthText,
-        cardinalDirectionText = cardinalDirectionText,
         description = description,
         stateDescription = stateDescription,
     )
@@ -153,10 +134,10 @@ private fun rememberCompassDrawData(
 private fun DrawScope.drawHeadingIndicator(metrics: CompassMetrics, drawData: CompassDrawData) {
     val indicatorColor = if (drawData.isQiblaAligned) drawData.alignedColor else drawData.primaryColor
 
-    // Top arrowhead sits just outside the dedicated Kaaba ring so it never overlaps 🕋 when aligned.
-    val triangleTipY = metrics.center.y - metrics.canvasSize * 0.496f
-    val triangleBaseY = metrics.center.y - metrics.canvasSize * 0.474f
-    val triangleHalfWidth = metrics.canvasSize * 0.024f
+    // Bold top arrowhead (matching upstream Compass weight) just outside the Kaaba track + green halo.
+    val triangleTipY = metrics.center.y - metrics.canvasSize * 0.498f
+    val triangleBaseY = metrics.center.y - metrics.canvasSize * 0.460f
+    val triangleHalfWidth = metrics.canvasSize * 0.033f
 
     val indicatorPath =
         Path().apply {
@@ -167,7 +148,7 @@ private fun DrawScope.drawHeadingIndicator(metrics: CompassMetrics, drawData: Co
         }
     drawPath(path = indicatorPath, color = indicatorColor)
 
-    // Matching index needle on the tick ring for crisp heading reading (unobstructed Kaaba track between them).
+    // Matching bold index needle on the tick ring (unobstructed Kaaba track between arrowhead and needle).
     val lineTopY =
         if (drawData.qiblaDialDegrees == null) {
             triangleBaseY
@@ -177,74 +158,9 @@ private fun DrawScope.drawHeadingIndicator(metrics: CompassMetrics, drawData: Co
     drawLine(
         color = indicatorColor,
         start = Offset(metrics.center.x, lineTopY),
-        end = Offset(metrics.center.x, metrics.center.y - metrics.outerRadius * 0.94f),
-        strokeWidth = metrics.canvasSize * 0.014f,
-        cap = StrokeCap.Round,
-    )
-}
-
-private fun DrawScope.drawCenterText(
-    metrics: CompassMetrics,
-    styles: CompassStyles,
-    drawData: CompassDrawData,
-) {
-    val measuredAzimuth = drawData.textMeasurer.measure(text = drawData.azimuthText, style = styles.azimuthStyle)
-    val measuredCardinalDirection = measureCardinalDirection(metrics, styles, drawData, measuredAzimuth.size.height)
-    val totalHeight = measuredAzimuth.size.height + metrics.textGap + measuredCardinalDirection.size.height
-    val topY = metrics.center.y - totalHeight / 2f
-
-    drawText(
-        measuredAzimuth,
-        topLeft =
-            Offset(
-                metrics.center.x - measuredAzimuth.size.width / 2f,
-                topY,
-            ),
-    )
-    drawText(
-        measuredCardinalDirection,
-        topLeft =
-            Offset(
-                metrics.center.x - measuredCardinalDirection.size.width / 2f,
-                topY + measuredAzimuth.size.height + metrics.textGap,
-            ),
-    )
-}
-
-private fun measureCardinalDirection(
-    metrics: CompassMetrics,
-    styles: CompassStyles,
-    drawData: CompassDrawData,
-    azimuthHeight: Int,
-): TextLayoutResult {
-    val measured =
-        drawData.textMeasurer.measure(
-            text = drawData.cardinalDirectionText,
-            style = styles.cardinalDirectionStyle,
-            softWrap = false,
-        )
-
-    val abbreviationHeight =
-        drawData.textMeasurer
-            .measure(
-                text = drawData.northAbbreviation,
-                style = styles.cardinalStyle,
-            )
-            .size
-            .height
-    val clearRadius = metrics.cardinalRadius - abbreviationHeight / 2f
-    val bottomY = (azimuthHeight + metrics.textGap + measured.size.height) / 2f
-    val maxWidth = 2f * sqrt((clearRadius * clearRadius - bottomY * bottomY).coerceAtLeast(0f))
-
-    if (measured.size.width <= maxWidth) {
-        return measured
-    }
-
-    val scale = maxWidth / measured.size.width
-    return drawData.textMeasurer.measure(
-        text = drawData.cardinalDirectionText,
-        style = styles.cardinalDirectionStyle.copy(fontSize = styles.cardinalDirectionStyle.fontSize * scale),
-        softWrap = false,
+        end = Offset(metrics.center.x, metrics.center.y - metrics.outerRadius * 0.92f),
+        strokeWidth = metrics.canvasSize * 0.019f,
+        cap = if (drawData.qiblaDialDegrees == null) StrokeCap.Square else StrokeCap.Round,
     )
 }
 
@@ -281,7 +197,7 @@ private fun DrawScope.drawQiblaMarker(
         color = accentColor,
         start = Offset(metrics.center.x + tickInner * sinAngle, metrics.center.y - tickInner * cosAngle),
         end = Offset(metrics.center.x + tickOuter * sinAngle, metrics.center.y - tickOuter * cosAngle),
-        strokeWidth = metrics.canvasSize * 0.012f,
+        strokeWidth = metrics.canvasSize * 0.014f,
         cap = StrokeCap.Round,
     )
 
@@ -290,7 +206,7 @@ private fun DrawScope.drawQiblaMarker(
     val tx = metrics.center.x + metrics.qiblaRadius * sinAngle
     val ty = metrics.center.y - metrics.qiblaRadius * cosAngle
     val measuredKaaba = drawData.textMeasurer.measure(text = KAABA_EMOJI, style = styles.kaabaStyle)
-    val haloRadius = maxOf(measuredKaaba.size.width, measuredKaaba.size.height) * 0.50f
+    val haloRadius = maxOf(measuredKaaba.size.width, measuredKaaba.size.height) * 0.63f
 
     withTransform({
         translate(tx, ty)
@@ -306,7 +222,7 @@ private fun DrawScope.drawQiblaMarker(
                 color = drawData.alignedColor,
                 radius = haloRadius,
                 center = Offset.Zero,
-                style = Stroke(width = metrics.canvasSize * 0.007f),
+                style = Stroke(width = metrics.canvasSize * 0.0065f),
             )
         }
         drawText(
@@ -426,37 +342,30 @@ private class CompassDrawData(
     val azimuthDegrees: Float,
     val qiblaDialDegrees: Float?,
     val isQiblaAligned: Boolean,
-    val azimuthTypography: TextStyle,
-    val cardinalDirectionTypography: TextStyle,
     val northAbbreviation: String,
     val eastAbbreviation: String,
     val southAbbreviation: String,
     val westAbbreviation: String,
-    val azimuthText: String,
-    val cardinalDirectionText: String,
     val description: String,
     val stateDescription: String,
 )
 
 /**
- * Dedicated concentric rings preventing overlap between N/E/S/W, tick marks, degree numbers, and radial `🕋` at every
- * azimuth from 0° to 359°.
+ * Dedicated concentric rings preventing overlap between N/E/S/W, tick marks, degree numbers, radial `🕋` + green halo,
+ * and the top heading arrowhead at every azimuth from 0° to 359°.
  */
 private data class CompassMetrics(val canvasSize: Float, val center: Offset) {
-    val cardinalRadius = canvasSize * 0.240f
-    val outerRadius = canvasSize * 0.298f
-    val labelRadius = canvasSize * 0.376f
-    val qiblaRadius = canvasSize * 0.436f
+    val cardinalRadius = canvasSize * 0.218f
+    val outerRadius = canvasSize * 0.274f
+    val labelRadius = canvasSize * 0.344f
+    val qiblaRadius = canvasSize * 0.412f
     val highlightedTickStroke = canvasSize * 0.009f
     val smallTickStroke = canvasSize * 0.003f
-    val textGap = canvasSize * 0.010f
 }
 
 private data class CompassStyles(
     val cardinalStyle: TextStyle,
     val degreeStyle: TextStyle,
-    val azimuthStyle: TextStyle,
-    val cardinalDirectionStyle: TextStyle,
     val kaabaStyle: TextStyle,
 )
 

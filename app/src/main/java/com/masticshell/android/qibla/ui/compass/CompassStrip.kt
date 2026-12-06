@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -76,6 +75,7 @@ fun CompassStrip(
     modifier: Modifier = Modifier,
     qiblaDialAzimuth: Azimuth? = null,
     isQiblaAligned: Boolean = false,
+    showReadout: Boolean = true,
 ) {
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     val primaryColor = MaterialTheme.colorScheme.primary
@@ -148,17 +148,13 @@ fun CompassStrip(
                 drawQiblaOnStrip(data)
             }
 
-            Text(
-                text = bearingText,
-                style = MaterialTheme.typography.displaySmall,
-                color = if (aligned) semanticColors.aligned else onSurfaceColor,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-            Text(
-                text = cardinalDirectionText,
-                style = MaterialTheme.typography.titleLarge,
-                color = onSurfaceColor,
-            )
+            if (showReadout) {
+                HeadingReadout(
+                    azimuth = bearing,
+                    isAligned = aligned,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
         }
     }
 }
@@ -219,9 +215,9 @@ private fun DrawScope.drawReticle(data: CompassStripDrawData) {
     val centerX = size.width / 2f
     val baselineY = size.height * 0.74f
     val reticleColor = if (data.isQiblaAligned) data.alignedColor else data.primaryColor
-    val apexY = size.height * 0.39f
+    val apexY = size.height * 0.37f
     val baseY = size.height * 0.48f
-    val halfWidth = size.height * 0.05f
+    val halfWidth = size.height * 0.064f
 
     val path =
         Path().apply {
@@ -235,7 +231,7 @@ private fun DrawScope.drawReticle(data: CompassStripDrawData) {
         color = reticleColor,
         start = Offset(centerX, baseY),
         end = Offset(centerX, baselineY),
-        strokeWidth = size.height * 0.018f,
+        strokeWidth = size.height * 0.024f,
         cap = StrokeCap.Round,
     )
 }
@@ -264,7 +260,7 @@ private fun DrawScope.drawQiblaOnStrip(data: CompassStripDrawData) {
 
         val measured = data.textMeasurer.measure(KAABA_EMOJI, data.kaabaStyle)
         if (data.isQiblaAligned) {
-            val radius = maxOf(measured.size.width, measured.size.height) * 0.62f
+            val radius = maxOf(measured.size.width, measured.size.height) * 0.63f
             drawCircle(color = data.alignedContainerColor, radius = radius, center = Offset(x, kaabaCenterY))
             drawCircle(
                 color = data.alignedColor,

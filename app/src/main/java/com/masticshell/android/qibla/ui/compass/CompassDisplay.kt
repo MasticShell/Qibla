@@ -120,6 +120,7 @@ fun CompassDisplay(
                     bearing = reading.sightingBearing,
                     qiblaDialAzimuth = directionalQibla?.dialAzimuth,
                     isQiblaAligned = aligned,
+                    showReadout = false,
                     modifier = Modifier.fillMaxSize(),
                 )
 

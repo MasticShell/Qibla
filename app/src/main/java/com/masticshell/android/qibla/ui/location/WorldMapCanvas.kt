@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -103,6 +104,7 @@ fun WorldMapCanvas(
 ) {
     val oceanColor = MaterialTheme.colorScheme.surfaceContainerLowest
     val landColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    val labelHaloColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.88f)
     val borderColor = MaterialTheme.colorScheme.outlineVariant
     val primaryColor = MaterialTheme.colorScheme.primary
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
@@ -325,6 +327,7 @@ fun WorldMapCanvas(
                     }
                 val dotRadius = if (zoom > 15f) 3.dp.toPx() else 2.2.dp.toPx()
                 val labelMargin = 4.dp.toPx()
+                val labelHaloStroke = Stroke(width = 2.6.dp.toPx(), join = StrokeJoin.Round)
 
                 for (city in visibleCities) {
                     val cx = toScreenX(city.longitude)
@@ -356,7 +359,14 @@ fun WorldMapCanvas(
                                 placedBoxes.none { it.overlaps(box) }
                         ) {
                             placedBoxes.add(box)
-                            drawText(measured, topLeft = Offset(lx, ly))
+                            val topLeft = Offset(lx, ly)
+                            drawText(
+                                textLayoutResult = measured,
+                                color = labelHaloColor,
+                                topLeft = topLeft,
+                                drawStyle = labelHaloStroke,
+                            )
+                            drawText(measured, topLeft = topLeft)
                         }
                     }
                 }

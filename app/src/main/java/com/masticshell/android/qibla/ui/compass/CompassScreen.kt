@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -57,6 +58,7 @@ import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -67,15 +69,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.masticshell.android.qibla.R
 import com.masticshell.android.qibla.data.Azimuth
@@ -89,6 +98,7 @@ import com.masticshell.android.qibla.data.SavedLocation
 import com.masticshell.android.qibla.ui.TestConstants
 import com.masticshell.android.qibla.ui.theme.AppTheme
 import com.masticshell.android.qibla.ui.theme.LocalQiblaSemanticColors
+import kotlin.math.roundToInt
 
 private val COMPACT_HEIGHT_BREAKPOINT = 480.dp
 
@@ -158,11 +168,27 @@ private fun CompassContent(
     onRefreshGps: () -> Unit,
     onRequestPreciseGps: () -> Unit,
 ) {
+    val compassReading by viewModel.getCompassReadingFlow().collectAsState()
     val savedLocation by viewModel.getSavedLocationFlow().collectAsState()
     val qiblaReading by viewModel.getQiblaReadingFlow().collectAsState()
     val gpsCheckState by viewModel.getGpsCheckStateFlow().collectAsState()
     val gpsRefreshInProgress by viewModel.getGpsRefreshInProgressFlow().collectAsState()
     val showMagneticFieldStrength by viewModel.getShowMagneticFieldStrengthFlow().collectAsState()
+
+    val isHintRegime = compassReading.regime == CompassRegime.HINT
+    var frozenHeadingAzimuth by remember { mutableStateOf(compassReading.azimuth) }
+    if (!isHintRegime) {
+        frozenHeadingAzimuth =
+            if (compassReading.regime == CompassRegime.SIGHTING) {
+                compassReading.sightingBearing
+            } else {
+                compassReading.azimuth
+            }
+    }
+    val displayedAzimuth = frozenHeadingAzimuth
+    val headingAligned = qiblaReading?.takeUnless { it.isAtKaaba }?.isAligned == true && !isHintRegime
+    val headingAlpha = if (isHintRegime) 0.28f else 1f
+    val showNearMeccaBanner = qiblaReading?.isNearMeccaWithoutPreciseGps == true
 
     BoxWithConstraints(
         modifier =
@@ -199,17 +225,26 @@ private fun CompassContent(
                         onOpenLocationPicker = onOpenLocationPicker,
                         onRefreshGps = onRefreshGps,
                     )
-                    if (qiblaReading?.isNearMeccaWithoutPreciseGps == true) {
+                    if (showNearMeccaBanner) {
                         Spacer(modifier = Modifier.height(8.dp))
                         NearMeccaWarningBanner(onRequestPreciseGps = onRequestPreciseGps)
                     }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    HeadingReadout(
+                        azimuth = displayedAzimuth,
+                        isAligned = headingAligned,
+                        modifier = Modifier.alpha(headingAlpha),
+                    )
                     qiblaReading?.let { reading ->
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
                         QiblaReadoutPill(qiblaReading = reading)
                     }
                 }
             }
         } else {
+            val reservedVertical = if (showNearMeccaBanner) 272.dp else 216.dp
+            val compassDiameter = minOf(maxWidth, (maxHeight - reservedVertical).coerceAtLeast(180.dp))
+
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -222,7 +257,7 @@ private fun CompassContent(
                     onRefreshGps = onRefreshGps,
                 )
 
-                if (qiblaReading?.isNearMeccaWithoutPreciseGps == true) {
+                if (showNearMeccaBanner) {
                     Spacer(modifier = Modifier.height(8.dp))
                     NearMeccaWarningBanner(
                         onRequestPreciseGps = onRequestPreciseGps,
@@ -230,14 +265,34 @@ private fun CompassContent(
                     )
                 }
 
-                Box(modifier = Modifier.weight(1f).fillMaxWidth().padding(vertical = 8.dp)) {
-                    CompassDisplay(viewModel = viewModel, modifier = Modifier.fillMaxSize())
+                Spacer(modifier = Modifier.weight(0.55f))
+
+                Box(modifier = Modifier.fillMaxWidth().height(compassDiameter), contentAlignment = Alignment.Center) {
+                    CompassDisplay(
+                        viewModel = viewModel,
+                        modifier =
+                            if (compassReading.regime == CompassRegime.SIGHTING) {
+                                Modifier.fillMaxSize()
+                            } else {
+                                Modifier.size(compassDiameter)
+                            },
+                    )
                     if (showMagneticFieldStrength) {
                         Box(modifier = Modifier.align(Alignment.TopEnd)) {
                             MagneticFieldStrengthReadout(viewModel = viewModel)
                         }
                     }
                 }
+
+                Spacer(modifier = Modifier.weight(1f))
+
+                HeadingReadout(
+                    azimuth = displayedAzimuth,
+                    isAligned = headingAligned,
+                    modifier = Modifier.alpha(headingAlpha),
+                )
+
+                Spacer(modifier = Modifier.weight(1f))
 
                 Box(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
@@ -247,9 +302,90 @@ private fun CompassContent(
                     if (reading != null) {
                         QiblaReadoutPill(qiblaReading = reading)
                     } else {
-                        Spacer(modifier = Modifier.height(40.dp))
+                        Spacer(modifier = Modifier.height(44.dp))
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Two-line heading readout (`119°` over `Sud-Est`) with optical centering on the numeric digits and tight kerning on
+ * the hanging `°` symbol so the angle stays centered directly above the Qibla pill.
+ */
+@Composable
+internal fun HeadingReadout(
+    azimuth: Azimuth,
+    isAligned: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val semanticColors = LocalQiblaSemanticColors.current
+    val onSurfaceColor = MaterialTheme.colorScheme.onSurface
+    val degreeColor = if (isAligned) semanticColors.aligned else onSurfaceColor
+    val cardinalDirectionText = stringResource(azimuth.cardinalDirection.labelResourceId)
+
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        OpticalDegreesText(
+            degrees = azimuth.roundedDegrees,
+            color = degreeColor,
+            style = MaterialTheme.typography.displaySmall,
+        )
+        Text(
+            text = cardinalDirectionText,
+            style = MaterialTheme.typography.titleLarge,
+            color = onSurfaceColor,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun OpticalDegreesText(
+    degrees: Int,
+    color: Color,
+    style: TextStyle,
+    modifier: Modifier = Modifier,
+) {
+    val accessibleText = stringResource(R.string.degrees, degrees)
+    val degreeSymbolStyle = style.copy(fontSize = style.fontSize * 0.88f, lineHeight = style.lineHeight * 0.88f)
+
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Layout(
+            modifier = modifier.clearAndSetSemantics { contentDescription = accessibleText },
+            content = {
+                Text(
+                    text = degrees.toString(),
+                    style = style,
+                    color = color,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+                Text(
+                    text = "°",
+                    style = degreeSymbolStyle,
+                    color = color,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            },
+        ) { measurables, constraints ->
+            val loose = constraints.copy(minWidth = 0, minHeight = 0)
+            val digits = measurables[0].measure(loose)
+            val symbol = measurables[1].measure(loose)
+            // Pull ° snug against the digits to remove Roboto's visible left side-bearing at large sizes.
+            val overlapPx = (symbol.width * 0.22f).roundToInt()
+            val hangPx = (symbol.width - overlapPx).coerceAtLeast(0)
+            // Symmetric padding keeps the digits themselves centered on the parent's vertical axis.
+            val width = digits.width + hangPx * 2
+            val height = maxOf(digits.height, symbol.height)
+            layout(width, height) {
+                digits.placeRelative(x = hangPx, y = 0)
+                symbol.placeRelative(x = hangPx + digits.width - overlapPx, y = 0)
             }
         }
     }
