@@ -102,7 +102,7 @@ fun CompassStrip(
             color = onSurfaceColor,
             fontWeight = FontWeight.Bold,
         )
-    val kaabaStyle = TextStyle(fontSize = 22.sp)
+    val kaabaStyle = TextStyle(fontSize = 20.sp)
     val edgeIndicatorStyle =
         MaterialTheme.typography.labelLarge.copy(
             color = onSurfaceColor,
@@ -113,6 +113,7 @@ fun CompassStrip(
     // Degrees always increase clockwise; the ruler and edge badges must stay LTR in right-to-left locales.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         val textMeasurer = rememberTextMeasurer(cacheSize = 32)
+        val kaabaGlyphMetrics = rememberKaabaGlyphMetrics(textMeasurer)
         Column(
             modifier =
                 modifier.semantics {
@@ -128,6 +129,7 @@ fun CompassStrip(
                 val data =
                     CompassStripDrawData(
                         textMeasurer = textMeasurer,
+                        kaabaGlyphMetrics = kaabaGlyphMetrics,
                         bearingDegrees = bearing.degrees,
                         qiblaDialDegrees = qiblaDialAzimuth?.degrees,
                         isQiblaAligned = aligned,
@@ -244,7 +246,7 @@ private fun DrawScope.drawQiblaOnStrip(data: CompassStripDrawData) {
     val halfVisible = VISIBLE_SPAN_DEGREES / 2f
     val delta = QiblaCalculator.signedDelta(qiblaDegrees - data.bearingDegrees)
 
-    val kaabaCenterY = size.height * 0.20f
+    val kaabaCenterY = size.height * 0.19f
     val edgePad = 8.dp.toPx()
 
     if (abs(delta) <= halfVisible - 2f) {
@@ -259,19 +261,15 @@ private fun DrawScope.drawQiblaOnStrip(data: CompassStripDrawData) {
         )
 
         val measured = data.textMeasurer.measure(KAABA_EMOJI, data.kaabaStyle)
-        if (data.isQiblaAligned) {
-            val radius = maxOf(measured.size.width, measured.size.height) * 0.63f
-            drawCircle(color = data.alignedContainerColor, radius = radius, center = Offset(x, kaabaCenterY))
-            drawCircle(
-                color = data.alignedColor,
-                radius = radius,
-                center = Offset(x, kaabaCenterY),
-                style = Stroke(width = 2.dp.toPx()),
-            )
-        }
-        drawText(
-            measured,
-            topLeft = Offset(x - measured.size.width / 2f, kaabaCenterY - measured.size.height / 2f),
+        drawCenteredKaabaGlyph(
+            measuredKaaba = measured,
+            glyphMetrics = data.kaabaGlyphMetrics,
+            center = Offset(x, kaabaCenterY),
+            showHalo = data.isQiblaAligned,
+            haloFillColor = data.alignedContainerColor,
+            haloStrokeColor = data.alignedColor,
+            haloStrokeWidth = 2.dp.toPx(),
+            maxHaloRadius = size.height * 0.16f,
         )
     } else {
         val label = if (delta < 0f) "◀ $KAABA_EMOJI" else "$KAABA_EMOJI ▶"
@@ -310,6 +308,7 @@ private fun DrawScope.drawQiblaOnStrip(data: CompassStripDrawData) {
 
 private class CompassStripDrawData(
     val textMeasurer: TextMeasurer,
+    val kaabaGlyphMetrics: KaabaGlyphMetrics,
     val bearingDegrees: Float,
     val qiblaDialDegrees: Float?,
     val isQiblaAligned: Boolean,

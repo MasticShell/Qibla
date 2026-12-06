@@ -66,6 +66,8 @@ import com.masticshell.android.qibla.R
 import com.masticshell.android.qibla.data.MapCityMarker
 import com.masticshell.android.qibla.geo.WorldMapDatabase
 import com.masticshell.android.qibla.ui.compass.KAABA_EMOJI
+import com.masticshell.android.qibla.ui.compass.drawCenteredKaabaGlyph
+import com.masticshell.android.qibla.ui.compass.rememberKaabaGlyphMetrics
 import com.masticshell.android.qibla.ui.theme.LocalQiblaSemanticColors
 import com.masticshell.android.qibla.util.QiblaCalculator
 import kotlin.math.PI
@@ -111,6 +113,7 @@ fun WorldMapCanvas(
     val onSurfaceVariant = MaterialTheme.colorScheme.onSurfaceVariant
     val semanticColors = LocalQiblaSemanticColors.current
     val textMeasurer = rememberTextMeasurer(cacheSize = 160)
+    val kaabaGlyphMetrics = rememberKaabaGlyphMetrics(textMeasurer)
 
     // Normalized Web Mercator center in [0..1] × [0..1] (initially centered near Europe/Middle East/Africa)
     var centerNx by remember { mutableFloatStateOf(lonToNx(selectedLon ?: 20.0)) }
@@ -376,16 +379,15 @@ fun WorldMapCanvas(
                 val my = toScreenY(QiblaCalculator.KAABA_LAT)
                 if (mx in -30f..(size.width + 30f) && my in -30f..(size.height + 30f)) {
                     val measuredKaaba = textMeasurer.measure(KAABA_EMOJI, kaabaStyle)
-                    drawCircle(color = semanticColors.alignedContainer, radius = 14.dp.toPx(), center = Offset(mx, my))
-                    drawCircle(
-                        color = semanticColors.aligned,
-                        radius = 14.dp.toPx(),
+                    drawCenteredKaabaGlyph(
+                        measuredKaaba = measuredKaaba,
+                        glyphMetrics = kaabaGlyphMetrics,
                         center = Offset(mx, my),
-                        style = Stroke(width = 1.5.dp.toPx()),
-                    )
-                    drawText(
-                        measuredKaaba,
-                        topLeft = Offset(mx - measuredKaaba.size.width / 2f, my - measuredKaaba.size.height / 2f),
+                        showHalo = true,
+                        haloFillColor = semanticColors.alignedContainer,
+                        haloStrokeColor = semanticColors.aligned,
+                        haloStrokeWidth = 1.5.dp.toPx(),
+                        maxHaloRadius = 22.dp.toPx(),
                     )
                 }
 

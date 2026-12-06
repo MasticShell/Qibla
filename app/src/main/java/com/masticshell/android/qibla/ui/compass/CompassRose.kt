@@ -29,7 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -82,8 +81,8 @@ fun CompassRose(
                             fontSize = (metrics.canvasSize * 0.048f).toSp(),
                             fontWeight = FontWeight.Bold,
                         ),
-                    degreeStyle = TextStyle(fontSize = (metrics.canvasSize * 0.026f).toSp()),
-                    kaabaStyle = TextStyle(fontSize = (metrics.canvasSize * 0.052f).toSp()),
+                    degreeStyle = TextStyle(fontSize = (metrics.canvasSize * 0.025f).toSp()),
+                    kaabaStyle = TextStyle(fontSize = (metrics.canvasSize * 0.050f).toSp()),
                 )
 
             drawRotatingRose(metrics, styles, drawData)
@@ -99,6 +98,7 @@ private fun rememberCompassDrawData(
     isQiblaAligned: Boolean,
 ): CompassDrawData {
     val textMeasurer = rememberTextMeasurer(cacheSize = 32)
+    val kaabaGlyphMetrics = rememberKaabaGlyphMetrics(textMeasurer)
     val primaryColor = MaterialTheme.colorScheme.primary
     val errorColor = MaterialTheme.colorScheme.error
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
@@ -114,6 +114,7 @@ private fun rememberCompassDrawData(
 
     return CompassDrawData(
         textMeasurer = textMeasurer,
+        kaabaGlyphMetrics = kaabaGlyphMetrics,
         primaryColor = primaryColor,
         errorColor = errorColor,
         onSurfaceColor = onSurfaceColor,
@@ -136,7 +137,7 @@ private fun DrawScope.drawHeadingIndicator(metrics: CompassMetrics, drawData: Co
 
     // Bold top arrowhead (matching upstream Compass weight) just outside the Kaaba track + green halo.
     val triangleTipY = metrics.center.y - metrics.canvasSize * 0.498f
-    val triangleBaseY = metrics.center.y - metrics.canvasSize * 0.460f
+    val triangleBaseY = metrics.center.y - metrics.canvasSize * 0.462f
     val triangleHalfWidth = metrics.canvasSize * 0.033f
 
     val indicatorPath =
@@ -206,28 +207,20 @@ private fun DrawScope.drawQiblaMarker(
     val tx = metrics.center.x + metrics.qiblaRadius * sinAngle
     val ty = metrics.center.y - metrics.qiblaRadius * cosAngle
     val measuredKaaba = drawData.textMeasurer.measure(text = KAABA_EMOJI, style = styles.kaabaStyle)
-    val haloRadius = maxOf(measuredKaaba.size.width, measuredKaaba.size.height) * 0.63f
 
     withTransform({
         translate(tx, ty)
         rotate(degrees = qiblaDegrees, pivot = Offset.Zero)
     }) {
-        if (drawData.isQiblaAligned) {
-            drawCircle(
-                color = drawData.alignedContainerColor,
-                radius = haloRadius,
-                center = Offset.Zero,
-            )
-            drawCircle(
-                color = drawData.alignedColor,
-                radius = haloRadius,
-                center = Offset.Zero,
-                style = Stroke(width = metrics.canvasSize * 0.0065f),
-            )
-        }
-        drawText(
-            textLayoutResult = measuredKaaba,
-            topLeft = Offset(-measuredKaaba.size.width / 2f, -measuredKaaba.size.height / 2f),
+        drawCenteredKaabaGlyph(
+            measuredKaaba = measuredKaaba,
+            glyphMetrics = drawData.kaabaGlyphMetrics,
+            center = Offset.Zero,
+            showHalo = drawData.isQiblaAligned,
+            haloFillColor = drawData.alignedContainerColor,
+            haloStrokeColor = drawData.alignedColor,
+            haloStrokeWidth = metrics.canvasSize * 0.0065f,
+            maxHaloRadius = metrics.canvasSize * 0.050f,
         )
     }
 }
@@ -334,6 +327,7 @@ private fun DrawScope.drawCardinalAbbreviations(
 
 private class CompassDrawData(
     val textMeasurer: TextMeasurer,
+    val kaabaGlyphMetrics: KaabaGlyphMetrics,
     val primaryColor: Color,
     val errorColor: Color,
     val onSurfaceColor: Color,
@@ -355,10 +349,10 @@ private class CompassDrawData(
  * and the top heading arrowhead at every azimuth from 0° to 359°.
  */
 private data class CompassMetrics(val canvasSize: Float, val center: Offset) {
-    val cardinalRadius = canvasSize * 0.218f
-    val outerRadius = canvasSize * 0.274f
-    val labelRadius = canvasSize * 0.344f
-    val qiblaRadius = canvasSize * 0.412f
+    val cardinalRadius = canvasSize * 0.208f
+    val outerRadius = canvasSize * 0.264f
+    val labelRadius = canvasSize * 0.332f
+    val qiblaRadius = canvasSize * 0.405f
     val highlightedTickStroke = canvasSize * 0.009f
     val smallTickStroke = canvasSize * 0.003f
 }
