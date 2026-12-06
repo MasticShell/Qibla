@@ -261,7 +261,7 @@ internal fun LocationPickerContent(
             ) {
                 Icon(
                     painter =
-                        painterResource(if (manualExpanded) R.drawable.ic_expand_less else R.drawable.ic_expand_more),
+                        painterResource(if (manualExpanded) R.drawable.ic_expand_more else R.drawable.ic_expand_less),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),

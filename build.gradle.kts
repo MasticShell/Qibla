@@ -1,6 +1,6 @@
 /*
  * This file is part of Qibla, a fork of Compass.
- * Copyright (C) 2024 MasticShell
+ * Copyright (C) 2026 MasticShell
  * Based on Compass, Copyright (C) 2021-2026 Philipp Bobek <philipp.bobek@mailbox.org>
  *
  * This program is free software: you can redistribute it and/or modify
